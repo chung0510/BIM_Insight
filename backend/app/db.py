@@ -9,6 +9,7 @@ import tempfile
 from urllib.parse import urlsplit
 
 from pymongo import MongoClient
+from pymongo.errors import ConfigurationError, OperationFailure
 from pymongo.uri_parser import parse_uri, split_options
 
 
@@ -52,6 +53,24 @@ def connect_database(uri: str, database_name: str):
         return MongoClient(uri, **options)
     except Exception:
         raise ValueError("Invalid MongoDB connection configuration") from None
+
+
+def database_failure(error):
+    reason, retryable = "database_unavailable", True
+    message = str(error).lower()
+    if isinstance(error, OperationFailure) and error.code in {13, 18}:
+        reason = "database_permission_denied" if error.code == 13 else "database_authentication_failed"
+        retryable = False
+    elif "certificate_verify_failed" in message or "certificate verify failed" in message:
+        reason, retryable = "database_certificate_invalid", False
+    elif "tlsv1_alert_internal_error" in message or "sslv3_alert_handshake_failure" in message:
+        reason = "database_tls_rejected"
+    elif any(value in message for value in ("dns", "nxdomain", "getaddrinfo", "name or service not known")):
+        reason = "database_dns_unavailable"
+    elif isinstance(error, ConfigurationError):
+        reason, retryable = "database_configuration_invalid", False
+    # Return fixed codes only: driver messages can contain connection credentials.
+    return {"detail": "database_unavailable", "reason": reason, "retryable": retryable}
 
 
 def _dpapi(data, *, decrypt):

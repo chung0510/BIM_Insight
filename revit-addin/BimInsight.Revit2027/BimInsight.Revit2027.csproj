@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <NuGetAudit>false</NuGetAudit>
+    <RevitInstallDir Condition="'$(RevitInstallDir)' == ''">D:\dowload\revit\Revit 2027</RevitInstallDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../BimInsight.Revit.Core/BimInsight.Revit.Core.csproj" />
+    <Reference Include="RevitAPI"><HintPath>$(RevitInstallDir)\RevitAPI.dll</HintPath><Private>false</Private><ExternallyResolved>true</ExternallyResolved></Reference>
+    <Reference Include="RevitAPIUI"><HintPath>$(RevitInstallDir)\RevitAPIUI.dll</HintPath><Private>false</Private><ExternallyResolved>true</ExternallyResolved></Reference>
+    <Content Include="../rubric/bim-insight-arch-65-v1.json" Link="rubric.json" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="../template/bim-insight-two-story-v1.json" Link="assignment-template.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <Target Name="CheckRevitReferences" BeforeTargets="ResolveReferences">
+    <Error Condition="!Exists('$(RevitInstallDir)\RevitAPI.dll') Or !Exists('$(RevitInstallDir)\RevitAPIUI.dll')" Text="Không tìm thấy Revit 2027 API. Truyền -p:RevitInstallDir=đường_dẫn_Revit_2027." />
+  </Target>
+</Project>

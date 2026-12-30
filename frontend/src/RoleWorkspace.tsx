@@ -1,4 +1,4 @@
-import {useEffect,useState} from 'react';
+import {lazy,Suspense,useEffect,useState} from 'react';
 import {ArrowRight,ClipboardCheck,History,RefreshCw,Settings2,UserPlus} from 'lucide-react';
 import {accountRequest,type Account} from './account-api';
 import {type Connection} from './inspection-api';
@@ -9,6 +9,7 @@ import GmailSettings from './GmailSettings';
 import PracticeWorkspace from './PracticeWorkspace';
 import ClassWorkspace from './ClassWorkspace';
 import PracticeNotifications from './PracticeNotifications';
+const RevitSubmissionInbox=lazy(()=>import('./RevitWorkspace').then(module=>({default:module.RevitSubmissionInbox})));
 import './RoleWorkspace.css';
 
 type AdminSummary={accounts:Record<string,number>;disabled:number;pending_password:number;provision_batches:number;audit_events:number};
@@ -61,5 +62,6 @@ export default function RoleWorkspace({user,connection,view,onNavigate}:{user:Ac
  if(view==='classes'||view==='students')return <ClassWorkspace user={user} connection={connection} onNavigate={onNavigate}/>;
  if(view==='notifications')return <PracticeNotifications user={user} connection={connection} onNavigate={onNavigate}/>;
  if(view==='overview')return <PracticeOverview user={user} connection={connection} onNavigate={onNavigate}/>;
+ if(view==='submissions'||view==='grades')return <div className="role-space"><Suspense fallback={<p role="status">Đang mở bài nộp Revit…</p>}><RevitSubmissionInbox user={user} connection={connection} publishedOnly={view==='grades'}/></Suspense><details className="role-panel"><summary>Bài nộp dự án IFC đã có trước đây</summary><PracticeWorkspace user={user} connection={connection} view={view} onNavigate={onNavigate}/></details></div>;
  return <PracticeWorkspace user={user} connection={connection} view={view} onNavigate={onNavigate}/>;
 }

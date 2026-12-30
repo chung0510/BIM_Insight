@@ -1,0 +1,488 @@
+{
+  "version": "1.0.0",
+  "rubric_sha256": "81e23e778541b2f0023c1303e99e2b4cc3823c11ff2921b49d3b23fca6c8727c",
+  "sources": [
+    {
+      "id": "A01",
+      "title": "Project Views",
+      "publisher": "Autodesk",
+      "url": "https://help.autodesk.com/cloudhelp/2027/ENU/Revit-DocumentPresent/files/GUID-8B1294DC-617E-48F9-AC18-A998F43384C9.htm",
+      "accessed_on": "2026-11-24",
+      "supports": "Các hình biểu diễn lấy dữ liệu từ cùng mô hình. Section cắt qua hình học và callout chỉ đến vùng cần diễn giải ở tỷ lệ lớn hơn."
+    },
+    {
+      "id": "A02",
+      "title": "Sheets",
+      "publisher": "Autodesk",
+      "url": "https://help.autodesk.com/cloudhelp/2027/ENU/Revit-DocumentPresent/files/GUID-3F663CC2-A83E-409F-94F8-ACE7737AE59C.htm",
+      "accessed_on": "2026-11-24",
+      "supports": "Sheet tập hợp các hình biểu diễn trên tờ. Tài liệu mô tả thao tác bố trí, căn chỉnh và quản lý view."
+    },
+    {
+      "id": "A03",
+      "title": "About Title Blocks",
+      "publisher": "Autodesk",
+      "url": "https://help.autodesk.com/cloudhelp/2027/ENU/Revit-DocumentPresent/files/GUID-BF1569A8-9FC7-4005-928F-86A9B3B87562.htm",
+      "accessed_on": "2026-11-24",
+      "supports": "Khung tên định hình trình bày tờ và hiển thị dữ liệu dự án, dữ liệu riêng của từng tờ."
+    },
+    {
+      "id": "A04",
+      "title": "Schedules",
+      "publisher": "Autodesk",
+      "url": "https://help.autodesk.com/cloudhelp/2027/ENU/Revit-DocumentPresent/files/GUID-F50D6FF4-859E-43A2-A2F6-81C84A1BA0EB.htm",
+      "accessed_on": "2026-11-24",
+      "supports": "Schedule trình bày và tổng hợp dữ liệu về các đối tượng mô hình, với các loại bảng và thao tác chỉnh sửa."
+    },
+    {
+      "id": "A05",
+      "title": "Dimensions",
+      "publisher": "Autodesk",
+      "url": "https://help.autodesk.com/cloudhelp/2027/ENU/Revit-DocumentPresent/files/GUID-A7C5D9BD-BA91-4D94-9073-7C1C158A3910.htm",
+      "accessed_on": "2026-11-24",
+      "supports": "Kích thước cố định gắn với view và ghi số đo của mô hình. Đường dóng có tham chiếu có thể điều chỉnh."
+    },
+    {
+      "id": "A06",
+      "title": "Tags",
+      "publisher": "Autodesk",
+      "url": "https://help.autodesk.com/cloudhelp/2027/ENU/Revit-DocumentPresent/files/GUID-0BF5C1C2-445E-43E6-9680-40C2818A8BAF.htm",
+      "accessed_on": "2026-11-24",
+      "supports": "Tag nhận diện cấu kiện trong bản vẽ và label có thể hiển thị giá trị tham số của đối tượng."
+    },
+    {
+      "id": "A07",
+      "title": "Video: Change the Scale of a View",
+      "publisher": "Autodesk",
+      "url": "https://help.autodesk.com/cloudhelp/2027/ENU/Revit-DocumentPresent/files/GUID-46AF1A91-CF53-4B99-A795-CD182EBD8DBF.htm",
+      "accessed_on": "2026-11-24",
+      "supports": "Hướng dẫn cho thấy ảnh hưởng của thay đổi tỷ lệ đến yếu tố mô hình và chú thích của view."
+    },
+    {
+      "id": "A08",
+      "title": "Level Instance Properties",
+      "publisher": "Autodesk",
+      "url": "https://help.autodesk.com/cloudhelp/2027/ENU/Revit-Model/files/GUID-5F22D076-345B-4539-9362-483CF898A77E.htm",
+      "accessed_on": "2026-11-24",
+      "supports": "Elevation và Building Story là thuộc tính của Level. Building Story biểu thị mốc ứng với tầng chức năng."
+    },
+    {
+      "id": "A09",
+      "title": "Model Layout",
+      "publisher": "Autodesk",
+      "url": "https://help.autodesk.com/cloudhelp/2027/ENU/Revit-Model/files/GUID-00D47820-7F7E-4677-BADA-A8CBAD614A16.htm",
+      "accessed_on": "2026-11-24",
+      "supports": "Model Layout trình bày Level và Grid như các công cụ xác lập các tham chiếu chính của mô hình."
+    },
+    {
+      "id": "A10",
+      "title": "Set Project Units",
+      "publisher": "Autodesk",
+      "url": "https://help.autodesk.com/cloudhelp/2027/ENU/Revit-Customize/files/GUID-3128F39D-34A3-4D09-A5BC-86C8D7300895.htm",
+      "accessed_on": "2026-11-24",
+      "supports": "Project Units quy định đơn vị hiển thị, làm tròn và ký hiệu cho từng đại lượng."
+    },
+    {
+      "id": "A11",
+      "title": "Part 2: Create Walls",
+      "publisher": "Autodesk",
+      "url": "https://help.autodesk.com/cloudhelp/2027/ENU/Revit-GetStarted/files/GUID-30D3A26F-42FF-40FA-83D2-B43EA67F3ECD.htm",
+      "accessed_on": "2026-11-24",
+      "supports": "Ví dụ dùng Level và các ràng buộc khi tạo tường. Phần diễn giải về bounding box đến từ giới hạn phép trích xuất của rubric."
+    },
+    {
+      "id": "A12",
+      "title": "Part 4: Create a Floor",
+      "publisher": "Autodesk",
+      "url": "https://help.autodesk.com/cloudhelp/2027/ENU/Revit-GetStarted/files/GUID-02936CA2-FE9E-4625-A2A6-A45324937847.htm",
+      "accessed_on": "2026-11-24",
+      "supports": "Ví dụ hướng dẫn đặt sàn theo tầng, chỉnh đường bao và khép sketch."
+    },
+    {
+      "id": "A13",
+      "title": "Part 5: Create a Roof",
+      "publisher": "Autodesk",
+      "url": "https://help.autodesk.com/cloudhelp/2027/ENU/Revit-GetStarted/files/GUID-5924644F-C73E-4B76-897D-B181EE9F1B16.htm",
+      "accessed_on": "2026-11-24",
+      "supports": "Ví dụ dựng mái theo đường bao, khai báo độ dốc cho mái và gắn tường vào mái."
+    },
+    {
+      "id": "A14",
+      "title": "Part 6: Place Doors",
+      "publisher": "Autodesk",
+      "url": "https://help.autodesk.com/cloudhelp/2027/ENU/Revit-GetStarted/files/GUID-6CA4C036-034D-4410-A3AB-5CBC492C3A83.htm",
+      "accessed_on": "2026-11-24",
+      "supports": "Ví dụ chọn loại cửa, đặt trong tường và đổi phía bản lề hoặc hướng mở."
+    },
+    {
+      "id": "A15",
+      "title": "Part 7: Place Windows",
+      "publisher": "Autodesk",
+      "url": "https://help.autodesk.com/cloudhelp/2027/ENU/Revit-GetStarted/files/GUID-27E9FE5D-6B1D-407C-9DBA-36D61F301DAF.htm",
+      "accessed_on": "2026-11-24",
+      "supports": "Ví dụ đặt cửa sổ trong tường, khai báo kích thước type và kiểm vị trí bằng công cụ căn chỉnh."
+    },
+    {
+      "id": "A16",
+      "title": "Part 9: Create Stairs and Railings",
+      "publisher": "Autodesk",
+      "url": "https://help.autodesk.com/cloudhelp/2027/ENU/Revit-GetStarted/files/GUID-82E544DF-E250-4F7C-BE5A-4E83989F85E7.htm",
+      "accessed_on": "2026-11-24",
+      "supports": "Ví dụ đặt cốt đầu và cốt cuối của thang, sau đó chỉnh lan can theo phạm vi tầng."
+    },
+    {
+      "id": "A17",
+      "title": "Troubleshooting: Rooms",
+      "publisher": "Autodesk",
+      "url": "https://help.autodesk.com/cloudhelp/2027/ENU/Revit-Troubleshooting/files/GUID-E11AD695-DB31-4C1C-9702-E0EF611D838C.htm",
+      "accessed_on": "2026-11-24",
+      "supports": "Tài liệu mô tả phòng chưa đặt, biên chưa khép kín, trùng hoặc chồng lấn, cùng biểu hiện trong bảng và nhãn."
+    },
+    {
+      "id": "A18",
+      "title": "About Materials",
+      "publisher": "Autodesk",
+      "url": "https://help.autodesk.com/cloudhelp/2027/ENU/Revit-Customize/files/GUID-8E88F590-4864-4C60-9433-4A70AC066605.htm",
+      "accessed_on": "2026-11-24",
+      "supports": "Tài liệu phân biệt các thuộc tính đồ họa, hiển thị, vật lý và nhiệt của vật liệu."
+    },
+    {
+      "id": "A19",
+      "title": "About Importing or Linking CAD Files",
+      "publisher": "Autodesk",
+      "url": "https://help.autodesk.com/cloudhelp/2027/ENU/Revit-Model/files/GUID-630EC38E-37FE-41BC-8369-2238825BF4F6.htm",
+      "accessed_on": "2026-11-24",
+      "supports": "Revit có cơ chế import và link CAD. Tài liệu phân biệt khả năng cập nhật tệp tham chiếu giữa hai cơ chế."
+    },
+    {
+      "id": "A20",
+      "title": "Performance Considerations when Importing and Linking Files",
+      "publisher": "Autodesk",
+      "url": "https://help.autodesk.com/cloudhelp/2027/ENU/Revit-Customize/files/GUID-E36C06FA-6802-4E0F-A4C6-659DEC351939.htm",
+      "accessed_on": "2026-11-24",
+      "supports": "Tài liệu mô tả sử dụng liên kết, trạng thái unload/reload và một số mục đích phù hợp của mô hình liên kết."
+    },
+    {
+      "id": "A21",
+      "title": "Review Warning Messages",
+      "publisher": "Autodesk",
+      "url": "https://help.autodesk.com/cloudhelp/2027/ENU/Revit-Troubleshooting/files/GUID-F0945713-4389-4F8E-B5DB-DCE03A8C1ADF.htm",
+      "accessed_on": "2026-11-24",
+      "supports": "Review Warnings hiển thị danh sách cảnh báo hiện có để nhóm rà soát từng mục."
+    },
+    {
+      "id": "A22",
+      "title": "In-Place Elements",
+      "publisher": "Autodesk",
+      "url": "https://help.autodesk.com/cloudhelp/2027/ENU/Revit-Model/files/GUID-B63B71A6-E8F2-40C9-9CAC-FFB738C431E4.htm",
+      "accessed_on": "2026-11-24",
+      "supports": "In-place được dựng trong ngữ cảnh dự án và có đặc tính tái sử dụng khác với loadable family."
+    },
+    {
+      "id": "E01",
+      "title": "Creating and Using Rubrics",
+      "publisher": "Carnegie Mellon University Eberly Center",
+      "url": "https://www.cmu.edu/teaching/assessment/assesslearning/rubrics.html",
+      "accessed_on": "2026-11-24",
+      "supports": "CMU mô tả tiêu chí, mô tả biểu hiện và mức thực hiện, cùng vai trò phản hồi cải thiện của rubric."
+    },
+    {
+      "id": "E02",
+      "title": "Using rubrics",
+      "publisher": "Cornell University Center for Teaching Innovation",
+      "url": "https://teaching.cornell.edu/teaching-resources/assessing-student-learning/using-rubrics",
+      "accessed_on": "2026-11-24",
+      "supports": "Cornell hướng dẫn dùng dấu hiệu đo hoặc quan sát được và mô tả đủ rõ để phân biệt các mức."
+    },
+    {
+      "id": "K01",
+      "title": "Guidance Part D: Developing information requirements · Edition 2, February 2021",
+      "publisher": "UK BIM Framework",
+      "url": "https://www.ukbimframework.org/wp-content/uploads/2021/02/Guidance-Part-D_Developing-information-requirements_Edition-2.pdf",
+      "accessed_on": "2026-11-24",
+      "supports": "UK BIM Framework hướng dẫn xác định mục đích, định dạng và thời điểm trao đổi thông tin theo yêu cầu bàn giao. Dấu vân tay là cơ chế truy xuất của dự án."
+    },
+    {
+      "id": "A23",
+      "title": "View Templates",
+      "publisher": "Autodesk",
+      "url": "https://help.autodesk.com/cloudhelp/2027/ENU/Revit-Customize/files/GUID-A9C36610-6853-433D-AFB5-639090BD017F.htm",
+      "accessed_on": "2026-11-24",
+      "supports": "View Template lưu và áp dụng nhóm thuộc tính của view, bao gồm scale và visibility."
+    },
+    {
+      "id": "A24",
+      "title": "About Modifying Elements",
+      "publisher": "Autodesk",
+      "url": "https://help.autodesk.com/cloudhelp/2027/ENU/Revit-Model/files/GUID-8A9B4506-D0F2-447C-91EC-BDD59C7607AE.htm",
+      "accessed_on": "2026-11-24",
+      "supports": "Autodesk mô tả Join Geometry cho cấu kiện chung mặt và công cụ đảo thứ tự nối."
+    },
+    {
+      "id": "A25",
+      "title": "Plan Views",
+      "publisher": "Autodesk",
+      "url": "https://help.autodesk.com/cloudhelp/2027/ENU/Revit-DocumentPresent/files/GUID-43780EA2-1B9A-4EEA-AFC4-101716E88510.htm",
+      "accessed_on": "2026-11-24",
+      "supports": "Tài liệu phân biệt các loại view mặt bằng và giải thích vai trò của View Range trong hiển thị."
+    },
+    {
+      "id": "A26",
+      "title": "Add a Text Note",
+      "publisher": "Autodesk",
+      "url": "https://help.autodesk.com/cloudhelp/2027/ENU/Revit-DocumentPresent/files/GUID-40F23940-DA0A-4731-866C-EFF7B960D2E1.htm",
+      "accessed_on": "2026-11-24",
+      "supports": "Autodesk mô tả cách đặt Text Note và chỉnh đường dẫn, ngắt dòng và định dạng chữ."
+    },
+    {
+      "id": "A27",
+      "title": "Ceilings",
+      "publisher": "Autodesk",
+      "url": "https://help.autodesk.com/cloudhelp/2027/ENU/Revit-ArchDesign/files/GUID-DA92880A-0A23-4EB4-A20B-CC70966B7C36.htm",
+      "accessed_on": "2026-11-24",
+      "supports": "Ceiling có thể được tạo theo vòng tường kín hoặc đường bao vẽ tay, với Level và offset riêng."
+    }
+  ],
+  "cards": [
+    {
+      "id": "RK-PROJECT-VIEWS",
+      "source_id": "A01",
+      "title": "Đối chiếu các hình chiếu",
+      "text": "Mặt bằng, mặt đứng, mặt cắt và phối cảnh trong Revit biểu diễn dữ liệu của cùng mô hình theo các góc nhìn khác nhau. Mở từng view và đối chiếu hướng nhìn, đường cắt, cốt và vị trí gọi chi tiết. Đếm view chỉ xác nhận số hình biểu diễn được ghi nhận.",
+      "criterion_ids": ["D03","D04","D05","D06","D28","D29"],
+      "keywords": "mặt đứng mặt cắt hướng nhìn phối cảnh 3d trục đo chi tiết callout"
+    },
+    {
+      "id": "RK-SHEETS",
+      "source_id": "A02",
+      "title": "Tờ trình bày và danh mục nộp",
+      "text": "Trong Revit, view được bố trí trên sheet để lập bộ hồ sơ. Đối chiếu số hiệu, tên, viewport và danh mục giao nộp. Mở bản xuất để kiểm từng view hiện đúng phần cần trình bày. Tính duy nhất của tên tờ được đối chiếu theo yêu cầu bài.",
+      "criterion_ids": ["D07","D09","D10","D11","D12","D13","D14","D25","D31"],
+      "keywords": "sheet số hiệu mã tờ tên tờ danh mục viewport xuất pdf bản in trình bày"
+    },
+    {
+      "id": "RK-TITLE-BLOCKS",
+      "source_id": "A03",
+      "title": "Khung tên và bố cục tờ",
+      "text": "Khung tên thể hiện thông tin dự án và thông tin từng tờ. Mở sheet hoặc bản xuất, đối chiếu ô thông tin theo đề, ranh giới vùng in, khoảng cách giữa cụm hình và độ dễ đọc của chữ ở tỷ lệ trình bày.",
+      "criterion_ids": ["D08","D25","D31"],
+      "keywords": "khung tên bố cục tờ title block chữ thông tin nhãn in bản vẽ thứ bậc"
+    },
+    {
+      "id": "RK-SCHEDULES",
+      "source_id": "A04",
+      "title": "Bảng thống kê cửa và phòng",
+      "text": "Schedule là một cách xem dữ liệu mô hình. Đối chiếu đúng loại cấu kiện, cột dữ liệu, bộ lọc, nhóm hàng và số dòng thực tế. Kiểm các bảng cần nộp đã xuất hiện trên tờ. Sự hiện diện của bảng chỉ xác nhận có view thống kê.",
+      "criterion_ids": ["D15","D16","D17","D18","D30"],
+      "keywords": "schedule bảng thống kê cửa đi cửa sổ phòng filter trường lọc hàng"
+    },
+    {
+      "id": "RK-DIMENSIONS",
+      "source_id": "A05",
+      "title": "Kích thước và đường dóng",
+      "text": "Kích thước cố định ghi số đo của mô hình trong view. Mở mặt bằng hoặc mặt cắt, kiểm đối tượng tham chiếu và đường dóng. So sánh chuỗi kích thước cùng thông tin hiển thị với hình học và yêu cầu được giao.",
+      "criterion_ids": ["D19","D26"],
+      "keywords": "dimension kích thước chuỗi đường dóng reference số đo ghi đè"
+    },
+    {
+      "id": "RK-TAGS",
+      "source_id": "A06",
+      "title": "Nhãn, tham số và độ đọc",
+      "text": "Tag nhận diện cấu kiện. Nội dung nhãn phụ thuộc tham số mà family nhãn sử dụng. Mở view chứa nhãn, kiểm liên kết tới đúng đối tượng, giá trị hiện ra và độ đọc khi xuất tờ. Kiểm chú thích và ký hiệu bằng hình biểu diễn thực tế.",
+      "criterion_ids": ["D21","D22","D27"],
+      "keywords": "tag nhãn mồ côi ký hiệu chú thích tham số gắn nhãn orphan"
+    },
+    {
+      "id": "RK-VIEW-SCALE",
+      "source_id": "A07",
+      "title": "Tỷ lệ biểu diễn và chữ trên tờ",
+      "text": "Tỷ lệ view ảnh hưởng cách thể hiện hình học và chú thích trên tờ. Đối chiếu tỷ lệ với danh sách của đề, sau đó đọc bản xuất để kiểm số đo, nhãn và nét. Việc đạt danh sách tỷ lệ chỉ xác nhận cấu hình tỷ lệ.",
+      "criterion_ids": ["D24","D25","D26","D27"],
+      "keywords": "tỷ lệ view scale chữ số đo bản in kích thước nét"
+    },
+    {
+      "id": "RK-BUILDING-STORIES",
+      "source_id": "A08",
+      "title": "Level và Building Story",
+      "text": "Building Story đánh dấu Level của tầng chức năng. Đọc tên, cao độ và cờ riêng biệt, sau đó đối chiếu cốt trong cùng hệ quy chiếu. Mở mặt cắt và mặt bằng để kiểm Level của các tầng sử dụng và mốc mái theo đề.",
+      "criterion_ids": ["D23","D29","M01","M03","M28","M29","M32"],
+      "keywords": "level building story cao độ cốt tầng mái project elevation tham chiếu"
+    },
+    {
+      "id": "RK-GRIDS",
+      "source_id": "A09",
+      "title": "Hệ trục định vị",
+      "text": "Grid tạo hệ tham chiếu cho bố trí mô hình. Mở mặt bằng từng tầng để đối chiếu tên, hướng và vị trí trục so với các cấu kiện chính. Số trục là tín hiệu có hệ tham chiếu cần đọc trong ngữ cảnh của đề.",
+      "criterion_ids": ["M04"],
+      "keywords": "grid trục tham chiếu định vị tên trục hai phương căn chỉnh"
+    },
+    {
+      "id": "RK-PROJECT-UNITS",
+      "source_id": "A10",
+      "title": "Đơn vị hiển thị chiều dài",
+      "text": "Kiểm định dạng Length trong Project Units theo đơn vị của đề. Khi số đo trên tờ hiển thị khác dự kiến, mở thuộc tính kiểu kích thước và so với định dạng dự án. Giá trị hiển thị còn phụ thuộc thiết lập làm tròn và ký hiệu.",
+      "criterion_ids": ["D26","M02"],
+      "keywords": "project units chiều dài đơn vị mm milimét hiển thị làm tròn dimension"
+    },
+    {
+      "id": "RK-WALLS",
+      "source_id": "A11",
+      "title": "Tường, Level cơ sở và chiều dày",
+      "text": "Kiểm Base Constraint, giới hạn trên hoặc chiều cao khai báo, offset và cấu tạo type tường. Đối chiếu trên mặt cắt tại vị trí cần xem. Độ mở rộng đứng của bounding box chỉ cho biết phạm vi bao theo trục đứng của cấu kiện.",
+      "criterion_ids": ["D28","M05","M13","M14","M15","M30","M33"],
+      "keywords": "tường wall base constraint giới hạn trên bounding box chiều dày độ mở rộng"
+    },
+    {
+      "id": "RK-FLOORS",
+      "source_id": "A12",
+      "title": "Sàn, đường bao và lỗ mở",
+      "text": "Kiểm Level, offset và đường bao kín của từng Floor. Dùng mặt bằng để đối chiếu phạm vi và lỗ mở, dùng mặt cắt để đối chiếu cốt sàn theo tầng. Số lượng và diện tích chỉ mô tả sàn mà báo cáo đã nhận diện.",
+      "criterion_ids": ["M06","M16","M29","M30"],
+      "keywords": "sàn floor level biên cốt diện tích lỗ mở boundary sketch"
+    },
+    {
+      "id": "RK-ROOFS",
+      "source_id": "A13",
+      "title": "Mái, đường bao và cốt",
+      "text": "Kiểm đường bao, cốt, hướng dốc và cách tường gặp mái bằng mặt cắt và view 3D. Đối chiếu thuộc tính mái với ý đồ được giao. Nếu có Attach Top/Base, xem lại đầu tường sau khi thay đổi mái.",
+      "criterion_ids": ["M07","M30"],
+      "keywords": "mái roof biên cao độ độ dốc gắn tường attach"
+    },
+    {
+      "id": "RK-DOORS",
+      "source_id": "A14",
+      "title": "Cửa đi và cấu kiện chủ",
+      "text": "Xem cửa trong mặt bằng, kiểm tường chủ, vị trí, chiều mở và loại cửa. Đối chiếu Width và Height với bảng cửa và đề bài khi có dữ liệu. Tham chiếu host chỉ xác nhận quan hệ chứa đối tượng trong mô hình.",
+      "criterion_ids": ["M08","M20","M22","M31"],
+      "keywords": "cửa đi door host đối tượng chủ hướng mở bản lề width height kích thước"
+    },
+    {
+      "id": "RK-WINDOWS",
+      "source_id": "A15",
+      "title": "Cửa sổ và tham chiếu đặt cửa",
+      "text": "Mở mặt bằng và mặt đứng để kiểm tường chủ, loại, cốt bậu và vị trí cửa sổ. Đối chiếu kích thước type, hàng thống kê và lỗ mở nhìn thấy. Căn cứ bài nộp là hình biểu diễn và dữ liệu tham số của cửa.",
+      "criterion_ids": ["M09","M21","M22","M31"],
+      "keywords": "cửa sổ window host đối tượng chủ width height sill bậu kích thước"
+    },
+    {
+      "id": "RK-STAIRS",
+      "source_id": "A16",
+      "title": "Cầu thang và cao độ nối tầng",
+      "text": "Đối chiếu Base Level và Top Level với hai cốt thang phải nối. Mở mặt cắt qua thang và mặt bằng hai đầu để kiểm đường đi, chiếu nghỉ, lỗ mở và lan can theo đề. Bộ đếm thang chỉ ghi nhận đối tượng cầu thang đã trích xuất.",
+      "criterion_ids": ["D04","D29","M10","M32"],
+      "keywords": "cầu thang thang tầng stair base level top level chiếu nghỉ lan can lỗ mở"
+    },
+    {
+      "id": "RK-ROOMS",
+      "source_id": "A17",
+      "title": "Phòng, ranh giới và số hiệu",
+      "text": "Kiểm Room có được đặt, biên có khép kín và phase của view hoặc schedule có phù hợp không. Đối chiếu số hiệu và diện tích giữa mặt bằng và bảng phòng. Dùng hình biểu diễn và đề bài để rà lại công năng từng không gian.",
+      "criterion_ids": ["D17","D30","M11","M17","M18","M19","M29","M31"],
+      "keywords": "room phòng diện tích biên ranh giới kín số hiệu room separation phase option"
+    },
+    {
+      "id": "RK-MATERIALS",
+      "source_id": "A18",
+      "title": "Vật liệu và lớp cấu tạo",
+      "text": "Vật liệu có thể ảnh hưởng đồ họa, bề mặt và dữ liệu khác của cấu kiện. Mở cấu tạo type của tường, sàn hoặc mái để đối chiếu vị trí các lớp và vùng cắt theo đề. Giá trị Material ID phản ánh mục vật liệu được ghi nhận.",
+      "criterion_ids": ["D28","M23","M33"],
+      "keywords": "vật liệu material lớp cấu tạo layer family type tường sàn mái vật lý"
+    },
+    {
+      "id": "RK-CAD-REFERENCES",
+      "source_id": "A19",
+      "title": "Tệp CAD nhập hoặc liên kết",
+      "text": "Revit hỗ trợ import hoặc link CAD theo cách quản lý khác nhau. Kiểm danh mục tham chiếu và đối tượng import trong bản nộp native. Đối chiếu từng tham chiếu với yêu cầu của bài và giữ bản nguồn khi chuẩn bị bản nộp.",
+      "criterion_ids": ["M25","M34"],
+      "keywords": "cad dwg dxf import link quản lý tham chiếu nguồn"
+    },
+    {
+      "id": "RK-REVIT-LINKS",
+      "source_id": "A20",
+      "title": "Liên kết RVT và phụ thuộc tệp",
+      "text": "Kiểm danh sách Revit Links và phần hình học do mỗi liên kết cung cấp. Xác định cấu kiện nào thực sự thuộc tệp nộp theo phạm vi bài. Ghi nhận link đang nạp hoặc dỡ nạp để giải trình nguồn dữ liệu.",
+      "criterion_ids": ["M24","M34"],
+      "keywords": "revit link rvt external liên kết ngoài phụ thuộc phối hợp"
+    },
+    {
+      "id": "RK-WARNINGS",
+      "source_id": "A21",
+      "title": "Cảnh báo và đối tượng liên quan",
+      "text": "Mở Manage, Inquiry, Review Warnings để đọc từng thông báo và nhận diện đối tượng liên quan. Kiểm lý do trong view phù hợp, sửa theo nguyên nhân rồi lưu và xuất lại để đối chiếu. Số cảnh báo chỉ ghi nhận trạng thái kiểm tại thời điểm xuất.",
+      "criterion_ids": ["M26"],
+      "keywords": "warning cảnh báo review warnings đối tượng trùng lỗi ràng buộc"
+    },
+    {
+      "id": "RK-FAMILIES",
+      "source_id": "A22",
+      "title": "Family in-place và type",
+      "text": "In-place dùng cho hình học riêng trong ngữ cảnh dự án. Kiểm instance và nhu cầu tái sử dụng trước khi chọn family phù hợp theo đề. Đối chiếu category và tham số của type sau khi thay đổi family để giữ thông tin trình bày và thống kê.",
+      "criterion_ids": ["M27","M33"],
+      "keywords": "family in-place loadable instance type cấu kiện tái sử dụng"
+    },
+    {
+      "id": "RK-RUBRIC-DESCRIPTORS",
+      "source_id": "E01",
+      "title": "Mô tả mức đạt và minh chứng",
+      "text": "Rubric làm rõ tiêu chí, mô tả biểu hiện và mức độ thực hiện. Khi cần rà soát thủ công, đối chiếu mô tả của tiêu chí với một tờ, view hoặc cấu kiện cụ thể. Ghi phần đã quan sát, phần cần kiểm thêm và gợi ý chỉnh sửa có thể thực hiện.",
+      "criterion_ids": ["D20","D25","D26","D27","D28","D29","D30","D31","M29","M30","M31","M32","M33","M34"],
+      "keywords": "rubric đánh giá tiêu chí mức độ mô tả minh chứng phản hồi cải thiện textnote ghi chú"
+    },
+    {
+      "id": "RK-RUBRIC-EVIDENCE",
+      "source_id": "E02",
+      "title": "Căn cứ rà soát thủ công",
+      "text": "Diễn giải tiêu chí bằng dấu hiệu có thể quan sát và chỉ ra vị trí trong bài nộp. Khi còn thiếu hình hoặc thông tin, ghi rõ cần kiểm tờ, view hoặc đối tượng nào. Kết luận mức thực hiện cần dùng mô tả của rubric đã chốt.",
+      "criterion_ids": ["D25","D26","D27","D28","D29","D30","D31","M29","M30","M31","M32","M33","M34"],
+      "keywords": "rubric tiêu chí căn cứ chỉ báo kiểm tra thủ công người chấm mức độ minh chứng"
+    },
+    {
+      "id": "RK-SOURCE-TRACEABILITY",
+      "source_id": "K01",
+      "title": "Truy xuất phiên bản mô hình nộp",
+      "text": "Đối chiếu tệp RVT, phiên bản và dấu vân tay nguồn gắn với báo cáo xuất. Ghi tờ, view hoặc mã đối tượng dùng để giải trình. Danh mục cần bám mục đích và định dạng giao nộp của bài thực hành.",
+      "criterion_ids": ["M34"],
+      "keywords": "truy xuất phiên bản tệp nguồn hồ sơ rvt minh chứng bàn giao giao nộp fingerprint"
+    },
+    {
+      "id": "RK-VIEW-TEMPLATES",
+      "source_id": "A23",
+      "title": "View Template và hiển thị nhất quán",
+      "text": "View Template tập hợp thuộc tính như tỷ lệ, bộ môn, mức chi tiết và hiển thị. Kiểm template nào được gán, sau đó mở các view đích để đối chiếu nội dung, phạm vi nhìn và khả năng đọc trên tờ. Kiểm riêng các view khác mục đích.",
+      "criterion_ids": ["D01","D02","D03","D04","D05","D06","D24","D25","D29"],
+      "keywords": "view template mẫu hiển thị tỷ lệ scale visibility graphic discipline detail level"
+    },
+    {
+      "id": "RK-JOIN-GEOMETRY",
+      "source_id": "A24",
+      "title": "Tiếp giáp và thứ tự Join Geometry",
+      "text": "Revit có Join Geometry và Switch Join Order cho các tiếp giáp phù hợp. Mở mặt cắt qua vùng giao để kiểm cấu tạo nét cắt, lớp vật liệu và phần hình học muốn giữ. Đọc ý đồ chi tiết trước khi chọn thao tác nối hoặc đổi thứ tự.",
+      "criterion_ids": ["D28","M30"],
+      "keywords": "join geometry tiếp giáp giao cắt tường sàn mái mối nối thứ tự nối"
+    },
+    {
+      "id": "RK-PLAN-VIEWS",
+      "source_id": "A25",
+      "title": "Mặt bằng, mặt bằng trần và View Range",
+      "text": "Floor Plan và Reflected Ceiling Plan là các loại view khác nhau. Đối chiếu Level liên kết, View Range và vùng cắt trong từng hình biểu diễn. Mở mặt cắt để kiểm trần và cao độ cùng các mặt bằng được dùng trong hồ sơ.",
+      "criterion_ids": ["D01","D02","D23","D29","M12"],
+      "keywords": "mặt bằng trần reflected ceiling plan floor plan view range crop tầng cao độ"
+    },
+    {
+      "id": "RK-TEXT-NOTES",
+      "source_id": "A26",
+      "title": "Ghi chú văn bản và đường dẫn",
+      "text": "Text Note có thể dùng đường dẫn và định dạng chữ riêng. Mở tờ hoặc view có ghi chú để kiểm nội dung, chỗ xuống dòng và điểm chỉ dẫn. Đọc bản xuất để phát hiện chữ chồng nét hoặc ghi chú thiếu ngữ cảnh.",
+      "criterion_ids": ["D20","D27"],
+      "keywords": "text note textnote ghi chú văn bản đường dẫn leader độ đọc nội dung"
+    },
+    {
+      "id": "RK-CEILINGS",
+      "source_id": "A27",
+      "title": "Cấu kiện trần và cốt đặt",
+      "text": "Ceiling là cấu kiện tạo ở cao độ tương đối so với Level. Dùng mặt bằng trần để đối chiếu vùng trần theo phòng, rồi mở mặt cắt hoặc thuộc tính Ceiling để kiểm cốt đặt và đường bao theo đề.",
+      "criterion_ids": ["D02","M12"],
+      "keywords": "ceiling trần cấu kiện cốt đặt offset reflected ceiling plan biên trần"
+    }
+  ]
+}

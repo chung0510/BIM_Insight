@@ -23,6 +23,11 @@ fn parse_connection(line: &str) -> Result<Connection, String> {
     let port = connection
         .base_url
         .strip_prefix("http://127.0.0.1:")
+        .filter(|value| {
+            !value.is_empty()
+                && !value.starts_with('0')
+                && value.bytes().all(|byte| byte.is_ascii_digit())
+        })
         .and_then(|value| value.parse::<u16>().ok())
         .filter(|port| *port > 0);
     if port.is_none()
@@ -35,6 +40,17 @@ fn parse_connection(line: &str) -> Result<Connection, String> {
         return Err("Kết nối bộ xử lý không hợp lệ.".into());
     }
     Ok(connection)
+}
+
+fn parse_gateway(url: Option<&str>, token: Option<&str>) -> Result<Option<Connection>, String> {
+    match (url, token) {
+        (None, None) => Ok(None),
+        (Some(base_url), Some(token)) => {
+            parse_connection(&serde_json::json!({"base_url": base_url, "token": token}).to_string())
+                .map(Some)
+        }
+        _ => Err("Cần đủ địa chỉ và token của gateway tin cậy trên máy.".into()),
+    }
 }
 
 struct Running {
@@ -103,6 +119,24 @@ impl BackendState {
     }
 
     fn connection(&self, _app: &AppHandle) -> Result<Connection, String> {
+        let gateway_url = std::env::var_os("BIM_TRUSTED_GATEWAY_URL");
+        let gateway_token = std::env::var_os("BIM_TRUSTED_GATEWAY_TOKEN");
+        if gateway_url
+            .as_ref()
+            .is_some_and(|value| value.to_str().is_none())
+            || gateway_token
+                .as_ref()
+                .is_some_and(|value| value.to_str().is_none())
+        {
+            return Err("Kết nối gateway không hợp lệ.".into());
+        }
+        if let Some(connection) = parse_gateway(
+            gateway_url.as_deref().and_then(|value| value.to_str()),
+            gateway_token.as_deref().and_then(|value| value.to_str()),
+        )? {
+            // External gateway ownership stays with its launcher, never with this app's shutdown.
+            return Ok(connection);
+        }
         let mut state = self.0.lock().map_err(|_| "Bộ xử lý đang bận.")?;
         if let Some(running) = state.as_mut() {
             if matches!(running.child.try_wait(), Ok(None)) {
@@ -218,7 +252,7 @@ pub async fn backend_connection(
 
 #[cfg(test)]
 mod tests {
-    use super::parse_connection;
+    use super::{parse_connection, parse_gateway};
 
     #[test]
     fn rejects_remote_or_invalid_processor_handshake() {
@@ -228,5 +262,29 @@ mod tests {
             parse_connection(r#"{"base_url":"http://127.0.0.1:12345","token":"short"}"#).is_err()
         );
         assert!(parse_connection(r#"{"base_url":"http://127.0.0.1:12345","token":"abcdefghijklmnopqrstuvwxyz1234567890"}"#).is_ok());
+    }
+
+    #[test]
+    fn gateway_requires_both_values_and_a_strict_loopback_connection() {
+        let token = "abcdefghijklmnopqrstuvwxyz1234567890";
+        assert!(parse_gateway(None, None).unwrap().is_none());
+        assert!(parse_gateway(Some("http://127.0.0.1:12345"), None).is_err());
+        assert!(parse_gateway(None, Some(token)).is_err());
+        assert!(parse_gateway(Some(""), Some("")).is_err());
+        for url in [
+            "https://example.com",
+            "http://localhost:12345",
+            "http://127.0.0.1:+12345",
+            "http://127.0.0.1:0",
+            "http://127.0.0.1:65536",
+            "http://127.0.0.1:12345/",
+        ] {
+            assert!(parse_gateway(Some(url), Some(token)).is_err());
+        }
+        let connection = parse_gateway(Some("http://127.0.0.1:12345"), Some(token))
+            .unwrap()
+            .unwrap();
+        assert_eq!(connection.base_url, "http://127.0.0.1:12345");
+        assert_eq!(connection.token, token);
     }
 }

@@ -1,0 +1,1334 @@
+{
+  "version": "2.0.2",
+  "purpose": "Criterion-specific Revit application guidance; rubric thresholds are teaching requirements, not building-code acceptance.",
+  "rubric_sha256": "81e23e778541b2f0023c1303e99e2b4cc3823c11ff2921b49d3b23fca6c8727c",
+  "reviewed_on": "2026-12-15",
+  "sources": [
+    {
+      "id": "A01",
+      "title": "Project Views",
+      "publisher": "Autodesk",
+      "url": "https://help.autodesk.com/cloudhelp/2027/ENU/Revit-DocumentPresent/files/GUID-8B1294DC-617E-48F9-AC18-A998F43384C9.htm",
+      "accessed_on": "2026-11-21",
+      "supports": "Các loại hình biểu diễn và quan hệ với cơ sở dữ liệu mô hình.",
+      "limitation": "Không ấn định số view hoặc xác nhận nội dung view."
+    },
+    {
+      "id": "A02",
+      "title": "Sheets",
+      "publisher": "Autodesk",
+      "url": "https://help.autodesk.com/cloudhelp/2027/ENU/Revit-DocumentPresent/files/GUID-3F663CC2-A83E-409F-94F8-ACE7737AE59C.htm",
+      "accessed_on": "2026-11-21",
+      "supports": "Sheet là nơi tổ chức các view và schedule để lập hồ sơ.",
+      "limitation": "Không quy định số tờ, cách đặt tên duy nhất hoặc trọng số chấm."
+    },
+    {
+      "id": "A03",
+      "title": "About Title Blocks",
+      "publisher": "Autodesk",
+      "url": "https://help.autodesk.com/cloudhelp/2027/ENU/Revit-DocumentPresent/files/GUID-BF1569A8-9FC7-4005-928F-86A9B3B87562.htm",
+      "accessed_on": "2026-11-21",
+      "supports": "Khung tên định nghĩa hình thức và thông tin tờ.",
+      "limitation": "Có TitleBlock chưa chứng minh thông tin đầy đủ hoặc bố cục tốt."
+    },
+    {
+      "id": "A04",
+      "title": "Schedules",
+      "publisher": "Autodesk",
+      "url": "https://help.autodesk.com/cloudhelp/2027/ENU/Revit-DocumentPresent/files/GUID-F50D6FF4-859E-43A2-A2F6-81C84A1BA0EB.htm",
+      "accessed_on": "2026-11-21",
+      "supports": "Bảng thống kê trình bày dữ liệu thành phần mô hình.",
+      "limitation": "Không quy định ba loại bảng hay số bảng bắt buộc cho bài này."
+    },
+    {
+      "id": "A05",
+      "title": "Dimensions",
+      "publisher": "Autodesk",
+      "url": "https://help.autodesk.com/cloudhelp/2027/ENU/Revit-DocumentPresent/files/GUID-A7C5D9BD-BA91-4D94-9073-7C1C158A3910.htm",
+      "accessed_on": "2026-11-21",
+      "supports": "Dimension cố định lưu số đo trong view và hồ sơ.",
+      "limitation": "Đếm Dimension không xác minh đầy đủ chuỗi kích thước hay giá trị ghi đè."
+    },
+    {
+      "id": "A06",
+      "title": "Tags",
+      "publisher": "Autodesk",
+      "url": "https://help.autodesk.com/cloudhelp/2027/ENU/Revit-DocumentPresent/files/GUID-0BF5C1C2-445E-43E6-9680-40C2818A8BAF.htm",
+      "accessed_on": "2026-11-21",
+      "supports": "Tag nhận diện cấu kiện, thông tin nhãn gắn với tham số.",
+      "limitation": "IndependentTag không bao phủ mọi loại RoomTag/keynote hoặc nhãn có chữ sai."
+    },
+    {
+      "id": "A07",
+      "title": "Video: Change the Scale of a View",
+      "publisher": "Autodesk",
+      "url": "https://help.autodesk.com/cloudhelp/2027/ENU/Revit-DocumentPresent/files/GUID-46AF1A91-CF53-4B99-A795-CD182EBD8DBF.htm",
+      "accessed_on": "2026-11-21",
+      "supports": "Tỷ lệ ảnh hưởng cách thể hiện hình học và chú thích trên tờ.",
+      "limitation": "Danh sách tỷ lệ cho phép là quy ước bài học, không rút từ video."
+    },
+    {
+      "id": "A08",
+      "title": "Level Instance Properties",
+      "publisher": "Autodesk",
+      "url": "https://help.autodesk.com/cloudhelp/2027/ENU/Revit-Model/files/GUID-5F22D076-345B-4539-9362-483CF898A77E.htm",
+      "accessed_on": "2026-11-21",
+      "supports": "Phân biệt cao độ datum, Building Story và Level phụ.",
+      "limitation": "Không bắt buộc ba Level/hai Building Story cho mọi nhà hai tầng."
+    },
+    {
+      "id": "A09",
+      "title": "Model Layout",
+      "publisher": "Autodesk",
+      "url": "https://help.autodesk.com/cloudhelp/2027/ENU/Revit-Model/files/GUID-00D47820-7F7E-4677-BADA-A8CBAD614A16.htm",
+      "accessed_on": "2026-11-21",
+      "supports": "Thiết lập Level, Grid và vị trí làm hệ tham chiếu.",
+      "limitation": "Không đưa ngưỡng tối thiểu bốn Grid hoặc khoảng cách trục."
+    },
+    {
+      "id": "A10",
+      "title": "Set Project Units",
+      "publisher": "Autodesk",
+      "url": "https://help.autodesk.com/cloudhelp/2027/ENU/Revit-Customize/files/GUID-3128F39D-34A3-4D09-A5BC-86C8D7300895.htm",
+      "accessed_on": "2026-11-21",
+      "supports": "Project Units thiết lập định dạng hiển thị các đại lượng.",
+      "limitation": "Định dạng mm không thay đơn vị nội bộ hoặc đảm bảo kích thước thiết kế đúng."
+    },
+    {
+      "id": "A11",
+      "title": "Part 2: Create Walls",
+      "publisher": "Autodesk",
+      "url": "https://help.autodesk.com/cloudhelp/2027/ENU/Revit-GetStarted/files/GUID-30D3A26F-42FF-40FA-83D2-B43EA67F3ECD.htm",
+      "accessed_on": "2026-11-21",
+      "supports": "Thao tác tạo tường theo Level và ràng buộc.",
+      "limitation": "Ví dụ hướng dẫn không là quy chuẩn chiều cao/bề dày hoặc lời giải bài này."
+    },
+    {
+      "id": "A12",
+      "title": "Part 4: Create a Floor",
+      "publisher": "Autodesk",
+      "url": "https://help.autodesk.com/cloudhelp/2027/ENU/Revit-GetStarted/files/GUID-02936CA2-FE9E-4625-A2A6-A45324937847.htm",
+      "accessed_on": "2026-11-21",
+      "supports": "Thao tác tạo sàn native trong bài mô hình kiến trúc.",
+      "limitation": "Không chứng minh số sàn, phạm vi sàn hoặc độ an toàn kết cấu."
+    },
+    {
+      "id": "A13",
+      "title": "Part 5: Create a Roof",
+      "publisher": "Autodesk",
+      "url": "https://help.autodesk.com/cloudhelp/2027/ENU/Revit-GetStarted/files/GUID-5924644F-C73E-4B76-897D-B181EE9F1B16.htm",
+      "accessed_on": "2026-11-21",
+      "supports": "Thao tác tạo mái native trong Revit.",
+      "limitation": "Không chọn hộ kiểu mái, độ dốc hay cấu tạo cho công trình."
+    },
+    {
+      "id": "A14",
+      "title": "Part 6: Place Doors",
+      "publisher": "Autodesk",
+      "url": "https://help.autodesk.com/cloudhelp/2027/ENU/Revit-GetStarted/files/GUID-6CA4C036-034D-4410-A3AB-5CBC492C3A83.htm",
+      "accessed_on": "2026-11-21",
+      "supports": "Bố trí family cửa đi trong mô hình kiến trúc.",
+      "limitation": "Không đặt ngưỡng chiều rộng, thoát nạn hoặc chứng nhận host đúng vị trí."
+    },
+    {
+      "id": "A15",
+      "title": "Part 7: Place Windows",
+      "publisher": "Autodesk",
+      "url": "https://help.autodesk.com/cloudhelp/2027/ENU/Revit-GetStarted/files/GUID-27E9FE5D-6B1D-407C-9DBA-36D61F301DAF.htm",
+      "accessed_on": "2026-11-21",
+      "supports": "Bố trí và căn chỉnh cửa sổ theo hình biểu diễn.",
+      "limitation": "Không chứng minh thông gió/chiếu sáng hay kích thước tối thiểu."
+    },
+    {
+      "id": "A16",
+      "title": "Part 9: Create Stairs and Railings",
+      "publisher": "Autodesk",
+      "url": "https://help.autodesk.com/cloudhelp/2027/ENU/Revit-GetStarted/files/GUID-82E544DF-E250-4F7C-BE5A-4E83989F85E7.htm",
+      "accessed_on": "2026-11-21",
+      "supports": "Dựng và phối hợp thang trong mô hình.",
+      "limitation": "Không dùng ví dụ để chứng nhận kích thước bậc, khoảng thông thủy hoặc an toàn."
+    },
+    {
+      "id": "A17",
+      "title": "Troubleshooting: Rooms",
+      "publisher": "Autodesk",
+      "url": "https://help.autodesk.com/cloudhelp/2027/ENU/Revit-Troubleshooting/files/GUID-E11AD695-DB31-4C1C-9702-E0EF611D838C.htm",
+      "accessed_on": "2026-11-21",
+      "supports": "Các trường hợp Room không kín, chồng lấn hoặc lỗi diện tích.",
+      "limitation": "Diện tích dương chưa chứng minh toàn bộ công năng và biên Room đúng."
+    },
+    {
+      "id": "A18",
+      "title": "About Materials",
+      "publisher": "Autodesk",
+      "url": "https://help.autodesk.com/cloudhelp/2027/ENU/Revit-Customize/files/GUID-8E88F590-4864-4C60-9433-4A70AC066605.htm",
+      "accessed_on": "2026-11-21",
+      "supports": "Vai trò hiển thị và dữ liệu của vật liệu.",
+      "limitation": "Có MaterialId không xác nhận cấu tạo lớp hoặc thông số vật lý đúng."
+    },
+    {
+      "id": "A19",
+      "title": "About Importing or Linking CAD Files",
+      "publisher": "Autodesk",
+      "url": "https://help.autodesk.com/cloudhelp/2027/ENU/Revit-Model/files/GUID-630EC38E-37FE-41BC-8369-2238825BF4F6.htm",
+      "accessed_on": "2026-11-21",
+      "supports": "CAD có thể import/link; link thường thuận tiện quản lý.",
+      "limitation": "Không hỗ trợ kết luận mọi CAD/link là lỗi. Quy định không CAD chỉ dành cho bài native này."
+    },
+    {
+      "id": "A20",
+      "title": "Performance Considerations when Importing and Linking Files",
+      "publisher": "Autodesk",
+      "url": "https://help.autodesk.com/cloudhelp/2027/ENU/Revit-Customize/files/GUID-E36C06FA-6802-4E0F-A4C6-659DEC351939.htm",
+      "accessed_on": "2026-11-21",
+      "supports": "Quản lý file ngoài có ảnh hưởng hiệu năng; dự án lớn có thể cần link.",
+      "limitation": "Không yêu cầu mọi dự án độc lập hoặc không có RevitLinkInstance."
+    },
+    {
+      "id": "A21",
+      "title": "Review Warning Messages",
+      "publisher": "Autodesk",
+      "url": "https://help.autodesk.com/cloudhelp/2027/ENU/Revit-Troubleshooting/files/GUID-F0945713-4389-4F8E-B5DB-DCE03A8C1ADF.htm",
+      "accessed_on": "2026-11-21",
+      "supports": "Danh sách warning phục vụ rà soát vấn đề.",
+      "limitation": "Không yêu cầu mọi warning phải bằng 0; ngưỡng 0 là mục tiêu của bài học."
+    },
+    {
+      "id": "A22",
+      "title": "In-Place Elements",
+      "publisher": "Autodesk",
+      "url": "https://help.autodesk.com/cloudhelp/2027/ENU/Revit-Model/files/GUID-B63B71A6-E8F2-40C9-9CAC-FFB738C431E4.htm",
+      "accessed_on": "2026-11-21",
+      "supports": "In-place hợp lệ cho hình học riêng; lạm dụng có thể tăng kích thước/giảm hiệu năng.",
+      "limitation": "Không cấm in-place chung. Bài này chọn dùng family native/tái sử dụng để đánh giá kỹ năng."
+    },
+    {
+      "id": "E01",
+      "title": "Creating and Using Rubrics",
+      "publisher": "Carnegie Mellon University · Eberly Center",
+      "url": "https://www.cmu.edu/teaching/assessment/assesslearning/rubrics.html",
+      "accessed_on": "2026-11-21",
+      "supports": "Rubric cần tiêu chí, mô tả biểu hiện và mức thực hiện rõ ràng.",
+      "limitation": "Chỉ làm căn cứ phương pháp; không cung cấp 65 tiêu chí BIM hay trọng số 60/40."
+    },
+    {
+      "id": "E02",
+      "title": "Using rubrics",
+      "publisher": "Cornell University · Center for Teaching Innovation",
+      "url": "https://teaching.cornell.edu/teaching-resources/assessing-student-learning/using-rubrics",
+      "accessed_on": "2026-11-21",
+      "supports": "Chỉ báo quan sát được, thang mức phân biệt và hiệu chỉnh qua phản hồi.",
+      "limitation": "Không thay kiểm thử bài thật, hiệu chuẩn người chấm hoặc xác nhận của giảng viên."
+    },
+    {
+      "id": "K01",
+      "title": "Guidance Part D: Developing information requirements · Edition 2, February 2021",
+      "publisher": "UK BIM Framework",
+      "url": "https://www.ukbimframework.org/wp-content/uploads/2021/02/Guidance-Part-D_Developing-information-requirements_Edition-2.pdf",
+      "accessed_on": "2026-11-21",
+      "supports": "Mục 1.5.8, trang in 35/PDF 37: yêu cầu thông tin có cấu trúc có thể chuyển thành quy tắc kiểm; phải rõ metadata, đơn vị và điều kiện chấp nhận.",
+      "limitation": "Hướng dẫn 2021 được tham khảo về phương pháp, không phải toàn văn ISO, chứng chỉ tuân thủ hay nguồn của các ngưỡng bài học."
+    }
+  ],
+  "recipes": {
+    "D01": {
+      "terms": [
+        "FloorPlan"
+      ],
+      "unit": "view mặt bằng kiến trúc",
+      "inspect": "Mở Floor Plans trong Project Browser và kiểm Level của từng view.",
+      "fix_steps": [
+        "Mở Floor Plans trong Project Browser và kiểm Level của từng view.",
+        "Tạo Floor Plan cho tầng còn thiếu; loại view template khỏi số lượng đối chiếu."
+      ],
+      "verify": "Mở từng mặt bằng để kiểm phạm vi, Level và số view được đếm.",
+      "source_ids": [
+        "A01"
+      ]
+    },
+    "D02": {
+      "terms": [
+        "CeilingPlan"
+      ],
+      "unit": "view mặt bằng trần",
+      "inspect": "Mở Reflected Ceiling Plans và kiểm các tầng thuộc phạm vi có trần.",
+      "fix_steps": [
+        "Mở Reflected Ceiling Plans và kiểm các tầng thuộc phạm vi có trần.",
+        "Tạo Ceiling Plan cho tầng còn thiếu, chọn đúng Level và kiểm View Range."
+      ],
+      "verify": "Kiểm hai mặt bằng trần khác view và đọc lại số lượng CeilingPlan.",
+      "source_ids": [
+        "A01"
+      ]
+    },
+    "D03": {
+      "terms": [
+        "Elevation"
+      ],
+      "unit": "view mặt đứng",
+      "inspect": "Mở các view Elevation và kiểm hướng nhìn của bốn phía.",
+      "fix_steps": [
+        "Mở các view Elevation và kiểm hướng nhìn của bốn phía.",
+        "Tạo mặt đứng còn thiếu bằng Elevation, đặt marker và chỉnh crop cho công trình."
+      ],
+      "verify": "Đối chiếu số view Elevation khác nhau và nội dung từng phía.",
+      "source_ids": [
+        "A01"
+      ]
+    },
+    "D04": {
+      "terms": [
+        "Section"
+      ],
+      "unit": "view mặt cắt",
+      "inspect": "Mở Sections và kiểm vị trí đường cắt qua công trình, gồm vùng thang nếu đề yêu cầu.",
+      "fix_steps": [
+        "Mở Sections và kiểm vị trí đường cắt qua công trình, gồm vùng thang nếu đề yêu cầu.",
+        "Tạo Section ở vị trí còn thiếu rồi chỉnh crop và phạm vi cắt."
+      ],
+      "verify": "Đọc lại số view Section; kiểm hình cắt chứ không chỉ tên view.",
+      "source_ids": [
+        "A01"
+      ]
+    },
+    "D05": {
+      "terms": [
+        "3D"
+      ],
+      "unit": "view 3D",
+      "inspect": "Mở 3D Views và kiểm view có đang là template hay không.",
+      "fix_steps": [
+        "Mở 3D Views và kiểm view có đang là template hay không.",
+        "Tạo view phối cảnh hoặc trục đo để thể hiện mô hình, chỉnh góc nhìn và Section Box khi cần."
+      ],
+      "verify": "Mở view 3D thực và kiểm nó được Add-in nhận diện.",
+      "source_ids": [
+        "A01"
+      ]
+    },
+    "D06": {
+      "terms": [
+        "Detail"
+      ],
+      "unit": "Detail view",
+      "inspect": "Kiểm nhóm Detail Views và loại view của chi tiết hiện có.",
+      "fix_steps": [
+        "Kiểm nhóm Detail Views và loại view của chi tiết hiện có.",
+        "Tạo detail callout/Detail view cho vùng cần diễn giải; DraftingView hoặc Legend không được tính ở tiêu chí này."
+      ],
+      "verify": "Mở Detail view và xác nhận bộ đếm views.details tăng theo đúng loại view.",
+      "source_ids": [
+        "A01"
+      ]
+    },
+    "D07": {
+      "terms": [
+        "Sheet"
+      ],
+      "unit": "tờ bản vẽ thực",
+      "inspect": "Kiểm Sheets trong Project Browser và phân biệt sheet thực với placeholder.",
+      "fix_steps": [
+        "Kiểm Sheets trong Project Browser và phân biệt sheet thực với placeholder.",
+        "Tạo Sheet thực với khung tên phù hợp và tổ chức bộ tờ theo bài nộp."
+      ],
+      "verify": "Mở tờ vừa tạo; kiểm bộ đếm không chỉ gồm placeholder.",
+      "source_ids": [
+        "A02"
+      ]
+    },
+    "D08": {
+      "terms": [
+        "TitleBlock"
+      ],
+      "unit": "tờ thiếu khung tên",
+      "inspect": "Mở các Sheet theo ID minh chứng và kiểm instance TitleBlock.",
+      "fix_steps": [
+        "Mở các Sheet theo ID minh chứng và kiểm instance TitleBlock.",
+        "Đặt TitleBlock phù hợp vào tờ đang thiếu rồi kiểm vùng in."
+      ],
+      "verify": "Đọc lại số tờ thiếu khung tên; nếu quần thể tờ rỗng cần tạo hồ sơ trước.",
+      "source_ids": [
+        "A03"
+      ]
+    },
+    "D09": {
+      "terms": [
+        "Sheet"
+      ],
+      "unit": "tờ thiếu tên hoặc số hiệu",
+      "inspect": "Mở Sheet được dẫn và kiểm Sheet Number cùng Sheet Name.",
+      "fix_steps": [
+        "Mở Sheet được dẫn và kiểm Sheet Number cùng Sheet Name.",
+        "Điền số hiệu và tên tờ có ý nghĩa, loại khoảng trắng trống."
+      ],
+      "verify": "Chạy lại và kiểm số tờ còn thiếu nhãn.",
+      "source_ids": [
+        "A02"
+      ]
+    },
+    "D10": {
+      "terms": [
+        "Sheet"
+      ],
+      "unit": "tờ có tên trùng",
+      "inspect": "Đối chiếu tên các Sheet sau khi bỏ khoảng trắng thừa và khác biệt hoa/thường.",
+      "fix_steps": [
+        "Đối chiếu tên các Sheet sau khi bỏ khoảng trắng thừa và khác biệt hoa/thường.",
+        "Đổi tên tờ bị trùng theo nội dung; giữ số hiệu và danh mục tờ nhất quán."
+      ],
+      "verify": "Kiểm lại các tên đã chuẩn hóa và số tờ có tên trùng.",
+      "source_ids": [
+        "A02"
+      ]
+    },
+    "D11": {
+      "terms": [
+        "FloorPlan"
+      ],
+      "unit": "mặt bằng đã đặt lên Sheet",
+      "inspect": "Mở Sheet và xác nhận Floor Plan đã có Viewport.",
+      "fix_steps": [
+        "Mở Sheet và xác nhận Floor Plan đã có Viewport.",
+        "Kéo mặt bằng tầng còn thiếu từ Project Browser vào Sheet thực; tạo Sheet nếu cần."
+      ],
+      "verify": "Đếm các FloorPlan khác ViewId đã được đặt, không chỉ số Viewport trùng.",
+      "source_ids": [
+        "A02"
+      ]
+    },
+    "D12": {
+      "terms": [
+        "Elevation"
+      ],
+      "unit": "mặt đứng đã đặt lên Sheet",
+      "inspect": "Kiểm Viewport của các view Elevation trong bộ tờ.",
+      "fix_steps": [
+        "Kiểm Viewport của các view Elevation trong bộ tờ.",
+        "Đặt các Elevation còn thiếu lên Sheet; kiểm đúng hướng và crop."
+      ],
+      "verify": "Đếm lại các Elevation khác ViewId đã có trên Sheet thực.",
+      "source_ids": [
+        "A02"
+      ]
+    },
+    "D13": {
+      "terms": [
+        "Section"
+      ],
+      "unit": "mặt cắt đã đặt lên Sheet",
+      "inspect": "Mở Sections và Sheets để phân biệt view đã tạo với view đã đặt lên tờ.",
+      "fix_steps": [
+        "Mở Sections và Sheets để phân biệt view đã tạo với view đã đặt lên tờ.",
+        "Kéo Section còn thiếu từ Project Browser vào Sheet thực để có đủ các mặt cắt khác ViewId."
+      ],
+      "verify": "Kiểm Viewport của từng Section rồi chạy lại Add-in; chỉ tạo Section chưa đủ cho mục đặt lên tờ.",
+      "source_ids": [
+        "A02"
+      ]
+    },
+    "D14": {
+      "terms": [
+        "Detail"
+      ],
+      "unit": "Detail view đã đặt lên Sheet",
+      "inspect": "Mở Detail Views và kiểm Sheet chứa Viewport của chi tiết.",
+      "fix_steps": [
+        "Mở Detail Views và kiểm Sheet chứa Viewport của chi tiết.",
+        "Đặt một Detail view lên Sheet thực; nếu chưa có, tạo detail callout đúng loại trước."
+      ],
+      "verify": "Đọc lại bộ đếm Detail view đã đặt; DraftingView/Legend không thay Detail trong rubric hiện tại.",
+      "source_ids": [
+        "A02"
+      ]
+    },
+    "D15": {
+      "terms": [
+        "Schedule",
+        "Doors"
+      ],
+      "unit": "bảng thống kê cửa đi",
+      "inspect": "Mở Schedules/Quantities và kiểm Category của bảng cửa đi.",
+      "fix_steps": [
+        "Mở Schedules/Quantities và kiểm Category của bảng cửa đi.",
+        "Dùng Schedule/Quantities, chọn Doors, rồi chọn các field cần cho bảng cửa đi."
+      ],
+      "verify": "Kiểm field/filter và dữ liệu cửa, lưu RVT rồi tự kiểm; một bảng trống vẫn cần rà riêng nội dung theo D30.",
+      "source_ids": [
+        "A04"
+      ]
+    },
+    "D16": {
+      "terms": [
+        "Schedule",
+        "Windows"
+      ],
+      "unit": "bảng thống kê cửa sổ",
+      "inspect": "Mở Schedules/Quantities và kiểm Category Windows.",
+      "fix_steps": [
+        "Mở Schedules/Quantities và kiểm Category Windows.",
+        "Tạo Schedule/Quantities cho Windows và chọn các field theo yêu cầu bảng cửa sổ."
+      ],
+      "verify": "Kiểm filter, loại cửa và dữ liệu từng hàng rồi chạy lại bộ đếm.",
+      "source_ids": [
+        "A04"
+      ]
+    },
+    "D17": {
+      "terms": [
+        "Schedule",
+        "Rooms"
+      ],
+      "unit": "bảng thống kê phòng",
+      "inspect": "Mở bảng Room Schedule và đối chiếu Category Rooms cùng phase.",
+      "fix_steps": [
+        "Mở bảng Room Schedule và đối chiếu Category Rooms cùng phase.",
+        "Tạo Schedule/Quantities cho Rooms, thêm thông tin phòng theo đề và kiểm bộ lọc."
+      ],
+      "verify": "Đối chiếu Room Number, diện tích và hàng dữ liệu; sau đó tự kiểm lại.",
+      "source_ids": [
+        "A04"
+      ]
+    },
+    "D18": {
+      "terms": [
+        "Schedule",
+        "Sheet"
+      ],
+      "unit": "bảng thống kê đã đặt lên Sheet",
+      "inspect": "Kiểm các Schedule và vị trí đặt của chúng trên Sheet.",
+      "fix_steps": [
+        "Kiểm các Schedule và vị trí đặt của chúng trên Sheet.",
+        "Kéo bảng thống kê cần nộp từ Project Browser lên Sheet thực, chỉnh độ rộng cột để đọc được."
+      ],
+      "verify": "Xác nhận có ScheduleSheetInstance; bảng revision trong khung tên không được tính.",
+      "source_ids": [
+        "A04"
+      ]
+    },
+    "D19": {
+      "terms": [
+        "Dimension",
+        "kích thước"
+      ],
+      "unit": "đối tượng kích thước",
+      "inspect": "Mở mặt bằng/mặt cắt và kiểm Dimension thuộc nhóm view được xét.",
+      "fix_steps": [
+        "Mở mặt bằng/mặt cắt và kiểm Dimension thuộc nhóm view được xét.",
+        "Bổ sung kích thước bằng công cụ Dimension cho các đối tượng cần thể hiện theo đề."
+      ],
+      "verify": "Kiểm tham chiếu và giá trị hiển thị; số lượng Dimension không chứng minh đủ toàn bộ kích thước.",
+      "source_ids": [
+        "A05"
+      ]
+    },
+    "D20": {
+      "terms": [
+        "Text",
+        "ghi chú"
+      ],
+      "unit": "ghi chú văn bản",
+      "inspect": "Mở view hoặc Sheet cần chú giải và kiểm TextNote.",
+      "fix_steps": [
+        "Mở view hoặc Sheet cần chú giải và kiểm TextNote.",
+        "Thêm Text Note vào đúng view, ghi nội dung cần thiết và kiểm chỗ đặt chữ."
+      ],
+      "verify": "Đọc bản xuất đúng khổ để kiểm chữ và bộ đếm TextNote.",
+      "source_ids": [
+        "A02",
+        "E01"
+      ]
+    },
+    "D21": {
+      "terms": [
+        "Tag",
+        "nhãn"
+      ],
+      "unit": "nhãn cấu kiện",
+      "inspect": "Mở view bản vẽ và kiểm các tag thuộc đúng category.",
+      "fix_steps": [
+        "Mở view bản vẽ và kiểm các tag thuộc đúng category.",
+        "Đặt Tag cho cấu kiện cần nhận diện bằng family nhãn phù hợp."
+      ],
+      "verify": "Kiểm nhãn trỏ đúng đối tượng và tham số thể hiện.",
+      "source_ids": [
+        "A06"
+      ]
+    },
+    "D22": {
+      "terms": [
+        "Tag",
+        "nhãn"
+      ],
+      "unit": "nhãn mồ côi",
+      "inspect": "Dùng ID minh chứng để tìm tag bị mất tham chiếu trong view.",
+      "fix_steps": [
+        "Dùng ID minh chứng để tìm tag bị mất tham chiếu trong view.",
+        "Gắn lại tag vào cấu kiện đúng; loại nhãn không còn cần thiết sau khi đối chiếu hồ sơ."
+      ],
+      "verify": "Chạy lại để kiểm số IndependentTag.IsOrphaned còn lại.",
+      "source_ids": [
+        "A06"
+      ]
+    },
+    "D23": {
+      "terms": [
+        "Level",
+        "mặt bằng"
+      ],
+      "unit": "view mặt bằng thiếu Level",
+      "inspect": "Kiểm Associated Level/GenLevel của Floor Plan và Ceiling Plan được dẫn.",
+      "fix_steps": [
+        "Kiểm Associated Level/GenLevel của Floor Plan và Ceiling Plan được dẫn.",
+        "Tạo lại hoặc chọn view mặt bằng gắn với Level hợp lệ thay cho view sai nguồn."
+      ],
+      "verify": "Mở mặt cắt để đối chiếu cốt và chạy lại kiểm tra GenLevel.",
+      "source_ids": [
+        "A08"
+      ]
+    },
+    "D24": {
+      "terms": [
+        "Scale",
+        "tỷ lệ"
+      ],
+      "unit": "view có tỷ lệ ngoài danh sách đề",
+      "inspect": "Mở Properties của view bản vẽ và kiểm View Scale.",
+      "fix_steps": [
+        "Mở Properties của view bản vẽ và kiểm View Scale.",
+        "Đổi Scale theo danh sách cho phép của đề; kiểm View Template nếu Scale đang bị khóa."
+      ],
+      "verify": "Đọc bản xuất sau đổi tỷ lệ để kiểm chữ, nét và phần hình biểu diễn.",
+      "source_ids": [
+        "A07"
+      ]
+    },
+    "D25": {
+      "terms": [
+        "Sheet",
+        "bố cục"
+      ],
+      "unit": "mục rà soát bố cục",
+      "inspect": "Mở PDF hoặc Sheet đúng khổ, đối chiếu vùng hình, chữ và khung tên.",
+      "fix_steps": [
+        "Mở PDF hoặc Sheet đúng khổ, đối chiếu vùng hình, chữ và khung tên.",
+        "Ghi rõ tờ/vùng chồng lấn hoặc bị cắt; bố trí lại Viewport theo thứ bậc thông tin."
+      ],
+      "verify": "Xuất lại đúng khổ và ghi căn cứ tờ/vùng đã kiểm; số tờ không đủ để chấm bố cục.",
+      "source_ids": [
+        "A02",
+        "A03",
+        "E01",
+        "E02"
+      ]
+    },
+    "D26": {
+      "terms": [
+        "Dimension",
+        "kích thước"
+      ],
+      "unit": "mục rà soát kích thước",
+      "inspect": "Đối chiếu kích thước tổng thể, trục, lỗ mở và cao độ với mô hình cùng đề bài.",
+      "fix_steps": [
+        "Đối chiếu kích thước tổng thể, trục, lỗ mở và cao độ với mô hình cùng đề bài.",
+        "Ghi view và ID Dimension sai/thiếu; sửa tham chiếu hoặc bổ sung chuỗi kích thước cần thiết."
+      ],
+      "verify": "Kiểm số đo, đơn vị và vị trí trên bản xuất sau chỉnh sửa.",
+      "source_ids": [
+        "A05",
+        "E01",
+        "E02"
+      ]
+    },
+    "D27": {
+      "terms": [
+        "Tag",
+        "Text",
+        "chữ",
+        "nhãn"
+      ],
+      "unit": "mục rà soát chữ và nhãn",
+      "inspect": "Đọc nhãn, ký hiệu, ghi chú ở đúng khổ xuất và vị trí thể hiện.",
+      "fix_steps": [
+        "Đọc nhãn, ký hiệu, ghi chú ở đúng khổ xuất và vị trí thể hiện.",
+        "Ghi rõ vùng khó đọc/chồng lấn, điều chỉnh cỡ chữ hoặc bố trí và kiểm đối tượng được gắn nhãn."
+      ],
+      "verify": "Đọc lại bản xuất và lưu ID/tờ minh chứng cho nhận xét.",
+      "source_ids": [
+        "A06",
+        "E01",
+        "E02"
+      ]
+    },
+    "D28": {
+      "terms": [
+        "Detail",
+        "chi tiết"
+      ],
+      "unit": "mục rà soát chi tiết cấu tạo",
+      "inspect": "Mở Detail view cùng vị trí gọi và cấu tạo type liên quan.",
+      "fix_steps": [
+        "Mở Detail view cùng vị trí gọi và cấu tạo type liên quan.",
+        "Đối chiếu lớp cấu tạo, ký hiệu và nội dung chi tiết bắt buộc với yêu cầu bài."
+      ],
+      "verify": "Ghi ViewId/element ID cùng căn cứ; hình chi tiết hiện diện chưa xác nhận cấu tạo đúng.",
+      "source_ids": [
+        "A01",
+        "A11",
+        "E01",
+        "E02"
+      ]
+    },
+    "D29": {
+      "terms": [
+        "mặt bằng",
+        "mặt đứng",
+        "mặt cắt"
+      ],
+      "unit": "mục rà soát phối hợp hình biểu diễn",
+      "inspect": "Mở mặt bằng hai tầng, các mặt đứng và mặt cắt qua vị trí cần kiểm.",
+      "fix_steps": [
+        "Mở mặt bằng hai tầng, các mặt đứng và mặt cắt qua vị trí cần kiểm.",
+        "Đối chiếu cốt, lỗ mở và chi tiết giữa các view; kiểm crop, phase và phần tử bị ẩn trước khi sửa mô hình."
+      ],
+      "verify": "Ghi cặp view và vị trí sai khác, đối chiếu lại sau cập nhật.",
+      "source_ids": [
+        "A01",
+        "A08",
+        "E01",
+        "E02"
+      ]
+    },
+    "D30": {
+      "terms": [
+        "Schedule",
+        "bảng",
+        "Room"
+      ],
+      "unit": "mục rà soát nội dung bảng",
+      "inspect": "Mở bảng cửa đi, cửa sổ, phòng; kiểm field, filter, nhóm hàng và đơn vị.",
+      "fix_steps": [
+        "Mở bảng cửa đi, cửa sổ, phòng; kiểm field, filter, nhóm hàng và đơn vị.",
+        "Đối chiếu các type cửa và Room với hàng thống kê, sửa bộ lọc/tham số gây thiếu hoặc sai dữ liệu."
+      ],
+      "verify": "Đọc bảng sau sửa, ghi ScheduleId và hàng/field đã đối chiếu.",
+      "source_ids": [
+        "A04",
+        "A17",
+        "E01",
+        "E02"
+      ]
+    },
+    "D31": {
+      "terms": [
+        "Sheet",
+        "hồ sơ",
+        "tờ"
+      ],
+      "unit": "mục rà soát bộ hồ sơ",
+      "inspect": "Đối chiếu danh mục tờ, bộ hình biểu diễn và bảng thống kê với yêu cầu giao nộp.",
+      "fix_steps": [
+        "Đối chiếu danh mục tờ, bộ hình biểu diễn và bảng thống kê với yêu cầu giao nộp.",
+        "Ghi phần còn thiếu hoặc giới hạn nguồn; hoàn thiện các tờ/nội dung được xác nhận cần nộp."
+      ],
+      "verify": "Kiểm danh mục và bản xuất cuối; giữ phần chưa đủ căn cứ để giải trình.",
+      "source_ids": [
+        "A02",
+        "E02",
+        "E01"
+      ]
+    },
+    "M01": {
+      "terms": [
+        "Level",
+        "Building Story",
+        "tầng"
+      ],
+      "unit": "Level bật Building Story",
+      "inspect": "Đọc cờ Building Story của từng Level và đối chiếu tầng sử dụng với Level mái.",
+      "fix_steps": [
+        "Đọc cờ Building Story của từng Level và đối chiếu tầng sử dụng với Level mái.",
+        "Giữ Building Story cho đúng hai tầng sử dụng theo profile; kiểm riêng Level mái, không xóa Level chỉ để đạt bộ đếm."
+      ],
+      "verify": "Chạy lại M01 sau khi xác nhận ý nghĩa các Level, đồng thời kiểm mặt cắt.",
+      "source_ids": [
+        "A08"
+      ]
+    },
+    "M02": {
+      "terms": [
+        "Project Units",
+        "đơn vị",
+        "Length"
+      ],
+      "unit": "chỉ báo Length dùng mm",
+      "inspect": "Mở Project Units và kiểm định dạng Length.",
+      "fix_steps": [
+        "Mở Project Units và kiểm định dạng Length.",
+        "Đặt đơn vị Length thành Millimeters theo đề; kiểm riêng kiểu kích thước nếu bản vẽ dùng thiết lập khác."
+      ],
+      "verify": "Mở lại Project Units rồi tự kiểm chỉ báo mm; không suy từ đơn vị nhập số.",
+      "source_ids": [
+        "A10"
+      ]
+    },
+    "M03": {
+      "terms": [
+        "Level",
+        "cao độ",
+        "tầng"
+      ],
+      "unit": "Level",
+      "inspect": "Đối chiếu Level của trệt, lầu và mái trong mặt đứng hoặc mặt cắt.",
+      "fix_steps": [
+        "Đối chiếu Level của trệt, lầu và mái trong mặt đứng hoặc mặt cắt.",
+        "Tạo hoặc hiệu chỉnh datum còn thiếu theo bài, kiểm cao độ và liên kết các view."
+      ],
+      "verify": "Kiểm các Level và vai trò từng cốt; số Level không chứng minh đủ tầng sử dụng.",
+      "source_ids": [
+        "A08"
+      ]
+    },
+    "M04": {
+      "terms": [
+        "Grid",
+        "trục"
+      ],
+      "unit": "Grid",
+      "inspect": "Mở mặt bằng để đọc tên, hướng và vị trí Grid.",
+      "fix_steps": [
+        "Mở mặt bằng để đọc tên, hướng và vị trí Grid.",
+        "Bổ sung hệ Grid còn thiếu theo bố trí công trình và yêu cầu bài."
+      ],
+      "verify": "Đối chiếu trục với cấu kiện chính và kiểm lại số Grid.",
+      "source_ids": [
+        "A09"
+      ]
+    },
+    "M05": {
+      "terms": [
+        "Wall",
+        "tường"
+      ],
+      "unit": "Wall native",
+      "inspect": "Kiểm Wall trong mô hình hiện hành, không chỉ hình học của link/import.",
+      "fix_steps": [
+        "Kiểm Wall trong mô hình hiện hành, không chỉ hình học của link/import.",
+        "Dựng Wall native theo mặt bằng, chọn type và Level phù hợp."
+      ],
+      "verify": "Mở mặt cắt kiểm giới hạn tường và tự kiểm bộ đếm Wall.",
+      "source_ids": [
+        "A11"
+      ]
+    },
+    "M06": {
+      "terms": [
+        "Floor",
+        "sàn"
+      ],
+      "unit": "Floor native",
+      "inspect": "Mở mặt bằng và mặt cắt để xác định sàn từng tầng.",
+      "fix_steps": [
+        "Mở mặt bằng và mặt cắt để xác định sàn từng tầng.",
+        "Bổ sung Floor ở tầng còn thiếu, kiểm sketch khép kín, Level và offset."
+      ],
+      "verify": "Đối chiếu từng Floor với cốt tầng rồi chạy lại bộ đếm.",
+      "source_ids": [
+        "A12"
+      ]
+    },
+    "M07": {
+      "terms": [
+        "Roof",
+        "mái"
+      ],
+      "unit": "RoofBase",
+      "inspect": "Kiểm mô hình mái và loại đối tượng mà Add-in nhận diện.",
+      "fix_steps": [
+        "Kiểm mô hình mái và loại đối tượng mà Add-in nhận diện.",
+        "Tạo Roof native theo đường bao và ý đồ mái của bài; kiểm cốt cùng hướng dốc."
+      ],
+      "verify": "Xem mặt cắt/3D và xác nhận có RoofBase trong RVT hiện hành.",
+      "source_ids": [
+        "A13"
+      ]
+    },
+    "M08": {
+      "terms": [
+        "Door",
+        "cửa đi"
+      ],
+      "unit": "cửa đi",
+      "inspect": "Mở mặt bằng, kiểm family Doors và tường chủ.",
+      "fix_steps": [
+        "Mở mặt bằng, kiểm family Doors và tường chủ.",
+        "Đặt cửa đi thuộc category Doors vào vị trí cần thiết theo bài."
+      ],
+      "verify": "Kiểm Host, type và vị trí mở trước khi tự kiểm số cửa.",
+      "source_ids": [
+        "A14"
+      ]
+    },
+    "M09": {
+      "terms": [
+        "Window",
+        "cửa sổ"
+      ],
+      "unit": "cửa sổ",
+      "inspect": "Mở mặt bằng/mặt đứng và kiểm category Windows.",
+      "fix_steps": [
+        "Mở mặt bằng/mặt đứng và kiểm category Windows.",
+        "Đặt cửa sổ native vào tường phù hợp, kiểm type và cốt bậu theo đề."
+      ],
+      "verify": "Đối chiếu cửa sổ trên các view rồi tự kiểm bộ đếm.",
+      "source_ids": [
+        "A15"
+      ]
+    },
+    "M10": {
+      "terms": [
+        "Stair",
+        "thang"
+      ],
+      "unit": "đối tượng cầu thang",
+      "inspect": "Mở plan/section/3D và kiểm đối tượng thuộc category Stairs.",
+      "fix_steps": [
+        "Mở plan/section/3D và kiểm đối tượng thuộc category Stairs.",
+        "Dựng Stair nối đúng các Level theo đề, kiểm vế và chiếu nghỉ."
+      ],
+      "verify": "Xem lại tầng nối và hình biểu diễn trước khi đọc lại bộ đếm Stairs.",
+      "source_ids": [
+        "A16"
+      ]
+    },
+    "M11": {
+      "terms": [
+        "Room",
+        "phòng"
+      ],
+      "unit": "Room",
+      "inspect": "Mở mặt bằng và kiểm Room đã được đặt trong các không gian.",
+      "fix_steps": [
+        "Mở mặt bằng và kiểm Room đã được đặt trong các không gian.",
+        "Đặt Room vào vùng có biên phù hợp và kiểm phase của view."
+      ],
+      "verify": "Đối chiếu Room với Room Schedule và kiểm lại số phòng.",
+      "source_ids": [
+        "A17"
+      ]
+    },
+    "M12": {
+      "terms": [
+        "Ceiling",
+        "trần"
+      ],
+      "unit": "Ceiling native",
+      "inspect": "Mở mặt bằng trần và mặt cắt để kiểm vùng trần.",
+      "fix_steps": [
+        "Mở mặt bằng trần và mặt cắt để kiểm vùng trần.",
+        "Tạo Ceiling native theo vùng cần có trần, kiểm Level, offset và đường bao."
+      ],
+      "verify": "Đối chiếu hình cắt với mặt bằng trần rồi chạy lại bộ đếm.",
+      "source_ids": [
+        "A01"
+      ]
+    },
+    "M13": {
+      "terms": [
+        "Wall",
+        "Base Constraint",
+        "Level"
+      ],
+      "unit": "tường có Level cơ sở không hợp lệ",
+      "inspect": "Tìm Wall theo ID minh chứng, đọc Base Constraint/Level.",
+      "fix_steps": [
+        "Tìm Wall theo ID minh chứng, đọc Base Constraint/Level.",
+        "Gán lại Level cơ sở hợp lệ và kiểm offset cùng giới hạn trên."
+      ],
+      "verify": "Mở mặt cắt để kiểm vị trí tường sau đổi ràng buộc.",
+      "source_ids": [
+        "A11"
+      ]
+    },
+    "M14": {
+      "terms": [
+        "Wall",
+        "tường",
+        "chiều cao"
+      ],
+      "unit": "tường không có độ mở rộng đứng dương",
+      "inspect": "Mở mặt cắt/3D tại Wall được dẫn và đọc Base/Top Constraint cùng offset.",
+      "fix_steps": [
+        "Mở mặt cắt/3D tại Wall được dẫn và đọc Base/Top Constraint cùng offset.",
+        "Hiệu chỉnh giới hạn hoặc chiều cao theo đề, kiểm hình học tường còn tồn tại."
+      ],
+      "verify": "Tự kiểm lại bounding box; chỉ số này không thay phép đọc chiều cao sử dụng.",
+      "source_ids": [
+        "A11"
+      ]
+    },
+    "M15": {
+      "terms": [
+        "Wall",
+        "tường",
+        "type"
+      ],
+      "unit": "tường có chiều dày không dương",
+      "inspect": "Kiểm type của Wall được dẫn và cấu tạo tường.",
+      "fix_steps": [
+        "Kiểm type của Wall được dẫn và cấu tạo tường.",
+        "Sửa chiều dày/lớp cấu tạo của type phù hợp hoặc thay đúng type, giữ căn cứ bài."
+      ],
+      "verify": "Đọc lại Wall.Width và kiểm các instance dùng chung type.",
+      "source_ids": [
+        "A11"
+      ]
+    },
+    "M16": {
+      "terms": [
+        "Floor",
+        "sàn",
+        "diện tích"
+      ],
+      "unit": "sàn có diện tích không dương",
+      "inspect": "Kiểm Floor theo ID và đường bao sketch.",
+      "fix_steps": [
+        "Kiểm Floor theo ID và đường bao sketch.",
+        "Sửa đường bao/loại sàn gây diện tích không hợp lệ sau khi đối chiếu mặt bằng."
+      ],
+      "verify": "Kiểm Area trên Properties và tự kiểm lại diện tích được trích.",
+      "source_ids": [
+        "A12"
+      ]
+    },
+    "M17": {
+      "terms": [
+        "Room",
+        "phòng",
+        "diện tích"
+      ],
+      "unit": "phòng có diện tích không dương",
+      "inspect": "Kiểm Room có được đặt và có biên khép kín trong phase hiện hành không.",
+      "fix_steps": [
+        "Kiểm Room có được đặt và có biên khép kín trong phase hiện hành không.",
+        "Sửa biên phòng hoặc vị trí Room, kiểm Room Bounding và phase."
+      ],
+      "verify": "Đối chiếu Area trong Properties/Room Schedule rồi tự kiểm.",
+      "source_ids": [
+        "A17"
+      ]
+    },
+    "M18": {
+      "terms": [
+        "Room",
+        "Number",
+        "phòng"
+      ],
+      "unit": "phòng thiếu số hiệu",
+      "inspect": "Mở Room theo ID hoặc bảng phòng để kiểm Number.",
+      "fix_steps": [
+        "Mở Room theo ID hoặc bảng phòng để kiểm Number.",
+        "Điền Room Number cho phòng bị trống theo quy ước của bài."
+      ],
+      "verify": "Đối chiếu số hiệu trên mặt bằng, bảng phòng và chạy lại.",
+      "source_ids": [
+        "A17"
+      ]
+    },
+    "M19": {
+      "terms": [
+        "Room",
+        "Number",
+        "phòng"
+      ],
+      "unit": "phòng có số hiệu trùng",
+      "inspect": "Đối chiếu Room Number sau chuẩn hóa khoảng trắng và hoa/thường.",
+      "fix_steps": [
+        "Đối chiếu Room Number sau chuẩn hóa khoảng trắng và hoa/thường.",
+        "Hiệu chỉnh số hiệu bị trùng theo danh mục phòng, kiểm cả phase và phương án."
+      ],
+      "verify": "Đối chiếu bảng phòng sau sửa rồi đọc lại số Room trùng Number.",
+      "source_ids": [
+        "A17"
+      ]
+    },
+    "M20": {
+      "terms": [
+        "Door",
+        "Host",
+        "cửa đi"
+      ],
+      "unit": "cửa đi thiếu Host",
+      "inspect": "Mở cửa đi theo ID và kiểm Host trong mô hình.",
+      "fix_steps": [
+        "Mở cửa đi theo ID và kiểm Host trong mô hình.",
+        "Chọn family/đối tượng chủ phù hợp; đặt lại cửa vào tường sau khi xác nhận vị trí."
+      ],
+      "verify": "Kiểm Host và quan hệ với tường trên plan/3D rồi chạy lại.",
+      "source_ids": [
+        "A14"
+      ]
+    },
+    "M21": {
+      "terms": [
+        "Window",
+        "Host",
+        "cửa sổ"
+      ],
+      "unit": "cửa sổ thiếu Host",
+      "inspect": "Mở cửa sổ theo ID và kiểm Host cùng vị trí trên mặt đứng.",
+      "fix_steps": [
+        "Mở cửa sổ theo ID và kiểm Host cùng vị trí trên mặt đứng.",
+        "Chọn family đúng cách đặt và gắn cửa sổ vào đối tượng chủ phù hợp."
+      ],
+      "verify": "Kiểm Host, cốt bậu và mặt đứng trước khi tự kiểm lại.",
+      "source_ids": [
+        "A15"
+      ]
+    },
+    "M22": {
+      "terms": [
+        "Width",
+        "Height",
+        "cửa",
+        "type",
+        "Rough Width",
+        "Rough Height",
+        "lỗ mở"
+      ],
+      "unit": "cửa có Width/Height built-in không dương",
+      "inspect": "Kiểm Width/Height built-in tại instance và type của cửa được dẫn.",
+      "fix_steps": [
+        "Kiểm Width/Height built-in tại instance và type của cửa được dẫn.",
+        "Nếu family lỗ mở dùng Rough Width/Rough Height, đối chiếu các tham số đó với hình học và bảng cửa trước khi sửa family/type; không kết luận lỗ mở vật lý bằng 0 từ Width/Height built-in."
+      ],
+      "verify": "Chạy lại Add-in để kiểm Width/Height built-in theo luật hiện hành; ghi riêng ngoại lệ family dùng Rough Width/Rough Height. Không kết luận lỗ mở vật lý bằng 0 chỉ từ tham số này; không tự thay phép đo, đổi điểm hoặc suy kích thước phù hợp công năng.",
+      "source_ids": [
+        "A14",
+        "A15"
+      ]
+    },
+    "M23": {
+      "terms": [
+        "Material",
+        "vật liệu",
+        "type"
+      ],
+      "unit": "cấu kiện chưa có MaterialId",
+      "inspect": "Kiểm Material ID và cấu tạo type của Wall, Floor hoặc Roof được dẫn.",
+      "fix_steps": [
+        "Kiểm Material ID và cấu tạo type của Wall, Floor hoặc Roof được dẫn.",
+        "Gán vật liệu phù hợp cho lớp/type đang thiếu theo cấu tạo của bài."
+      ],
+      "verify": "Đối chiếu type, hình cắt và danh sách vật liệu sau cập nhật.",
+      "source_ids": [
+        "A18"
+      ]
+    },
+    "M24": {
+      "terms": [
+        "Revit Link",
+        "liên kết"
+      ],
+      "unit": "RevitLinkInstance",
+      "inspect": "Kiểm Revit Links để xác định nội dung đang phụ thuộc tệp ngoài.",
+      "fix_steps": [
+        "Kiểm Revit Links để xác định nội dung đang phụ thuộc tệp ngoài.",
+        "Với bài nộp độc lập, chuẩn bị nội dung native hoặc giải trình liên kết theo yêu cầu; xác nhận phạm vi trước khi tháo link."
+      ],
+      "verify": "Lưu hồ sơ cần giữ và kiểm lại số RevitLinkInstance của tệp nộp.",
+      "source_ids": [
+        "A20"
+      ]
+    },
+    "M25": {
+      "terms": [
+        "CAD",
+        "Import",
+        "link"
+      ],
+      "unit": "CAD import/link",
+      "inspect": "Kiểm danh mục CAD và các ImportInstance được dẫn.",
+      "fix_steps": [
+        "Kiểm danh mục CAD và các ImportInstance được dẫn.",
+        "Đối chiếu yêu cầu bài native; xử lý từng CAD import/link được xác nhận cần loại khỏi bản nộp."
+      ],
+      "verify": "Kiểm nội dung bản vẽ không bị mất và chạy lại số ImportInstance.",
+      "source_ids": [
+        "A19"
+      ]
+    },
+    "M26": {
+      "terms": [
+        "Warning",
+        "cảnh báo"
+      ],
+      "unit": "warning Revit",
+      "inspect": "Mở Review Warnings và đọc từng cảnh báo cùng ID đối tượng liên quan.",
+      "fix_steps": [
+        "Mở Review Warnings và đọc từng cảnh báo cùng ID đối tượng liên quan.",
+        "Đối chiếu nguyên nhân cảnh báo trong view thích hợp rồi sửa từng vấn đề được xác nhận."
+      ],
+      "verify": "Chạy lại Review Warnings và Add-in; không xóa đối tượng hàng loạt chỉ để đạt mục tiêu bộ đếm.",
+      "source_ids": [
+        "A21"
+      ]
+    },
+    "M27": {
+      "terms": [
+        "Family",
+        "in-place"
+      ],
+      "unit": "instance family in-place",
+      "inspect": "Kiểm family của instance được dẫn và nhu cầu tái sử dụng theo bài.",
+      "fix_steps": [
+        "Kiểm family của instance được dẫn và nhu cầu tái sử dụng theo bài.",
+        "Nếu bài yêu cầu family chuẩn, thay in-place bằng family phù hợp, giữ category và tham số cần dùng."
+      ],
+      "verify": "Kiểm hình học/thống kê sau thay thế rồi đọc lại số in-place.",
+      "source_ids": [
+        "A22"
+      ]
+    },
+    "M28": {
+      "terms": [
+        "Level",
+        "cao độ",
+        "cốt"
+      ],
+      "unit": "Level trùng cốt theo dung sai đề",
+      "inspect": "Đối chiếu ProjectElevation của các Level được dẫn trong cùng hệ quy chiếu.",
+      "fix_steps": [
+        "Đối chiếu ProjectElevation của các Level được dẫn trong cùng hệ quy chiếu.",
+        "Xác định Level trùng không cần thiết và kiểm các view/cấu kiện phụ thuộc trước khi điều chỉnh."
+      ],
+      "verify": "Đối chiếu lại cao độ và quần thể Level; không xóa Level chỉ để giảm bộ đếm.",
+      "source_ids": [
+        "A08"
+      ]
+    },
+    "M29": {
+      "terms": [
+        "tầng",
+        "Room",
+        "Level",
+        "công năng"
+      ],
+      "unit": "mục rà soát tầng và công năng",
+      "inspect": "Mở plan/section/3D và đối chiếu hai tầng sử dụng, datum, Room cùng phase/phương án.",
+      "fix_steps": [
+        "Mở plan/section/3D và đối chiếu hai tầng sử dụng, datum, Room cùng phase/phương án.",
+        "Ghi rõ phần đã có minh chứng và phần thiếu công năng hoặc ý đồ; bổ sung căn cứ theo đề."
+      ],
+      "verify": "Xác nhận từng không gian/tầng bằng view và ID; cờ Building Story không thay việc rà phạm vi vật lý.",
+      "source_ids": [
+        "A08",
+        "A17",
+        "E01",
+        "E02"
+      ]
+    },
+    "M30": {
+      "terms": [
+        "tường",
+        "sàn",
+        "mái",
+        "Join"
+      ],
+      "unit": "mục rà soát tiếp giáp",
+      "inspect": "Mở section/3D tại nút tường–sàn–mái và đọc cấu tạo type.",
+      "fix_steps": [
+        "Mở section/3D tại nút tường–sàn–mái và đọc cấu tạo type.",
+        "Ghi ID và phân biệt giao có chủ ý với lỗi; chỉ chỉnh Join Geometry, thứ tự nối hoặc offset khi đã có căn cứ cấu tạo."
+      ],
+      "verify": "Kiểm lại hình cắt và lớp vật liệu tại nút; không suy ý đồ tiếp giáp từ số cấu kiện.",
+      "source_ids": [
+        "A11",
+        "A12",
+        "A13",
+        "E01",
+        "E02"
+      ]
+    },
+    "M31": {
+      "terms": [
+        "cửa",
+        "Room",
+        "Host"
+      ],
+      "unit": "mục rà soát cửa và không gian",
+      "inspect": "Mở plan/3D của cửa và Room liên quan, đọc type, Host, cốt và hướng mở.",
+      "fix_steps": [
+        "Mở plan/3D của cửa và Room liên quan, đọc type, Host, cốt và hướng mở.",
+        "Đối chiếu kích thước/chiều mở với yêu cầu bài và công năng được cung cấp; ghi rõ dữ kiện còn thiếu."
+      ],
+      "verify": "Lưu ID cửa, Room và view làm căn cứ; không tự suy công năng khi nguồn chưa nêu.",
+      "source_ids": [
+        "A14",
+        "A15",
+        "A17",
+        "E01",
+        "E02"
+      ]
+    },
+    "M32": {
+      "terms": [
+        "thang",
+        "Stair",
+        "Level"
+      ],
+      "unit": "mục rà soát phối hợp cầu thang",
+      "inspect": "Mở plan/section/3D, đọc Base Level, Top Level và các thuộc tính Stair.",
+      "fix_steps": [
+        "Mở plan/section/3D, đọc Base Level, Top Level và các thuộc tính Stair.",
+        "Đối chiếu tầng nối, vế, bậc, chiếu nghỉ, lỗ mở và lan can với đề; chỉ sửa khi đã xác nhận sai khác."
+      ],
+      "verify": "Ghi StairId và view kiểm chứng, đọc lại các thuộc tính sau điều chỉnh.",
+      "source_ids": [
+        "A16",
+        "A08",
+        "E01",
+        "E02"
+      ]
+    },
+    "M33": {
+      "terms": [
+        "Family",
+        "type",
+        "cấu tạo"
+      ],
+      "unit": "mục rà soát family và type",
+      "inspect": "Mở Type Properties của các type tường/sàn/mái/cửa đang dùng, không chỉ đọc tên.",
+      "fix_steps": [
+        "Mở Type Properties của các type tường/sàn/mái/cửa đang dùng, không chỉ đọc tên.",
+        "Đối chiếu category, tham số và lớp cấu tạo với mục đích trong bài; ghi type và instance có vấn đề."
+      ],
+      "verify": "Kiểm các instance dùng cùng type và minh chứng cấu tạo sau sửa.",
+      "source_ids": [
+        "A11",
+        "A18",
+        "A22",
+        "E01",
+        "E02"
+      ]
+    },
+    "M34": {
+      "terms": [
+        "RVT",
+        "nguồn",
+        "ID"
+      ],
+      "unit": "mục rà soát truy xuất nguồn",
+      "inspect": "Mở đúng RVT đã lưu và đối chiếu fingerprint với báo cáo Add-in.",
+      "fix_steps": [
+        "Mở đúng RVT đã lưu và đối chiếu fingerprint với báo cáo Add-in.",
+        "Tìm View/Element ID được dẫn, ghi cách xác minh nguồn và giải trình vấn đề cụ thể nếu có."
+      ],
+      "verify": "Sau thay đổi nguồn, tự kiểm và xuất JSON mới rồi đối chiếu lại tệp nhập app.",
+      "source_ids": [
+        "K01",
+        "E02",
+        "E01"
+      ]
+    }
+  }
+}

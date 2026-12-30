@@ -31,7 +31,7 @@ where = ["."]
 include = ["app*"]
 
 [tool.setuptools.package-data]
-app = ["qwen-model.json"]
+app = ["qwen-model.json", "arch_str_knowledge.json", "revit65-profile.json", "revit65-release.json", "revit_knowledge.json", "bim-insight-two-story-v1.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from "react";
-import { ArrowDownToLine, ArrowRight, Bell, Box, ChevronRight, Files, FolderKanban, LayoutDashboard, LogOut, Menu, NotebookPen, Ruler, ScanLine, Search, ShieldCheck, UsersRound, UserRound } from "lucide-react";
+import { ArrowDownToLine, ArrowRight, Bell, Box, ChevronRight, ClipboardCheck, Files, FolderKanban, LayoutDashboard, LogOut, Menu, NotebookPen, Ruler, ScanLine, Search, ShieldCheck, UsersRound, UserRound } from "lucide-react";
 import "./App.css";
 import "./Library.css";
 import "./Workbench.css";
@@ -16,10 +16,12 @@ import InspectionWorkspace from "./InspectionWorkspace";
 import Dialog from "./Dialog";
 
 const HouseModel = lazy(() => import("./HouseModel"));
-type View = "overview" | "inspection" | "shared" | "drawings" | "models" | "notes" | "accounts" | "account" | RoleView;
+const RevitWorkspace = lazy(() => import("./RevitWorkspace"));
+type View = "overview" | "inspection" | "shared" | "drawings" | "models" | "notes" | "accounts" | "account" | "revit65" | RoleView;
 const commonNavigation = [
   { id: "overview" as const, label: "Tổng quan", icon: LayoutDashboard },
   { id: "inspection" as const, label: "Kiểm tra hồ sơ", icon: ScanLine },
+  { id: "revit65" as const, label: "Revit 65", icon: ClipboardCheck },
   { id: "drawings" as const, label: "Thư viện bản vẽ", icon: Ruler },
   { id: "models" as const, label: "Mô hình minh họa", icon: Box },
   { id: "notes" as const, label: "Sổ tay dự án", icon: NotebookPen },
@@ -28,9 +30,9 @@ const homeTitles = { admin: "Tổng quan hệ thống", teacher: "Không gian gi
 type Summary = { owned_projects: number; shared_projects: number; accounts?: Record<string, number> };
 
 function Workbench({ user, connection, onSession, onAccount }: { user: Account; connection: Connection; onSession: (session: AccountSession | null) => void; onAccount:(account:Account)=>void }) {
-  const navigation = user.role === "user" ? commonNavigation : roleNavigation[user.role];
+  const navigation = user.role === "user" ? commonNavigation : [...roleNavigation[user.role],...(!roleNavigation[user.role].some(item=>String(item.id)==='revit65')?[{id:"revit65" as const,label:"Revit 65",icon:ClipboardCheck}]:[])];
   const personalNavigation = user.role === "user" ? [] : [...commonNavigation.filter(item => item.id !== "overview" && !navigation.some(target => target.id === item.id)), ...(user.role === "teacher" ? [{id:"shared" as const,label:"Hồ sơ được chia sẻ",icon:UsersRound}] : []), ...(["teacher","student"].includes(user.role)?[{id:"assignments" as const,label:"Bài thực hành chưa gán lớp",icon:Files}]:[])];
-  function validView(value: string): View { if(value === "students" && user.role === "teacher")return "classes"; return (value === "notifications" && ["teacher","student"].includes(user.role)) || value === "account" || [...navigation,...personalNavigation].some(item => item.id === value) ? value as View : "overview"; }
+  function validView(target: string): View { const value=target.split('?')[0];if(value === "students" && user.role === "teacher")return "classes"; return (value === "notifications" && ["teacher","student"].includes(user.role)) || value === "account" || [...navigation,...personalNavigation].some(item => item.id === value) ? value as View : "overview"; }
   const [view, setView] = useState<View>(() => validView(location.hash.slice(1)));
   const [menuOpen, setMenuOpen] = useState(false), [query, setQuery] = useState("");
   const [personalOpen,setPersonalOpen] = useState(false);
@@ -43,7 +45,7 @@ function Workbench({ user, connection, onSession, onAccount }: { user: Account; 
   useEffect(() => {
     if (view !== "inspection") setProjectRequest(previous => previous?.project ? {sequence: previous.sequence} : previous);
   }, [view]);
-  function navigate(next: View) { location.hash = next; setView(next); setMenuOpen(false); setQuery(""); requestAnimationFrame(() => document.getElementById("workspace-main")?.focus({ preventScroll: true })); }
+  function navigate(next: string) { location.hash = next; setView(validView(next)); setMenuOpen(false); setQuery(""); requestAnimationFrame(() => document.getElementById("workspace-main")?.focus({ preventScroll: true })); }
   useEffect(() => {
     const change = () => { setView(validView(location.hash.slice(1))); setMenuOpen(false); };
     const escape = (event: KeyboardEvent) => { if (event.key === "Escape") setMenuOpen(false); };
@@ -76,7 +78,7 @@ function Workbench({ user, connection, onSession, onAccount }: { user: Account; 
     const url = URL.createObjectURL(new Blob([note], { type: "text/plain;charset=utf-8" }));
     const link = document.createElement("a"); link.href = url; link.download = `bim-note-${user.id}.txt`; link.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
-  const surfaceModel = view === "overview" ? screenModels[user.role] : roleScreenModels[view] ?? screenModels[view as keyof typeof screenModels];
+  const surfaceModel = view === "overview" ? screenModels[user.role] : view === "revit65" ? "savoye" : roleScreenModels[view] ?? screenModels[view as keyof typeof screenModels];
   const currentTitle = view === "overview" ? homeTitles[user.role] : view === "account" ? "Tài khoản của tôi" : view === "notifications" ? "Thông báo" : [...navigation,...personalNavigation].find(item => item.id === view)?.label ?? "BIM Insight";
   return <div className={user.role === "user" ? "work-shell" : `work-shell work-role work-role-${user.role}`}>
     <a className="work-skip" href="#workspace-main" onClick={event => { event.preventDefault(); document.getElementById("workspace-main")?.focus(); }}>Đi đến nội dung chính</a>
@@ -98,7 +100,8 @@ function Workbench({ user, connection, onSession, onAccount }: { user: Account; 
         <div className="work-notice"><ShieldCheck size={19} /><p>Kết quả kiểm tra luôn ghi phạm vi dữ liệu. Đề xuất AI cần được người phụ trách rà soát trước khi thay đổi thiết kế.</p></div>
       </>}
       <InspectionWorkspace key={view === "shared" ? "shared" : `inspection:${projectRequest?.sequence ?? 0}`} active={view === "inspection" || view === "shared"} query={query} sharedOnly={view === "shared"} initialProject={view === "shared" ? undefined : projectRequest?.project} />
-      {user.role !== "user" && ["overview","accounts","provision","services","audit","assignments","submissions","grades","students","classes","notifications"].includes(view) && <RoleWorkspace key={view} user={user} connection={connection} view={view} onNavigate={next=>navigate(validView(next))} />}
+      {view === "revit65" && <Suspense fallback={<p className="work-loading" role="status">Đang mở không gian Revit 65…</p>}><RevitWorkspace user={user} connection={connection}/></Suspense>}
+      {user.role !== "user" && ["overview","accounts","provision","services","audit","assignments","submissions","grades","students","classes","notifications"].includes(view) && <RoleWorkspace key={view} user={user} connection={connection} view={view} onNavigate={navigate} />}
       {view === "account" && <AccountProfile user={user} connection={connection} onSession={onSession} onAccount={onAccount} />}
       {view === "drawings" && <DrawingLibrary query={query} onOpen={setDrawing} onOpenModel={setModel} />}
       {view === "models" && <section className="work-model-grid" aria-label="Mô hình 3D minh họa">{models.map(item => <button key={item.id} onClick={() => setModel(item.id)}><img src={item.image} alt={item.name} loading="lazy" decoding="async"/><span>{item.discipline}</span><h2>{item.name}</h2><p>{item.description}</p><strong>Mở mô hình tương tác<ArrowRight size={17} /></strong></button>)}</section>}

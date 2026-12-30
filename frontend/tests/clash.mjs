@@ -92,7 +92,8 @@ try {
   await workspace.getByRole("button", { name: "Chạy kiểm tra va chạm", exact: true }).click();
   await workspace.getByText("Đã kiểm tra một phần — cần xem lại", { exact: true }).waitFor();
   assert.equal(await workspace.getByText(/Không phát hiện trong hình học/).count(), 0);
-  await workspace.getByText(/Không có tuyến ống/).waitFor();
+  assert.equal(await workspace.getByText(/Không có tuyến ống/).count(), 0);
+  await workspace.getByText("Nguồn IFC trong lượt kiểm tra", { exact: true }).waitFor();
   await page.unroute("**/api/inspections/clashes");
   await page.route("**/api/inspections/clashes", route => route.fulfill({ json: { ...partial, status: "failed", verdict: "unavailable", coverage: null, diagnostics: [{ code: "processing_timeout" }] } }));
   await workspace.getByRole("button", { name: "Chạy kiểm tra va chạm", exact: true }).click();

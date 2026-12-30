@@ -195,7 +195,7 @@ class ProjectStore:
         if not re.fullmatch(r"[a-f0-9]{24}", issue_id):
             raise HTTPException(404, "issue_not_found")
         query = {"project_id": str(identifier), "run_id": run_id, "issue_id": issue_id}
-        review = {**payload.model_dump(exclude={"expected_revision"}), "revision": payload.expected_revision + 1, "updated_at": utc_now(), "origin": "human", "expert_accepted": False, **(self.access.review_identity() if self.access else {})}
+        review = {**payload.model_dump(exclude={"expected_revision"}), "revision": payload.expected_revision + 1, "updated_at": utc_now(), "expert_accepted": False, **(self.access.review_identity() if self.access else {})}
         saved = self.database.project_issues.find_one_and_update({**query, "review.revision": payload.expected_revision}, {"$set": {"review": review}}, return_document=ReturnDocument.AFTER)
         if saved is None:
             if self.database.project_issues.find_one(query, {"_id": 1}) is None:

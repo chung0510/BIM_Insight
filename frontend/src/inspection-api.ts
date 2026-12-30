@@ -93,6 +93,26 @@ export type Inspection = {
 };
 
 const messages: Record<string, string> = {
+  revit_cloud_not_configured: "Chưa cấu hình dịch vụ Revit trên máy chủ. Mở hướng dẫn cấu hình máy chủ trong Revit 65.",
+  revit_cloud_unavailable: "Dịch vụ lưu đánh giá Revit đang gián đoạn. Hãy tải lại để kiểm tra trạng thái trước khi thử lại.",
+  revit_cloud_timeout: "Supabase phản hồi quá chậm. Kiểm tra mạng rồi tải lại trạng thái Revit; tệp gốc vẫn được giữ nguyên.",
+  revit_cloud_schema_missing: "Supabase chưa có API/bảng Revit 65 đúng phiên bản. Người vận hành cần áp dụng migration Revit; không cần xuất lại mô hình.",
+  revit_cloud_credentials_invalid: "Kết nối Supabase bị từ chối. Kiểm tra key trong cấu hình kín của backend; không nhập key vào trình duyệt.",
+  revit_cloud_invalid_response: "Kết nối Supabase trả về dữ liệu không hợp lệ. Kiểm tra mạng và tải lại trạng thái Revit.",
+  revit_cloud_response_too_large: "Trang kết quả Revit quá lớn. Giảm số lượt mỗi trang để tải lại.",
+  revit_source_unsaved: "JSON này được xuất khi mô hình còn thay đổi chưa lưu. Bấm ‘Tự kiểm 65 tiêu chí’ trong Add-in mới; nguồn và JSON sẽ được chuẩn bị tự động. Nhập JSON mới cùng RVT được ghi trong bảng kết quả.",
+  revit_source_version_mismatch: "Phiên bản RVT trên đĩa khác mô hình lúc xuất JSON. Bấm ‘Tự kiểm 65 tiêu chí’ trong Add-in mới và dùng JSON/RVT của cùng lượt kiểm tra.",
+  revit_source_revit_version: "Mở và lưu bản sao mô hình bằng Revit 2027 rồi chạy Add-in và xuất JSON mới.",
+  revit_source_mismatch: "RVT chưa khớp nội dung lúc tự kiểm. Chọn chính tệp đã mở trong Revit và JSON của cùng lượt. Nếu đã lưu thêm thay đổi vào RVT, hãy tự kiểm và xuất JSON mới.",
+  revit_report_invalid: "Báo cáo Revit chưa đúng contract hoặc bộ 65 tiêu chí. Xuất lại JSON từ Add-in BIM Insight hiện hành.",
+  revit_source_required: "Cần đính kèm RVT đúng SHA-256 trước khi nộp bài Revit.",
+  revit_grade_conflict: "Đánh giá đã có phiên bản mới. Tải lại hồ sơ bài nộp trước khi lưu.",
+  revit_published_draft_forbidden: "Phản hồi đã công bố không được chuyển về nháp. Hãy cập nhật phản hồi công bố.",
+  revit_assignment_not_found: "Không tìm thấy bài Revit trong phạm vi tài khoản hoặc lớp hiện tại.",
+  revit_submission_not_found: "Không tìm thấy bài nộp Revit hoặc bạn không còn quyền truy cập.",
+  revit_review_not_found: "Không tìm thấy lượt tự kiểm Revit trong phạm vi tài khoản này.",
+  revit_manual_score_invalid: "Điểm thủ công cần để trống hoặc chọn đúng mốc 0, 50, 100% của tiêu chí.",
+  storage_quota: "Không đủ dung lượng lưu tệp. Kiểm tra dung lượng tài khoản trước khi đồng bộ lại.",
   practice_role_required: "Chức năng này dành cho Giảng viên hoặc Sinh viên theo đúng nhiệm vụ được phân công.",
   practice_not_found: "Chưa tìm thấy bài thực hành hoặc bạn chưa được cấp quyền xem bài này.",
   practice_students_invalid: "Danh sách có tài khoản chưa phải Sinh viên, đã bị khóa hoặc không còn tồn tại. Tải lại danh sách trước khi giao bài.",
@@ -243,6 +263,12 @@ const messages: Record<string, string> = {
   clash_issue_limit: "Đã chạm số kết quả tối đa của lượt kiểm tra; kết quả chưa đầy đủ. Hãy chia khu vực để kiểm tra tiếp.",
   clash_invalid_measurement: "Một phép đo hình học không hợp lệ; kết quả chưa đầy đủ.",
   database_unavailable: "Chưa kết nối được MongoDB. Kiểm tra kết nối Atlas hoặc dịch vụ local rồi tải lại; thao tác dự án chưa được xác nhận lưu.",
+  database_tls_rejected: "Atlas đang từ chối kết nối bảo mật từ máy chạy ứng dụng. Kiểm tra IP Access List và VPN/proxy nếu vừa đổi mạng. Mật khẩu và dữ liệu của bạn được giữ nguyên.",
+  database_certificate_invalid: "Chưa xác minh được chứng chỉ máy chủ dữ liệu. Kiểm tra ngày giờ máy và phần mềm can thiệp HTTPS; không tắt xác minh chứng chỉ.",
+  database_authentication_failed: "Thông tin đăng nhập MongoDB của ứng dụng không được chấp nhận. Người quản trị cần kiểm tra cấu hình kết nối; đây không phải mật khẩu tài khoản BIM Insight.",
+  database_permission_denied: "Tài khoản kết nối MongoDB của ứng dụng chưa có quyền cần thiết. Người quản trị cần kiểm tra quyền truy cập database.",
+  database_dns_unavailable: "Chưa phân giải được địa chỉ máy chủ dữ liệu. Kiểm tra mạng hoặc DNS; ứng dụng sẽ thử kết nối lại.",
+  database_configuration_invalid: "Cấu hình kết nối MongoDB chưa hợp lệ. Người quản trị cần kiểm tra cấu hình đã lưu.",
   project_not_found: "Không tìm thấy dự án. Hãy chọn lại hoặc tạo dự án mới.",
   project_busy: "App hoặc thiết bị khác đang xử lý dữ liệu dự án. Hãy đợi hoàn tất hoặc hủy tác vụ đang chạy rồi thử lại.",
   project_deleting: "Dự án đang chờ xóa. Bấm Xóa dự án để tiếp tục dọn dữ liệu.",
@@ -266,8 +292,11 @@ const messages: Record<string, string> = {
   ai_runtime_missing: "Thiếu môi trường AI, model local hoặc CUDA. Kiểm tra cấu hình Qwen trên máy.",
   ai_runtime_version: "Môi trường AI khác phiên bản đã khóa. Dùng đúng requirements-ai.lock trước khi chạy.",
   ai_model_hash_mismatch: "Tệp model không khớp hash đã khóa hoặc đang thiếu. Chưa chạy Qwen với bộ model này.",
+  ai_adapter_hash_mismatch: "Adapter không khớp hash, model gốc hoặc cấu hình LoRA đã khóa. Chưa chạy với adapter này.",
+  ai_adapter_runtime_version: "Phiên bản PEFT khác bản đã khóa cho adapter. Kiểm tra môi trường AI trước khi chạy lại.",
   ai_context_limit: "Đoạn tham chiếu vượt context đã kiểm chứng trên laptop. Hãy bớt tài liệu tham chiếu rồi thử lại.",
   ai_out_of_memory: "GPU chưa đủ bộ nhớ trống để chạy Qwen. Đóng ứng dụng đang dùng GPU rồi thử lại.",
+  revit_adapter_unavailable: "Adapter thử nghiệm chưa được cấu hình hoặc chỉ dùng cho đúng 1 tiêu chí. Chọn Qwen gốc hoặc chọn 1 tiêu chí.",
   ai_output_invalid: "Qwen trả đề xuất chưa đạt kiểm tra cấu trúc, nguồn hoặc phạm vi. Đề xuất này chưa được lưu; hãy rà soát bằng chứng rồi thử lại.",
   ai_timeout: "Qwen vượt thời gian xử lý trên máy. Tiến trình đã dừng; chưa có đề xuất mới được lưu.",
   ai_unavailable: "Chưa chạy được Qwen local. Kiểm tra môi trường AI và thử lại; chưa có đề xuất mới được lưu.",
@@ -293,13 +322,17 @@ export function authHeaders(connection: Pick<Connection, "token">): Record<strin
   return { ...(connection.token ? { Authorization: `Bearer ${connection.token}` } : {}), ...(accountToken ? { "X-BIM-Session": accountToken } : {}) };
 }
 export async function processorFetch(connection: Connection, url: string, options: RequestInit = {}) {
-  if (url !== "/api/ready" && !url.startsWith("/api/inspections/") && url !== "/api/projects" && !url.startsWith("/api/projects?") && !url.startsWith("/api/projects/") && !url.startsWith("/api/auth/") && !url.startsWith("/api/admin/") && !url.startsWith("/api/practice/")) throw new Error("Đường dẫn dữ liệu không hợp lệ.");
+  if (url !== "/api/ready" && !url.startsWith("/api/inspections/") && url !== "/api/projects" && !url.startsWith("/api/projects?") && !url.startsWith("/api/projects/") && !url.startsWith("/api/auth/") && !url.startsWith("/api/admin/") && !url.startsWith("/api/practice/") && !url.startsWith("/api/revit/")) throw new Error("Đường dẫn dữ liệu không hợp lệ.");
   const response = await fetch(`${connection.base_url}${url}`, {
     ...options, headers: { ...authHeaders(connection), ...options.headers },
   });
   if (!response.ok) {
     const payload = await response.json().catch(() => ({}));
-    throw Object.assign(new Error(errorMessage(payload.detail)), { status: response.status });
+    const reason = payload.detail === 'database_unavailable' && typeof payload.reason === 'string' && Object.prototype.hasOwnProperty.call(messages, payload.reason) ? payload.reason : payload.detail;
+    throw Object.assign(new Error(errorMessage(reason)), {
+      status: response.status, code: typeof payload.detail === 'string' ? payload.detail : undefined,
+      retryable: typeof payload.retryable === 'boolean' ? payload.retryable : undefined,
+    });
   }
   return response;
 }
@@ -341,7 +374,7 @@ export type ClashIssue = {
 export type FocusedPair = Pick<ClashIssue, "id" | "a" | "b"> & { point_m?: [number, number, number] };
 export type CaseLabel = "unreviewed" | "intersection" | "clearance" | "no_clash" | "insufficient_data";
 export type ReviewState = "unreviewed" | "needs_fix" | "intentional" | "insufficient_data";
-export type Review = { revision: number; state?: ReviewState; label?: CaseLabel; reviewer: string; note: string; updated_at: string | null; origin?: "human"; expert_accepted?: boolean };
+export type Review = { revision: number; state?: ReviewState; label?: CaseLabel; reviewer: string; note: string; updated_at: string | null; origin?: "human" | "assistant"; expert_accepted?: boolean };
 export type AnalyticCase = { case_id: string; label: string; expected: CaseLabel; detected: string; expected_origin: "analytic"; split_group: string; geometry_complete: boolean; a: ClashElement; b: ClashElement };
 export type ReviewedCase = AnalyticCase & { review: Review };
 export type ReviewBundle = { issues: { issue_id: string; review: Review }[]; cases: ReviewedCase[] };
@@ -390,7 +423,7 @@ export async function connectProcessor(signal?: AbortSignal): Promise<Connection
       });
       temporary = [502, 503, 504].includes(response.status)
         || (response.ok && !response.headers.get("content-type")?.includes("application/json"));
-      if (!response.ok || temporary) throw new Error("Bộ xử lý chưa sẵn sàng. Hãy thử kết nối lại.");
+      if (!response.ok || temporary) throw Object.assign(new Error("Bộ xử lý chưa sẵn sàng. Hãy thử kết nối lại."), {status: response.status, retryable: temporary});
       const health = await response.json();
       if (!health.capabilities?.file_inspection || !health.processing_limits || !health.file_limits)
         throw new Error("Bộ xử lý chưa sẵn sàng. Hãy thử kết nối lại.");

@@ -33,6 +33,7 @@ export function ReviewEditor({ connection, projectId, runId, itemId, kind, initi
   return <section className="issue-review" aria-label={isCase ? "Rà soát ca dữ liệu" : "Rà soát xung đột"} ref={section}>
     <h4>{isCase ? "Gán nhãn ca dữ liệu" : "Rà soát bằng chứng đã chọn"}</h4>
     <p className="project-muted">Nhãn người dùng được lưu riêng với kết quả hình học và nhãn phân tích. Nhận xét không tự sửa mô hình hoặc tự loại bỏ bằng chứng.</p>
+    {initial.origin === "assistant" && <p className="project-muted">Trợ lý rà soát sơ bộ · Chưa được chuyên gia xác nhận.</p>}
     <form onSubmit={event => { event.preventDefault(); void save(); }}>
       <label>Người rà soát<input aria-label="Người rà soát" value={getAccount()?.display_name ?? reviewer} readOnly={!!getAccount()} maxLength={80} required disabled={busy || locked} onChange={event => setReviewer(event.target.value)} /></label>
       <label>{isCase ? "Nhãn sau rà soát" : "Trạng thái rà soát"}<select aria-label={isCase ? "Nhãn sau rà soát" : "Trạng thái rà soát"} value={value} disabled={busy || locked} onChange={event => setValue(event.target.value)}>{options.map(([key, label]) => <option value={key} key={key}>{label}</option>)}</select></label>

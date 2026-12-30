@@ -6,7 +6,7 @@ from app.db import _dpapi
 
 
 def load_settings(directory, component):
-    if component not in {"r2", "ai", "mail"}:
+    if component not in {"r2", "ai", "mail", "revit_cloud"}:
         raise ValueError("Unknown settings component")
     path = Path(directory) / f"{component}.dpapi"
     if not path.exists():
@@ -20,7 +20,7 @@ def load_settings(directory, component):
 
 
 def save_settings(directory, component, settings):
-    if component not in {"r2", "ai", "mail"}:
+    if component not in {"r2", "ai", "mail", "revit_cloud"}:
         raise ValueError("Unknown settings component")
     encrypted = _dpapi(json.dumps(settings, ensure_ascii=False).encode("utf-8"), decrypt=False)
     directory = Path(directory)

@@ -13,9 +13,9 @@ import ifcopenshell.api.unit
 import numpy as np
 
 
-def make_fixture(directory: Path):
+def make_fixture(directory: Path, *, specifications=None):
     directory = Path(directory)
-    specifications = {
+    specifications = specifications if specifications is not None else {
         "ARCH": [("IfcWall", "Synthetic wall", (0, 0, 0), (4, 0.2, 3))],
         "STR": [("IfcBeam", "Synthetic beam", (0, -0.1, 2.5), (4, 0.3, 0.4))],
         "MEP": [

@@ -1,0 +1,14 @@
+{
+  "schema": "bim_insight_assignment_template_definition_v1",
+  "template_id": "BIM_INSIGHT_TWO_STORY_RVT2027_V1",
+  "template_version": "1.0.0",
+  "marker_guid": "f40e4cd4-a0ef-4837-aad2-e867f4d01651",
+  "title": "BIM Insight — Bài thực hành nhà hai tầng và mái, Revit 2027",
+  "building_story_level_count": 2,
+  "requires_roof_level": true,
+  "limitations": [
+    "Marker records three levels explicitly selected by the user on a new working copy.",
+    "Preparing the copy does not change Building Story flags, geometry, views, rubric, thresholds or scores.",
+    "A marker is assignment context, not proof of two physical storeys, roof quality or expert acceptance."
+  ]
+}

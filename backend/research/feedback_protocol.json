@@ -1,0 +1,29 @@
+{
+  "schema": "source_grounded_feedback_protocol_v1",
+  "checked_on": "2026-11-17",
+  "purpose": "assistant-labelled ARCH-STR feedback training and development evaluation",
+  "expert_accepted": false,
+  "sources": [
+    {"id": "wall_property", "url": "https://raw.githubusercontent.com/buildingSMART/IFC4.x-development/ifc4.3-main/reference_schemas/psd/Pset_WallCommon.xml", "publisher": "buildingSMART", "use": "Declared LoadBearing property; never infer its value from class or clash."},
+    {"id": "ids_property", "url": "https://github.com/buildingSMART/IDS/blob/development/Documentation/UserManual/property-facet.md", "publisher": "buildingSMART", "use": "Property applicability/requirements; the app does not claim an IDS validation engine."},
+    {"id": "connection", "url": "https://raw.githubusercontent.com/buildingSMART/IFC4.x-development/ifc4.3-main/docs/schemas/core/IfcProductExtension/Entities/IfcRelConnectsElements.md", "publisher": "buildingSMART", "use": "Declared physical/logical connection is contextual evidence, not design approval."},
+    {"id": "slab", "url": "https://raw.githubusercontent.com/buildingSMART/IFC4.x-development/ifc4.3-main/docs/schemas/shared/IfcSharedBldgElements/Entities/IfcSlab.md", "publisher": "buildingSMART", "use": "Distinguish structural slab, landing and coverings; no invented clearance or building-code limit."},
+    {"id": "ifc_property_api", "url": "https://docs.ifcopenshell.org/autoapi/ifcopenshell/util/element/index.html", "publisher": "IfcOpenShell", "use": "Property inheritance and provenance concepts; no unextracted property values are added to training facts."},
+    {"id": "qlora", "url": "https://arxiv.org/abs/2305.14314", "publisher": "Dettmers et al., 2023", "use": "Frozen quantized base plus trainable low-rank adapters. Paper accuracy and GPU capacity claims do not transfer to this experiment."},
+    {"id": "peft", "url": "https://huggingface.co/docs/peft/en/developer_guides/quantization", "publisher": "Hugging Face", "use": "NF4/LoRA training; retain installed lock and the laptop-tested frozen fp16 embedding/head policy."},
+    {"id": "trainer", "url": "https://huggingface.co/docs/transformers/v4.57.1/en/main_classes/trainer", "publisher": "Hugging Face", "use": "Accumulation, validation cadence, save/select checkpoints. The existing manual PyTorch/PEFT loop is extended without adding Trainer dependencies."},
+    {"id": "datasheet", "url": "https://arxiv.org/abs/1803.09010", "publisher": "Gebru et al., 2021", "use": "Document origins, weak labels, composition, splits, limitations and intended use."}
+  ],
+  "rules": {
+    "AS01": ["opening_relationship"],
+    "AS02": ["stair_relationship"],
+    "AS03": ["load_bearing_role", "connection_relationship"],
+    "AS05": ["load_bearing_role", "connection_relationship"]
+  },
+  "case_group_policy": "AS04 remains reserved for verified shared-reference cases in the existing research protocol. Slab/structure feedback uses AS05; IFC class alone cannot identify shared physical objects.",
+  "label_policy": "Retain actual geometric proofs; never turn an uncertain surface into a hard label or call advisory text expert acceptance.",
+  "evaluation_policy": "Measure schema, citations, action/target safety, missing-data handling and case-specific checklist compliance. Lexical/template agreement is not specialist accuracy.",
+  "split_policy": "JP train, Snowdon development validation. New IFC project is required for an independent locked final test. Never create a new project by renaming a file or splitting floors.",
+  "augmentation_policy": "No invented physical cases, paraphrase expansion or fabricated professional acceptance. Repeated examples are not new independent observations.",
+  "fetch_limits": "IFC4 HTML pages returned 403; official buildingSMART GitHub reference/schema documentation used instead. IFC4.3 development docs are conceptual guidance for IFC4 input, not a regulatory certificate."
+}

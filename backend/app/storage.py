@@ -24,7 +24,7 @@ MAX_FILE = max(FILE_LIMITS.values())
 BYTE_LIMIT = 8_000_000_000
 WARNING_BYTES = 7_000_000_000
 REQUEST_LIMITS = {"a": 800_000, "b": 8_000_000}
-MANAGED = re.compile(r"(?:reports|clashes|links)/[a-f0-9]{32}\.json|assets/[a-f0-9]{32}/(?:model\.glb|model\.json|drawing\.json|inspection\.json|converted\.dxf)|cache/models/[a-f0-9]{64}\.ifc|cache/files/[a-f0-9]{64}\.(?:pdf|dxf|dwg)")
+MANAGED = re.compile(r"(?:reports|clashes|links)/[a-f0-9]{32}\.json|assets/[a-f0-9]{32}/(?:model\.glb|model\.json|drawing\.json|inspection\.json|converted\.dxf)|cache/models/[a-f0-9]{64}\.ifc|cache/files/[a-f0-9]{64}\.(?:pdf|dxf|dwg)|revit/[a-f0-9]{32}/[a-f0-9]{32}/[a-f0-9]{32}\.(?:rvt|pdf|json)")
 
 
 class R2Config(BaseModel):

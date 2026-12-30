@@ -111,6 +111,8 @@ def prompt_messages(evidence):
         'Groups are representative, not every individual issue. '
         'Pending HUMAN review is not missing or untested geometry. Only missing_geometry indicates missing geometry. '
         'Use recommendations, not claims that design defects are confirmed.'
+        ' ARCH-STR coordination does not require MEP sources. Review building design intent and host/opening context; '
+        'absence of routing elements is not missing geometry. Never infer door/stair headroom or code compliance from mesh distance.'
     )
     def volume(number):
         if number == 0: return 'none'

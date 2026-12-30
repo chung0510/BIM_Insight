@@ -124,6 +124,29 @@ def test_review_persists_and_stale_update_cannot_overwrite_it(workspace):
         assert client.get(result["report_url"], headers=AUTH).json()["issues"] == result["issues"]
 
 
+@pytest.mark.parametrize("origin", ["human", "assistant"])
+def test_review_origin_survives_restart_and_export_without_expert_acceptance(workspace, origin):
+    factory, _, _ = workspace
+    with factory() as client:
+        identifier = project(client)
+        result = run_clash(client, [upload(client, identifier, item) for item in demo_files()[:3]])
+        issue = result["issues"][0]
+        base = f"/api/projects/{identifier}/runs/{result['id']}"
+        url = base + f"/issues/{issue['id']}/review"
+        payload = {"state": "insufficient_data", "reviewer": "Local reviewer", "note": "Technical pre-review; specialist confirmation pending", "expected_revision": 0, "origin": origin}
+        assert client.post(url, json={**payload, "origin": "expert_approved"}, headers=AUTH).status_code == 422
+        response = client.post(url, json=payload, headers=AUTH)
+        assert response.status_code == 200, response.text
+        assert response.json()["review"]["origin"] == origin
+        assert response.json()["review"]["expert_accepted"] is False
+    with factory() as reopened:
+        exported = reopened.get(base + "/dataset", headers=AUTH).json()
+        saved = next(item["review"] for item in exported["issues"] if item["id"] == issue["id"])
+        assert saved["origin"] == origin
+        assert saved["expert_accepted"] is False
+        assert exported["expert_accepted"] is False
+
+
 def test_cross_project_mixing_is_rejected_but_source_versions_can_be_combined(workspace):
     factory, _, _ = workspace
     with factory() as client:

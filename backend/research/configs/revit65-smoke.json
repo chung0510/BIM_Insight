@@ -1,0 +1,29 @@
+{
+  "model_id": "Qwen/Qwen3-4B",
+  "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "model_directory": "data/models/qwen3-4b",
+  "weight_files": {
+    "model-00001-of-00003.safetensors": "328a91d3122359d5547f9d79521205bc0a46e1f79a792dfe650e99fc2d651223",
+    "model-00002-of-00003.safetensors": "6cd087b316306a68c562436b5492edbcf6e16c6dba3a1308279caa5a58e21ca5",
+    "model-00003-of-00003.safetensors": "e4bf436957184f4eeb86a80e9db394503f1f56446b2e6b7edeac5b81470f4ca1"
+  },
+  "device": "cuda",
+  "dtype": "nf4",
+  "cuda_memory_fraction": 0.96,
+  "lora_rank": 4,
+  "lora_last_layers": 2,
+  "context_length": 1536,
+  "max_optimizer_updates": 4,
+  "gradient_accumulation_steps": 1,
+  "train_examples": 4,
+  "validation_examples": 2,
+  "test_examples": 2,
+  "validation_interval": 2,
+  "learning_rate": 0.0001,
+  "seed": 20261123,
+  "wall_time_seconds": 1800,
+  "max_rss_bytes": 5368709120,
+  "min_available_bytes": 1073741824,
+  "threads": 4,
+  "max_new_tokens": 768
+}

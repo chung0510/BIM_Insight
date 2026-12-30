@@ -1,0 +1,1644 @@
+{
+  "id": "BIM_INSIGHT_ARCH_RVT2027_65_V1",
+  "version": "1.0.0",
+  "title": "BIM Insight — 65 tiêu chí thực hành kiến trúc nhà hai tầng · V1.0",
+  "status": "project_baseline",
+  "scope": "RVT kiến trúc nhà ở hai tầng trên Revit 2027. Đánh giá kỹ năng dựng và lập hồ sơ; 31 bản vẽ/60 điểm, 34 mô hình/40 điểm, 52 tự động/13 thủ công. Profile mới, không thay rubric BIM Grader cũ hoặc bộ kiểm tra IFC ARCH–STR.",
+  "disclaimer": "BỘ TIÊU CHÍ ĐÃ CHỐT CHO PHẠM VI NGHIÊN CỨU. Theo ủy quyền của người dùng ngày 21/11/2026; chưa được giảng viên hiệu chỉnh hoặc kiểm định độ tin cậy. Ngưỡng và trọng số là thiết kế của bài thực hành, không phải quy chuẩn xây dựng. Kết quả local không phải điểm chính thức; AI không quyết định hay sửa điểm.",
+  "allowed_drawing_scales": [
+    5,
+    10,
+    20,
+    25,
+    50,
+    100,
+    200
+  ],
+  "level_elevation_tolerance_mm": 1,
+  "criteria": [
+    {
+      "id": "D01",
+      "group": "drawing",
+      "title": "Có mặt bằng kiến trúc cho bài hai tầng",
+      "max_points": 2,
+      "mode": "automatic",
+      "metric": "views.floor_plans",
+      "comparison": "minimum",
+      "threshold": 2,
+      "minimum_population": 1,
+      "requirement": "Có ít nhất hai FloorPlan không phải template.",
+      "rationale": "Đo kỹ năng tạo mặt bằng trước khi lập bộ tờ.",
+      "limitation": "Hai view có thể cùng một tầng hoặc rỗng; D29/D31 phải xác nhận đúng hai tầng.",
+      "source_ids": [
+        "A01"
+      ],
+      "scoring_levels": []
+    },
+    {
+      "id": "D02",
+      "group": "drawing",
+      "title": "Có hồ sơ mặt bằng trần",
+      "max_points": 2,
+      "mode": "automatic",
+      "metric": "views.ceiling_plans",
+      "comparison": "minimum",
+      "threshold": 2,
+      "minimum_population": 1,
+      "requirement": "Có ít nhất hai CeilingPlan không phải template cho phạm vi bài có trần.",
+      "rationale": "Bổ sung biểu diễn trần vào bài thực hành.",
+      "limitation": "Không xác nhận mỗi view thuộc một tầng, có trần hay đã ghi cao độ.",
+      "source_ids": [
+        "A01"
+      ],
+      "scoring_levels": []
+    },
+    {
+      "id": "D03",
+      "group": "drawing",
+      "title": "Có ít nhất bốn view mặt đứng",
+      "max_points": 2,
+      "mode": "automatic",
+      "metric": "views.elevations",
+      "comparison": "minimum",
+      "threshold": 4,
+      "minimum_population": 1,
+      "requirement": "Có ít nhất bốn view Elevation không phải template.",
+      "rationale": "Yêu cầu biểu diễn mặt ngoài đủ để đối chiếu bài nhà.",
+      "limitation": "Chỉ đếm view, không kiểm bốn phương khác nhau; D29/D31 kiểm nội dung.",
+      "source_ids": [
+        "A01"
+      ],
+      "scoring_levels": []
+    },
+    {
+      "id": "D04",
+      "group": "drawing",
+      "title": "Có mặt cắt công trình",
+      "max_points": 2,
+      "mode": "automatic",
+      "metric": "views.sections",
+      "comparison": "minimum",
+      "threshold": 2,
+      "minimum_population": 1,
+      "requirement": "Có ít nhất hai view Section không phải template.",
+      "rationale": "Tập kỹ năng cắt và đọc không gian đứng.",
+      "limitation": "Vị trí cắt và việc cắt qua thang phải kiểm ở D29/D31.",
+      "source_ids": [
+        "A01"
+      ],
+      "scoring_levels": []
+    },
+    {
+      "id": "D05",
+      "group": "drawing",
+      "title": "Có view phối cảnh hoặc trục đo 3D",
+      "max_points": 2,
+      "mode": "automatic",
+      "metric": "views.three_d",
+      "comparison": "minimum",
+      "threshold": 1,
+      "minimum_population": 1,
+      "requirement": "Có ít nhất một View3D không phải template.",
+      "rationale": "Cung cấp hình biểu diễn để kiểm tra tổng thể.",
+      "limitation": "Không đánh giá thẩm mỹ render hoặc bảo đảm view không rỗng.",
+      "source_ids": [
+        "A01"
+      ],
+      "scoring_levels": []
+    },
+    {
+      "id": "D06",
+      "group": "drawing",
+      "title": "Có view chi tiết",
+      "max_points": 2,
+      "mode": "automatic",
+      "metric": "views.details",
+      "comparison": "minimum",
+      "threshold": 1,
+      "minimum_population": 1,
+      "requirement": "Có ít nhất một ViewType.Detail (detail callout); không tính DraftingView hoặc Legend ở V1.",
+      "rationale": "Đo thao tác triển khai một chi tiết.",
+      "limitation": "Không tự nhận ra cấu tạo đúng; D28 kiểm ý nghĩa chi tiết.",
+      "source_ids": [
+        "A01"
+      ],
+      "scoring_levels": []
+    },
+    {
+      "id": "D07",
+      "group": "drawing",
+      "title": "Có bộ tờ bản vẽ",
+      "max_points": 2,
+      "mode": "automatic",
+      "metric": "sheets.count",
+      "comparison": "minimum",
+      "threshold": 1,
+      "minimum_population": 1,
+      "requirement": "Có ít nhất một ViewSheet thực; loại trừ IsPlaceholder.",
+      "rationale": "Tạo đầu ra hồ sơ có thể trình bày/in.",
+      "limitation": "Có tờ chưa chứng minh bộ hồ sơ đủ; D31 kiểm toàn bộ danh mục.",
+      "source_ids": [
+        "A02"
+      ],
+      "scoring_levels": []
+    },
+    {
+      "id": "D08",
+      "group": "drawing",
+      "title": "Mỗi tờ có khung tên",
+      "max_points": 2,
+      "mode": "automatic",
+      "metric": "sheets.without_titleblock",
+      "comparison": "maximum",
+      "threshold": 0,
+      "minimum_population": 1,
+      "requirement": "Mọi sheet thực có ít nhất một instance TitleBlock; số tờ thiếu bằng 0.",
+      "rationale": "Yêu cầu tổ chức thông tin tờ bằng khung tên.",
+      "limitation": "Không kiểm chữ trong khung tên, vị trí hay đủ thông tin; D25/D31 kiểm.",
+      "source_ids": [
+        "A03"
+      ],
+      "scoring_levels": []
+    },
+    {
+      "id": "D09",
+      "group": "drawing",
+      "title": "Số hiệu và tên tờ không để trống",
+      "max_points": 2,
+      "mode": "automatic",
+      "metric": "sheets.blank_labels",
+      "comparison": "maximum",
+      "threshold": 0,
+      "minimum_population": 1,
+      "requirement": "Không sheet thực nào có SheetNumber hoặc Name trống.",
+      "rationale": "Giữ định danh có thể tham chiếu khi phản hồi.",
+      "limitation": "Không kiểm mã tờ có đúng cú pháp hay tên có ý nghĩa.",
+      "source_ids": [
+        "A02"
+      ],
+      "scoring_levels": []
+    },
+    {
+      "id": "D10",
+      "group": "drawing",
+      "title": "Tên tờ không trùng trong bộ nộp",
+      "max_points": 2,
+      "mode": "automatic",
+      "metric": "sheets.duplicate_names",
+      "comparison": "maximum",
+      "threshold": 0,
+      "minimum_population": 1,
+      "requirement": "Không có tên sheet trùng sau chuẩn hóa khoảng trắng và hoa/thường.",
+      "rationale": "Quy ước tên tờ duy nhất giúp giao tiếp trong đợt chấm.",
+      "limitation": "Đây là quy ước riêng; Revit có thể cho phép các sheet khác số dùng cùng tên.",
+      "source_ids": [
+        "A02"
+      ],
+      "scoring_levels": []
+    },
+    {
+      "id": "D11",
+      "group": "drawing",
+      "title": "Mặt bằng được đặt trên tờ",
+      "max_points": 2,
+      "mode": "automatic",
+      "metric": "placed.floor_plans",
+      "comparison": "minimum",
+      "threshold": 2,
+      "minimum_population": 1,
+      "requirement": "Ít nhất hai FloorPlan khác ViewId có Viewport trên sheet thực.",
+      "rationale": "Kiểm bước đưa mặt bằng vào bộ tờ nộp.",
+      "limitation": "Chưa bảo đảm hai tầng khác nhau, vùng crop hoặc bản in đúng; D25/D29 kiểm.",
+      "source_ids": [
+        "A02"
+      ],
+      "scoring_levels": []
+    },
+    {
+      "id": "D12",
+      "group": "drawing",
+      "title": "Mặt đứng được đặt trên tờ",
+      "max_points": 2,
+      "mode": "automatic",
+      "metric": "placed.elevations",
+      "comparison": "minimum",
+      "threshold": 4,
+      "minimum_population": 1,
+      "requirement": "Ít nhất bốn Elevation khác ViewId có Viewport trên sheet thực.",
+      "rationale": "Kiểm mặt đứng đã đi vào hồ sơ.",
+      "limitation": "Không xác nhận bốn hướng hoặc độ đọc được; D25/D29 kiểm.",
+      "source_ids": [
+        "A02"
+      ],
+      "scoring_levels": []
+    },
+    {
+      "id": "D13",
+      "group": "drawing",
+      "title": "Mặt cắt được đặt trên tờ",
+      "max_points": 2,
+      "mode": "automatic",
+      "metric": "placed.sections",
+      "comparison": "minimum",
+      "threshold": 2,
+      "minimum_population": 1,
+      "requirement": "Ít nhất hai Section khác ViewId có Viewport trên sheet thực.",
+      "rationale": "Kiểm mặt cắt đã đi vào hồ sơ.",
+      "limitation": "Không xác nhận nội dung/vị trí cắt hoặc tỷ lệ phù hợp từng chi tiết.",
+      "source_ids": [
+        "A02"
+      ],
+      "scoring_levels": []
+    },
+    {
+      "id": "D14",
+      "group": "drawing",
+      "title": "Chi tiết được đặt trên tờ",
+      "max_points": 2,
+      "mode": "automatic",
+      "metric": "placed.details",
+      "comparison": "minimum",
+      "threshold": 1,
+      "minimum_population": 1,
+      "requirement": "Ít nhất một Detail view có Viewport trên sheet thực.",
+      "rationale": "Kiểm chi tiết đã được trình bày trong bộ nộp.",
+      "limitation": "Không bảo đảm chi tiết thể hiện đúng cấu tạo.",
+      "source_ids": [
+        "A02"
+      ],
+      "scoring_levels": []
+    },
+    {
+      "id": "D15",
+      "group": "drawing",
+      "title": "Có bảng thống kê cửa đi",
+      "max_points": 2,
+      "mode": "automatic",
+      "metric": "schedules.doors",
+      "comparison": "minimum",
+      "threshold": 1,
+      "minimum_population": 1,
+      "requirement": "Có ít nhất một ViewSchedule với Definition.CategoryId = Doors; loại bảng revision khung tên.",
+      "rationale": "Tập khai thác dữ liệu cửa đi.",
+      "limitation": "Bảng có thể rỗng hoặc sai field/filter; D30 kiểm dữ liệu.",
+      "source_ids": [
+        "A04"
+      ],
+      "scoring_levels": []
+    },
+    {
+      "id": "D16",
+      "group": "drawing",
+      "title": "Có bảng thống kê cửa sổ",
+      "max_points": 2,
+      "mode": "automatic",
+      "metric": "schedules.windows",
+      "comparison": "minimum",
+      "threshold": 1,
+      "minimum_population": 1,
+      "requirement": "Có ít nhất một ViewSchedule với Definition.CategoryId = Windows.",
+      "rationale": "Tập khai thác dữ liệu cửa sổ.",
+      "limitation": "Không kiểm field, lọc, hàng dữ liệu hay số lượng cửa đúng.",
+      "source_ids": [
+        "A04"
+      ],
+      "scoring_levels": []
+    },
+    {
+      "id": "D17",
+      "group": "drawing",
+      "title": "Có bảng thống kê phòng",
+      "max_points": 2,
+      "mode": "automatic",
+      "metric": "schedules.rooms",
+      "comparison": "minimum",
+      "threshold": 1,
+      "minimum_population": 1,
+      "requirement": "Có ít nhất một ViewSchedule với Definition.CategoryId = Rooms.",
+      "rationale": "Tập khai thác danh mục và diện tích phòng.",
+      "limitation": "Không kiểm Room có kín/đúng phase hoặc tổng diện tích; M17/D30 kiểm.",
+      "source_ids": [
+        "A04"
+      ],
+      "scoring_levels": []
+    },
+    {
+      "id": "D18",
+      "group": "drawing",
+      "title": "Có bảng thống kê đưa lên tờ",
+      "max_points": 2,
+      "mode": "automatic",
+      "metric": "placed.schedules",
+      "comparison": "minimum",
+      "threshold": 1,
+      "minimum_population": 1,
+      "requirement": "Ít nhất một schedule không phải revision được đặt bằng ScheduleSheetInstance trên sheet thực.",
+      "rationale": "Nối dữ liệu thống kê với bộ tờ.",
+      "limitation": "Chưa yêu cầu đủ cả ba bảng được đặt bằng bộ đếm này; D30/D31 kiểm đủ bộ.",
+      "source_ids": [
+        "A04"
+      ],
+      "scoring_levels": []
+    },
+    {
+      "id": "D19",
+      "group": "drawing",
+      "title": "Có đối tượng kích thước",
+      "max_points": 2,
+      "mode": "automatic",
+      "metric": "annotations.dimensions",
+      "comparison": "minimum",
+      "threshold": 1,
+      "minimum_population": 1,
+      "requirement": "Có ít nhất một Dimension thuộc nhóm view bản vẽ được xét.",
+      "rationale": "Đo việc sử dụng dimension native.",
+      "limitation": "Không xác minh chuỗi kích thước, giá trị ghi đè hay đủ kích thước; D26 kiểm.",
+      "source_ids": [
+        "A05"
+      ],
+      "scoring_levels": []
+    },
+    {
+      "id": "D20",
+      "group": "drawing",
+      "title": "Có ghi chú văn bản",
+      "max_points": 2,
+      "mode": "automatic",
+      "metric": "annotations.text_notes",
+      "comparison": "minimum",
+      "threshold": 1,
+      "minimum_population": 1,
+      "requirement": "Có ít nhất một TextNote thuộc nhóm view bản vẽ được xét.",
+      "rationale": "Đo thao tác ghi chú bằng đối tượng native.",
+      "limitation": "Không đọc ngữ nghĩa, lỗi chính tả, độ chồng chữ hoặc đầy đủ; D27 kiểm.",
+      "source_ids": [
+        "A02",
+        "E01"
+      ],
+      "scoring_levels": []
+    },
+    {
+      "id": "D21",
+      "group": "drawing",
+      "title": "Có nhãn cấu kiện",
+      "max_points": 2,
+      "mode": "automatic",
+      "metric": "annotations.tags",
+      "comparison": "minimum",
+      "threshold": 1,
+      "minimum_population": 1,
+      "requirement": "Có ít nhất một IndependentTag thuộc nhóm view bản vẽ được xét.",
+      "rationale": "Đo thao tác gắn nhãn dữ liệu cấu kiện.",
+      "limitation": "Không tính mọi RoomTag/keynote; có tag không chứng minh nội dung nhãn đúng.",
+      "source_ids": [
+        "A06"
+      ],
+      "scoring_levels": []
+    },
+    {
+      "id": "D22",
+      "group": "drawing",
+      "title": "Nhãn cấu kiện không mồ côi",
+      "max_points": 2,
+      "mode": "automatic",
+      "metric": "annotations.orphan_tags",
+      "comparison": "maximum",
+      "threshold": 0,
+      "minimum_population": 1,
+      "requirement": "Không có IndependentTag.IsOrphaned trong quần thể tag được xét.",
+      "rationale": "Giữ liên kết nhãn với đối tượng tham chiếu.",
+      "limitation": "Không phát hiện mọi nhãn trống, sai hoặc khó đọc; D27 kiểm thêm.",
+      "source_ids": [
+        "A06"
+      ],
+      "scoring_levels": []
+    },
+    {
+      "id": "D23",
+      "group": "drawing",
+      "title": "Mặt bằng gắn với level hợp lệ",
+      "max_points": 1.5,
+      "mode": "automatic",
+      "metric": "views.plans_without_level",
+      "comparison": "maximum",
+      "threshold": 0,
+      "minimum_population": 1,
+      "requirement": "Mọi FloorPlan/CeilingPlan được xét có GenLevel; số view thiếu bằng 0.",
+      "rationale": "Giữ liên hệ view mặt bằng với datum.",
+      "limitation": "GenLevel tồn tại không chứng minh chọn đúng tầng hoặc cốt.",
+      "source_ids": [
+        "A08"
+      ],
+      "scoring_levels": []
+    },
+    {
+      "id": "D24",
+      "group": "drawing",
+      "title": "Tỷ lệ view phù hợp danh sách đề bài",
+      "max_points": 1,
+      "mode": "automatic",
+      "metric": "views.invalid_scales",
+      "comparison": "maximum",
+      "threshold": 0,
+      "minimum_population": 1,
+      "requirement": "Mọi view bản vẽ được xét có Scale thuộc 5,10,20,25,50,100,200; không kiểm View3D.",
+      "rationale": "Khóa bộ tỷ lệ dùng thống nhất trong bài.",
+      "limitation": "Tỷ lệ đúng danh sách chưa bảo đảm nội dung đọc được; không là chứng nhận tiêu chuẩn trình bày.",
+      "source_ids": [
+        "A07"
+      ],
+      "scoring_levels": []
+    },
+    {
+      "id": "D25",
+      "group": "drawing",
+      "title": "Bố cục và thứ bậc thông tin tờ",
+      "max_points": 2,
+      "mode": "manual",
+      "metric": "sheets.count",
+      "comparison": "minimum",
+      "threshold": 0,
+      "minimum_population": 1,
+      "requirement": "Xem toàn bộ PDF/tờ ở đúng khổ xuất; ghi tờ/vùng bố cục và phần chồng lấn/cắt mất.",
+      "rationale": "Tách chất lượng trình bày khỏi việc chỉ có Sheet/TitleBlock.",
+      "limitation": "Không có OCR/Vision hoặc chấm thẩm mỹ tự động.",
+      "source_ids": [
+        "A02",
+        "A03",
+        "E01",
+        "E02"
+      ],
+      "scoring_levels": [
+        {
+          "fraction": 0,
+          "description": "Nội dung chính bị cắt/chồng lấn hoặc không xác định được hình/tờ cần đọc."
+        },
+        {
+          "fraction": 0.5,
+          "description": "Đọc được nội dung chính nhưng còn lỗi căn lề, khoảng cách hoặc tiêu đề làm chậm tra cứu."
+        },
+        {
+          "fraction": 1,
+          "description": "Khung tên, tiêu đề, view và bảng được tổ chức rõ, không cắt/chồng lấn nội dung chính ở khổ xuất."
+        }
+      ]
+    },
+    {
+      "id": "D26",
+      "group": "drawing",
+      "title": "Độ đầy đủ và đúng của kích thước",
+      "max_points": 2,
+      "mode": "manual",
+      "metric": "annotations.dimensions",
+      "comparison": "minimum",
+      "threshold": 0,
+      "minimum_population": 1,
+      "requirement": "Đối chiếu kích thước tổng thể, trục, cửa, thang và cao độ cần thiết với đề/mô hình; ghi vị trí sai.",
+      "rationale": "Chấm thông tin mà bộ đếm Dimension không xác minh.",
+      "limitation": "Không áp dụng kích thước quy chuẩn khi đề chưa viện dẫn.",
+      "source_ids": [
+        "A05",
+        "E01",
+        "E02"
+      ],
+      "scoring_levels": [
+        {
+          "fraction": 0,
+          "description": "Thiếu chuỗi kích thước chính hoặc có giá trị sai làm không xác định được hình học theo đề."
+        },
+        {
+          "fraction": 0.5,
+          "description": "Đủ kích thước tổng thể nhưng còn thiếu kích thước chi tiết hoặc lỗi nhỏ có thể định vị và sửa."
+        },
+        {
+          "fraction": 1,
+          "description": "Kích thước cần theo đề đủ, nhất quán với mô hình, đơn vị rõ và không có ghi đè gây hiểu sai."
+        }
+      ]
+    },
+    {
+      "id": "D27",
+      "group": "drawing",
+      "title": "Nhãn, ký hiệu và ghi chú đọc được",
+      "max_points": 2,
+      "mode": "manual",
+      "metric": "annotations.text_notes",
+      "comparison": "minimum",
+      "threshold": 0,
+      "minimum_population": 1,
+      "requirement": "Xem chữ/nhãn/ký hiệu trên bản xuất đúng khổ; xác minh đối tượng, đơn vị, chú giải và chồng lấn.",
+      "rationale": "Chấm độ hiểu được của tài liệu ngoài kiểm tag mồ côi.",
+      "limitation": "Người rà soát phải xem bản thực tế, không suy từ số tag/TextNote.",
+      "source_ids": [
+        "A06",
+        "E01",
+        "E02"
+      ],
+      "scoring_levels": [
+        {
+          "fraction": 0,
+          "description": "Chú thích chính khó đọc, sai đối tượng hoặc thiếu chú giải khiến hiểu sai nội dung."
+        },
+        {
+          "fraction": 0.5,
+          "description": "Nhãn/chú thích chính hiểu được nhưng còn lỗi chữ, đơn vị hoặc chồng lấn cục bộ."
+        },
+        {
+          "fraction": 1,
+          "description": "Nhãn, đơn vị, ký hiệu và ghi chú thống nhất, rõ nghĩa, đọc được ở khổ nộp và chỉ đúng đối tượng."
+        }
+      ]
+    },
+    {
+      "id": "D28",
+      "group": "drawing",
+      "title": "Chi tiết có căn cứ cấu tạo",
+      "max_points": 2,
+      "mode": "manual",
+      "metric": "views.details",
+      "comparison": "minimum",
+      "threshold": 0,
+      "minimum_population": 1,
+      "requirement": "Đối chiếu ít nhất một chi tiết bắt buộc với vị trí gọi, lớp cấu tạo và yêu cầu bài đã giao.",
+      "rationale": "Đánh giá nội dung chi tiết thay cho có view Detail.",
+      "limitation": "Chỉ đối chiếu tài liệu/đề được giao, không chứng nhận khả năng thi công thực địa.",
+      "source_ids": [
+        "A01",
+        "A11",
+        "E01",
+        "E02"
+      ],
+      "scoring_levels": [
+        {
+          "fraction": 0,
+          "description": "Chi tiết vắng, không liên quan vị trí gọi hoặc sai lớp/cấu tạo chính so với đề."
+        },
+        {
+          "fraction": 0.5,
+          "description": "Đúng dạng cấu tạo chính nhưng thiếu chú dẫn, một lớp hoặc một kích thước cần để hiểu chi tiết."
+        },
+        {
+          "fraction": 1,
+          "description": "Chi tiết đúng vị trí gọi và nội dung cấu tạo của đề, đủ chú dẫn/lớp/kích thước cần đối chiếu."
+        }
+      ]
+    },
+    {
+      "id": "D29",
+      "group": "drawing",
+      "title": "Nhất quán mặt bằng, mặt đứng và mặt cắt",
+      "max_points": 2,
+      "mode": "manual",
+      "metric": "views.floor_plans",
+      "comparison": "minimum",
+      "threshold": 0,
+      "minimum_population": 1,
+      "requirement": "Xem hai tầng, bốn phía, hai vị trí cắt (có qua thang); đối chiếu cốt, lỗ mở và phần bị ẩn/crop.",
+      "rationale": "Kiểm nội dung/phạm vi biểu diễn mà đếm view không biết.",
+      "limitation": "Nhất quán hình biểu diễn không tự chứng minh công năng hoặc an toàn.",
+      "source_ids": [
+        "A01",
+        "A08",
+        "E01",
+        "E02"
+      ],
+      "scoring_levels": [
+        {
+          "fraction": 0,
+          "description": "Hình biểu diễn chính thiếu nội dung hoặc có mâu thuẫn tầng/cốt/lỗ mở không thể đối chiếu."
+        },
+        {
+          "fraction": 0.5,
+          "description": "Các hình chính đối chiếu được nhưng còn một số sai khác ký hiệu, crop hoặc nội dung cục bộ."
+        },
+        {
+          "fraction": 1,
+          "description": "Đủ hình theo đề, đúng tầng/phía/vị trí cắt và thống nhất cốt, cửa, thang giữa các hình."
+        }
+      ]
+    },
+    {
+      "id": "D30",
+      "group": "drawing",
+      "title": "Bảng thống kê đúng nội dung yêu cầu",
+      "max_points": 2,
+      "mode": "manual",
+      "metric": "schedules.rooms",
+      "comparison": "minimum",
+      "threshold": 0,
+      "minimum_population": 1,
+      "requirement": "Xem bảng cửa đi/cửa sổ/phòng, field/filter/đơn vị; đối chiếu tất cả type cửa và danh mục Room của bài nhỏ.",
+      "rationale": "Kiểm dữ liệu thật của bảng, không chỉ category Schedule.",
+      "limitation": "Chưa có bộ kiểm đối soát hàng/số liệu tự động.",
+      "source_ids": [
+        "A04",
+        "A17",
+        "E01",
+        "E02"
+      ],
+      "scoring_levels": [
+        {
+          "fraction": 0,
+          "description": "Thiếu bảng bắt buộc, bảng rỗng hoặc sai lọc/số liệu chính khiến không dùng được."
+        },
+        {
+          "fraction": 0.5,
+          "description": "Có dữ liệu chính đúng nhưng còn thiếu field, đơn vị hoặc một số hàng cần chỉnh."
+        },
+        {
+          "fraction": 1,
+          "description": "Đủ ba bảng, trường/đơn vị rõ, lọc đúng phạm vi; danh mục và số liệu đối chiếu được với RVT."
+        }
+      ]
+    },
+    {
+      "id": "D31",
+      "group": "drawing",
+      "title": "Bộ tờ hoàn chỉnh và giới hạn hồ sơ",
+      "max_points": 1.5,
+      "mode": "manual",
+      "metric": "sheets.count",
+      "comparison": "minimum",
+      "threshold": 0,
+      "minimum_population": 1,
+      "requirement": "Kiểm danh mục tờ, sự hiện diện mặt bằng trần, các bảng và phần giải trình thiếu sót; không chấm lại bố cục D25.",
+      "rationale": "Đánh giá tính bàn giao được của bộ hồ sơ.",
+      "limitation": "Không xác nhận hồ sơ đủ điều kiện xin phép/thi công.",
+      "source_ids": [
+        "A02",
+        "E02",
+        "E01"
+      ],
+      "scoring_levels": [
+        {
+          "fraction": 0,
+          "description": "Thiếu loại tài liệu/hình chính của đề và không có giải trình để người nhận biết phạm vi."
+        },
+        {
+          "fraction": 0.5,
+          "description": "Bộ tờ tra cứu được nhưng còn thiếu nội dung phụ hoặc danh mục/giải trình chưa rõ."
+        },
+        {
+          "fraction": 1,
+          "description": "Danh mục và bộ tờ đủ phạm vi đề, tra cứu được, nêu rõ giới hạn và các vấn đề còn mở."
+        }
+      ]
+    },
+    {
+      "id": "M01",
+      "group": "model",
+      "title": "Khai báo đúng hai Building Story",
+      "max_points": 2,
+      "mode": "automatic",
+      "metric": "levels.building_story_count",
+      "comparison": "equal",
+      "threshold": 2,
+      "minimum_population": 1,
+      "requirement": "Có đúng hai Level được bật Building Story; Level mái không bật trong profile này.",
+      "rationale": "Phân biệt tầng sử dụng với datum phụ.",
+      "limitation": "Chỉ kiểm cờ khai báo; M29 xác nhận thực tế đủ hai tầng.",
+      "source_ids": [
+        "A08"
+      ],
+      "scoring_levels": []
+    },
+    {
+      "id": "M02",
+      "group": "model",
+      "title": "Đơn vị hiển thị chiều dài là mm",
+      "max_points": 2,
+      "mode": "automatic",
+      "metric": "units.length_mm",
+      "comparison": "equal",
+      "threshold": 1,
+      "minimum_population": 1,
+      "requirement": "Định dạng Project Units của Length là UnitTypeId.Millimeters.",
+      "rationale": "Dùng cùng đơn vị hiển thị trong bài.",
+      "limitation": "Không kiểm mọi unit khác, ghi đè kiểu Dimension hoặc đơn vị nội bộ Revit.",
+      "source_ids": [
+        "A10"
+      ],
+      "scoring_levels": []
+    },
+    {
+      "id": "M03",
+      "group": "model",
+      "title": "Có hệ level triển khai bài nhà hai tầng",
+      "max_points": 1,
+      "mode": "automatic",
+      "metric": "levels.count",
+      "comparison": "minimum",
+      "threshold": 3,
+      "minimum_population": 1,
+      "requirement": "Có ít nhất ba Level; đề yêu cầu các datum trệt, lầu, mái.",
+      "rationale": "Đủ datum tối thiểu để phối hợp hai tầng và mái.",
+      "limitation": "Chỉ đếm; không xác minh tên, cao độ, Building Story hay chức năng của từng Level.",
+      "source_ids": [
+        "A08"
+      ],
+      "scoring_levels": []
+    },
+    {
+      "id": "M04",
+      "group": "model",
+      "title": "Có hệ trục tham chiếu",
+      "max_points": 1,
+      "mode": "automatic",
+      "metric": "grids.count",
+      "comparison": "minimum",
+      "threshold": 4,
+      "minimum_population": 1,
+      "requirement": "Có ít nhất bốn Grid trong document hiện hành.",
+      "rationale": "Tập tổ chức hệ trục tham chiếu.",
+      "limitation": "Không kiểm hai phương trực giao, khoảng cách, tên trục hoặc độ thẳng hàng.",
+      "source_ids": [
+        "A09"
+      ],
+      "scoring_levels": []
+    },
+    {
+      "id": "M05",
+      "group": "model",
+      "title": "Có tường trong mô hình",
+      "max_points": 1,
+      "mode": "automatic",
+      "metric": "walls.count",
+      "comparison": "minimum",
+      "threshold": 1,
+      "minimum_population": 1,
+      "requirement": "Có ít nhất một Wall native trong document hiện hành.",
+      "rationale": "Tập dùng công cụ tường thay hình khối mô phỏng.",
+      "limitation": "Không xác minh đủ tường, đúng type, cấu tạo hay vị trí.",
+      "source_ids": [
+        "A11"
+      ],
+      "scoring_levels": []
+    },
+    {
+      "id": "M06",
+      "group": "model",
+      "title": "Có sàn cho bài hai tầng",
+      "max_points": 1,
+      "mode": "automatic",
+      "metric": "floors.count",
+      "comparison": "minimum",
+      "threshold": 2,
+      "minimum_population": 1,
+      "requirement": "Có ít nhất hai Floor native trong document hiện hành.",
+      "rationale": "Tập tạo sàn cho hai tầng.",
+      "limitation": "Hai Floor có thể cùng tầng; phạm vi và cốt phải đối chiếu ở M29/M30.",
+      "source_ids": [
+        "A12"
+      ],
+      "scoring_levels": []
+    },
+    {
+      "id": "M07",
+      "group": "model",
+      "title": "Có mô hình mái",
+      "max_points": 1,
+      "mode": "automatic",
+      "metric": "roofs.count",
+      "comparison": "minimum",
+      "threshold": 1,
+      "minimum_population": 1,
+      "requirement": "Có ít nhất một RoofBase trong document hiện hành.",
+      "rationale": "Tập tạo mái native của bài nhà.",
+      "limitation": "Không xác minh độ dốc, hình dạng, diện tích hoặc chống thấm.",
+      "source_ids": [
+        "A13"
+      ],
+      "scoring_levels": []
+    },
+    {
+      "id": "M08",
+      "group": "model",
+      "title": "Có cửa đi",
+      "max_points": 1,
+      "mode": "automatic",
+      "metric": "doors.count",
+      "comparison": "minimum",
+      "threshold": 1,
+      "minimum_population": 1,
+      "requirement": "Có ít nhất một FamilyInstance thuộc category Doors.",
+      "rationale": "Tập bố trí cửa đi bằng family.",
+      "limitation": "Không xác minh số cửa, công năng, hướng mở hoặc đủ kích thước.",
+      "source_ids": [
+        "A14"
+      ],
+      "scoring_levels": []
+    },
+    {
+      "id": "M09",
+      "group": "model",
+      "title": "Có cửa sổ",
+      "max_points": 1,
+      "mode": "automatic",
+      "metric": "windows.count",
+      "comparison": "minimum",
+      "threshold": 1,
+      "minimum_population": 1,
+      "requirement": "Có ít nhất một FamilyInstance thuộc category Windows.",
+      "rationale": "Tập bố trí cửa sổ bằng family.",
+      "limitation": "Không chứng minh thông gió/chiếu sáng hoặc vị trí phù hợp.",
+      "source_ids": [
+        "A15"
+      ],
+      "scoring_levels": []
+    },
+    {
+      "id": "M10",
+      "group": "model",
+      "title": "Có cầu thang",
+      "max_points": 1,
+      "mode": "automatic",
+      "metric": "stairs.count",
+      "comparison": "minimum",
+      "threshold": 1,
+      "minimum_population": 1,
+      "requirement": "Có ít nhất một đối tượng category Stairs trong document.",
+      "rationale": "Bài hai tầng cần thao tác dựng thang.",
+      "limitation": "Không xác minh thang nối đúng hai tầng, bậc/chiếu nghỉ/lan can an toàn.",
+      "source_ids": [
+        "A16"
+      ],
+      "scoring_levels": []
+    },
+    {
+      "id": "M11",
+      "group": "model",
+      "title": "Có đối tượng phòng",
+      "max_points": 1,
+      "mode": "automatic",
+      "metric": "rooms.count",
+      "comparison": "minimum",
+      "threshold": 1,
+      "minimum_population": 1,
+      "requirement": "Có ít nhất một Room trong document hiện hành.",
+      "rationale": "Tập tổ chức dữ liệu không gian.",
+      "limitation": "Không bảo đảm đủ phòng, đúng công năng, được đặt hoặc có diện tích.",
+      "source_ids": [
+        "A17"
+      ],
+      "scoring_levels": []
+    },
+    {
+      "id": "M12",
+      "group": "model",
+      "title": "Có mô hình trần",
+      "max_points": 1,
+      "mode": "automatic",
+      "metric": "ceilings.count",
+      "comparison": "minimum",
+      "threshold": 1,
+      "minimum_population": 1,
+      "requirement": "Có ít nhất một Ceiling native trong document hiện hành.",
+      "rationale": "Mô hình trần làm nguồn cho mặt bằng trần của bài.",
+      "limitation": "Không kiểm đủ trần hai tầng, vị trí hoặc cao độ.",
+      "source_ids": [
+        "A01"
+      ],
+      "scoring_levels": []
+    },
+    {
+      "id": "M13",
+      "group": "model",
+      "title": "Tường có level cơ sở hợp lệ",
+      "max_points": 1,
+      "mode": "automatic",
+      "metric": "walls.invalid_base_level",
+      "comparison": "maximum",
+      "threshold": 0,
+      "minimum_population": 1,
+      "requirement": "Mọi Wall được xét có LevelId trỏ tới một Level tồn tại.",
+      "rationale": "Kiểm ràng buộc datum nền của tường.",
+      "limitation": "Tồn tại Level không chứng minh cốt chân tường đúng đề.",
+      "source_ids": [
+        "A11"
+      ],
+      "scoring_levels": []
+    },
+    {
+      "id": "M14",
+      "group": "model",
+      "title": "Tường có độ mở rộng đứng dương (bounding box)",
+      "max_points": 1,
+      "mode": "automatic",
+      "metric": "walls.nonpositive_height",
+      "comparison": "maximum",
+      "threshold": 0,
+      "minimum_population": 1,
+      "requirement": "Mọi Wall có bounding box đọc được và Max.Z - Min.Z hữu hạn, lớn hơn 0.",
+      "rationale": "Phát hiện tường không có độ mở rộng đứng dương theo dữ liệu đọc được.",
+      "limitation": "Đây là độ mở rộng bounding box, không phải chiều cao constraint, thông thủy hoặc hình học chính xác.",
+      "source_ids": [
+        "A11"
+      ],
+      "scoring_levels": []
+    },
+    {
+      "id": "M15",
+      "group": "model",
+      "title": "Chiều dày tường dương",
+      "max_points": 1,
+      "mode": "automatic",
+      "metric": "walls.nonpositive_width",
+      "comparison": "maximum",
+      "threshold": 0,
+      "minimum_population": 1,
+      "requirement": "Mọi Wall có Wall.Width hữu hạn, lớn hơn 0.",
+      "rationale": "Kiểm giá trị bề dày trả về hợp lệ.",
+      "limitation": "Không đặt giới hạn bề dày thiết kế; không kiểm layer hoặc bề dày chịu lực.",
+      "source_ids": [
+        "A11"
+      ],
+      "scoring_levels": []
+    },
+    {
+      "id": "M16",
+      "group": "model",
+      "title": "Diện tích sàn dương",
+      "max_points": 1,
+      "mode": "automatic",
+      "metric": "floors.nonpositive_area",
+      "comparison": "maximum",
+      "threshold": 0,
+      "minimum_population": 1,
+      "requirement": "Mọi Floor có HOST_AREA_COMPUTED đọc được, hữu hạn và lớn hơn 0.",
+      "rationale": "Phát hiện sàn có dữ liệu diện tích không hợp lệ.",
+      "limitation": "Không xác minh phạm vi sàn, lỗ mở hoặc khớp hai tầng.",
+      "source_ids": [
+        "A12"
+      ],
+      "scoring_levels": []
+    },
+    {
+      "id": "M17",
+      "group": "model",
+      "title": "Phòng có diện tích dương",
+      "max_points": 1,
+      "mode": "automatic",
+      "metric": "rooms.nonpositive_area",
+      "comparison": "maximum",
+      "threshold": 0,
+      "minimum_population": 1,
+      "requirement": "Mọi Room trong bộ nộp có Room.Area hữu hạn và lớn hơn 0.",
+      "rationale": "Phát hiện phòng chưa có diện tích sử dụng được để thống kê.",
+      "limitation": "Không tự phân biệt nguyên nhân chưa đặt/không kín/trùng, hoặc xác minh diện tích đúng thiết kế.",
+      "source_ids": [
+        "A17"
+      ],
+      "scoring_levels": []
+    },
+    {
+      "id": "M18",
+      "group": "model",
+      "title": "Số hiệu phòng không trống",
+      "max_points": 1,
+      "mode": "automatic",
+      "metric": "rooms.blank_numbers",
+      "comparison": "maximum",
+      "threshold": 0,
+      "minimum_population": 1,
+      "requirement": "Không có Room.Number trống sau kiểm khoảng trắng.",
+      "rationale": "Tạo định danh phòng để phản hồi và thống kê.",
+      "limitation": "Không kiểm tên công năng hoặc cú pháp số phòng.",
+      "source_ids": [
+        "A17"
+      ],
+      "scoring_levels": []
+    },
+    {
+      "id": "M19",
+      "group": "model",
+      "title": "Số hiệu phòng không trùng",
+      "max_points": 1,
+      "mode": "automatic",
+      "metric": "rooms.duplicate_numbers",
+      "comparison": "maximum",
+      "threshold": 0,
+      "minimum_population": 1,
+      "requirement": "Không trùng Room.Number sau chuẩn hóa khoảng trắng, hoa/thường trong toàn document.",
+      "rationale": "Bài một phase dùng số phòng duy nhất.",
+      "limitation": "Bài nhiều phase/option có thể trùng hợp lệ; không áp dụng profile này khi còn dữ liệu nhiều phương án.",
+      "source_ids": [
+        "A17"
+      ],
+      "scoring_levels": []
+    },
+    {
+      "id": "M20",
+      "group": "model",
+      "title": "Cửa đi có đối tượng chủ",
+      "max_points": 1,
+      "mode": "automatic",
+      "metric": "doors.invalid_host",
+      "comparison": "maximum",
+      "threshold": 0,
+      "minimum_population": 1,
+      "requirement": "Mọi FamilyInstance Doors được xét có Host không null.",
+      "rationale": "Kiểm tham chiếu host của cửa đi.",
+      "limitation": "Host tồn tại chưa bảo đảm đúng tường/vị trí; family cửa tự do cần profile khác.",
+      "source_ids": [
+        "A14"
+      ],
+      "scoring_levels": []
+    },
+    {
+      "id": "M21",
+      "group": "model",
+      "title": "Cửa sổ có đối tượng chủ",
+      "max_points": 1,
+      "mode": "automatic",
+      "metric": "windows.invalid_host",
+      "comparison": "maximum",
+      "threshold": 0,
+      "minimum_population": 1,
+      "requirement": "Mọi FamilyInstance Windows được xét có Host không null.",
+      "rationale": "Kiểm tham chiếu host của cửa sổ.",
+      "limitation": "Không xác minh cửa cắt xuyên host hoặc được đặt đúng chỗ.",
+      "source_ids": [
+        "A15"
+      ],
+      "scoring_levels": []
+    },
+    {
+      "id": "M22",
+      "group": "model",
+      "title": "Kích thước khai báo cửa dương",
+      "max_points": 1,
+      "mode": "automatic",
+      "metric": "openings.nonpositive_sizes",
+      "comparison": "maximum",
+      "threshold": 0,
+      "minimum_population": 1,
+      "requirement": "Mọi cửa đi/cửa sổ có tham số width/height built-in tại instance hoặc type đọc được, hữu hạn, lớn hơn 0.",
+      "rationale": "Kiểm dữ liệu kích thước family cửa.",
+      "limitation": "Không dùng tên tham số tùy biến thay built-in; thiếu dữ liệu là chưa đánh giá, không kết luận cửa sai hoặc an toàn.",
+      "source_ids": [
+        "A14",
+        "A15"
+      ],
+      "scoring_levels": []
+    },
+    {
+      "id": "M23",
+      "group": "model",
+      "title": "Tường, sàn và mái có gán vật liệu",
+      "max_points": 1,
+      "mode": "automatic",
+      "metric": "elements.unassigned_materials",
+      "comparison": "maximum",
+      "threshold": 0,
+      "minimum_population": 1,
+      "requirement": "Mọi Wall/Floor/RoofBase được xét có ít nhất một MaterialId qua GetMaterialIds(false).",
+      "rationale": "Tập gắn dữ liệu vật liệu cho nhóm bao che/sàn/mái.",
+      "limitation": "Không kiểm mọi category, paint, layer đầy đủ hoặc tính chất vật liệu đúng.",
+      "source_ids": [
+        "A18"
+      ],
+      "scoring_levels": []
+    },
+    {
+      "id": "M24",
+      "group": "model",
+      "title": "Không phụ thuộc Revit link ngoài",
+      "max_points": 1,
+      "mode": "automatic",
+      "metric": "links.revit_instances",
+      "comparison": "maximum",
+      "threshold": 0,
+      "minimum_population": 1,
+      "requirement": "Số RevitLinkInstance bằng 0 trong bài nộp độc lập này.",
+      "rationale": "Giữ bài một tệp để xác định cấu kiện do người học dựng.",
+      "limitation": "Link là nghiệp vụ hợp lệ ngoài bài; không suy có link là lỗi BIM hoặc thiếu liêm chính.",
+      "source_ids": [
+        "A20"
+      ],
+      "scoring_levels": []
+    },
+    {
+      "id": "M25",
+      "group": "model",
+      "title": "Không có CAD import/link trong mô hình",
+      "max_points": 1,
+      "mode": "automatic",
+      "metric": "links.cad_instances",
+      "comparison": "maximum",
+      "threshold": 0,
+      "minimum_population": 1,
+      "requirement": "Số ImportInstance bằng 0, bao gồm CAD import hoặc link trong bài native này.",
+      "rationale": "Giữ nguồn chấm là đối tượng Revit native của bài.",
+      "limitation": "Không kiểm mọi PDF/image/DirectShape và không cấm CAD trong dự án thực tế.",
+      "source_ids": [
+        "A19"
+      ],
+      "scoring_levels": []
+    },
+    {
+      "id": "M26",
+      "group": "model",
+      "title": "Số warning Revit bằng 0 theo mục tiêu đề",
+      "max_points": 1,
+      "mode": "automatic",
+      "metric": "warnings.count",
+      "comparison": "maximum",
+      "threshold": 0,
+      "minimum_population": 1,
+      "requirement": "Document.GetWarnings() trả 0 theo mục tiêu quản lý dữ liệu của bài.",
+      "rationale": "Tạo thói quen xem và xử lý warning.",
+      "limitation": "Warning có chủ ý vẫn làm mục này chưa đạt ở V1; không tự bỏ qua hoặc suy mức nguy hiểm từ số warning.",
+      "source_ids": [
+        "A21"
+      ],
+      "scoring_levels": []
+    },
+    {
+      "id": "M27",
+      "group": "model",
+      "title": "Không có instance family in-place trong bài",
+      "max_points": 1,
+      "mode": "automatic",
+      "metric": "families.in_place",
+      "comparison": "maximum",
+      "threshold": 0,
+      "minimum_population": 1,
+      "requirement": "Không có FamilyInstance với Symbol.Family.IsInPlace=true trong quần thể được xét.",
+      "rationale": "Tập dùng system/loadable family cho bài cơ bản.",
+      "limitation": "Không chấm family in-place không có instance; không tuyên bố in-place luôn là lỗi.",
+      "source_ids": [
+        "A22"
+      ],
+      "scoring_levels": []
+    },
+    {
+      "id": "M28",
+      "group": "model",
+      "title": "Level không trùng cốt trong dung sai đề",
+      "max_points": 1,
+      "mode": "automatic",
+      "metric": "levels.duplicate_elevations",
+      "comparison": "maximum",
+      "threshold": 0,
+      "minimum_population": 1,
+      "requirement": "Không có Level nào có Level khác cách cốt ProjectElevation không quá 1 mm.",
+      "rationale": "Phát hiện datum gần trùng trong bài đơn giản.",
+      "limitation": "So cùng hệ ProjectElevation; 1 mm là ngưỡng lọc dữ liệu, không phải dung sai thi công.",
+      "source_ids": [
+        "A08"
+      ],
+      "scoring_levels": []
+    },
+    {
+      "id": "M29",
+      "group": "model",
+      "title": "Đúng phạm vi nhà hai tầng và công năng",
+      "max_points": 1.5,
+      "mode": "manual",
+      "metric": "levels.building_story_count",
+      "comparison": "minimum",
+      "threshold": 0,
+      "minimum_population": 1,
+      "requirement": "Quan sát RVT thực ở plan/section/3D; xác nhận hai tầng sử dụng, chức năng phòng, datum và phase/phương án.",
+      "rationale": "Đối chiếu ý nghĩa mô hình vượt số lượng đối tượng.",
+      "limitation": "Không suy công năng đúng từ tên Room hay cờ Building Story.",
+      "source_ids": [
+        "A08",
+        "A17",
+        "E01",
+        "E02"
+      ],
+      "scoring_levels": [
+        {
+          "fraction": 0,
+          "description": "Sai số tầng sử dụng hoặc thiếu công năng chính làm khác phạm vi bài đã giao."
+        },
+        {
+          "fraction": 0.5,
+          "description": "Đúng hai tầng và các công năng chính nhưng còn thiếu/sai cục bộ trong phân khu hoặc datum."
+        },
+        {
+          "fraction": 1,
+          "description": "Đúng hai tầng, đủ công năng theo đề, phạm vi phase/phương án rõ và các cốt chính đối chiếu được."
+        }
+      ]
+    },
+    {
+      "id": "M30",
+      "group": "model",
+      "title": "Tiếp giáp tường, sàn và mái hợp lý",
+      "max_points": 1.5,
+      "mode": "manual",
+      "metric": "walls.count",
+      "comparison": "minimum",
+      "threshold": 0,
+      "minimum_population": 1,
+      "requirement": "Xem các nút ngoài nhà, sàn từng tầng và mái bằng section/3D; ghi element ID và phân biệt giao chủ ý với lỗi.",
+      "rationale": "Đánh giá tiếp giáp theo ý đồ cấu tạo của bài.",
+      "limitation": "Không coi giao hình học tự động là lỗi; không chứng nhận liên kết chịu lực.",
+      "source_ids": [
+        "A11",
+        "A12",
+        "A13",
+        "E01",
+        "E02"
+      ],
+      "scoring_levels": [
+        {
+          "fraction": 0,
+          "description": "Có khe/chồng lấn hoặc tiếp giáp sai chính làm hình học bao che không đáp ứng đề."
+        },
+        {
+          "fraction": 0.5,
+          "description": "Tiếp giáp tổng thể hợp lý nhưng còn lỗi cục bộ đã xác định vị trí cần chỉnh."
+        },
+        {
+          "fraction": 1,
+          "description": "Các tiếp giáp cần theo đề khớp cốt và ý đồ cấu tạo, không có khe/chồng lấn không giải thích được."
+        }
+      ]
+    },
+    {
+      "id": "M31",
+      "group": "model",
+      "title": "Cửa và không gian sử dụng phù hợp đề",
+      "max_points": 2,
+      "mode": "manual",
+      "metric": "doors.count",
+      "comparison": "minimum",
+      "threshold": 0,
+      "minimum_population": 1,
+      "requirement": "Kiểm các type cửa, vị trí, cốt, hướng mở và tương quan với Room trên plan/3D; viện dẫn kích thước đề nếu có.",
+      "rationale": "Đánh giá bố trí sử dụng vượt điều kiện host/kích thước dương.",
+      "limitation": "Không tự đặt số đo an toàn, thoát nạn hoặc thông gió theo nguồn chưa thẩm tra.",
+      "source_ids": [
+        "A14",
+        "A15",
+        "A17",
+        "E01",
+        "E02"
+      ],
+      "scoring_levels": [
+        {
+          "fraction": 0,
+          "description": "Bố trí/kích thước/hướng mở chính sai đề hoặc gây mâu thuẫn sử dụng rõ trong mô hình."
+        },
+        {
+          "fraction": 0.5,
+          "description": "Bố trí chính phù hợp nhưng còn một số cửa/cao độ/hướng mở cần sửa cục bộ."
+        },
+        {
+          "fraction": 1,
+          "description": "Cửa và quan hệ không gian sử dụng đúng yêu cầu đề, vị trí/cốt/hướng mở có thể đối chiếu rõ."
+        }
+      ]
+    },
+    {
+      "id": "M32",
+      "group": "model",
+      "title": "Cầu thang và cao độ được phối hợp",
+      "max_points": 2,
+      "mode": "manual",
+      "metric": "stairs.count",
+      "comparison": "minimum",
+      "threshold": 0,
+      "minimum_population": 1,
+      "requirement": "Xem plan/section/3D và thuộc tính thang; đối chiếu tầng nối, bậc, vế, chiếu nghỉ/lan can theo đề.",
+      "rationale": "Đánh giá chức năng phối hợp thang thay cho đếm Stairs.",
+      "limitation": "Không có chứng nhận an toàn hoặc kiểm quy chuẩn kích thước bậc tự động.",
+      "source_ids": [
+        "A16",
+        "A08",
+        "E01",
+        "E02"
+      ],
+      "scoring_levels": [
+        {
+          "fraction": 0,
+          "description": "Thang thiếu, không nối đúng hai tầng hoặc sai hình học chính so với đề."
+        },
+        {
+          "fraction": 0.5,
+          "description": "Nối đúng tầng và dùng được để đối chiếu nhưng còn lỗi bậc, chiếu nghỉ hoặc phối hợp cốt cục bộ."
+        },
+        {
+          "fraction": 1,
+          "description": "Thang, vế/chiếu nghỉ/lan can cần theo đề được dựng và phối hợp đúng cốt hai tầng, có minh chứng rõ."
+        }
+      ]
+    },
+    {
+      "id": "M33",
+      "group": "model",
+      "title": "Family, type và cấu tạo đúng mục đích",
+      "max_points": 1.5,
+      "mode": "manual",
+      "metric": "families.in_place",
+      "comparison": "minimum",
+      "threshold": 0,
+      "minimum_population": 1,
+      "requirement": "Kiểm các type tường/sàn/mái/cửa dùng trong bài, category, tham số và cấu tạo; không chỉ xem tên type.",
+      "rationale": "Đánh giá sử dụng đối tượng BIM có dữ liệu phù hợp.",
+      "limitation": "Chỉ kiểm theo yêu cầu học phần, không xác nhận tham số phân tích kết cấu/năng lượng.",
+      "source_ids": [
+        "A11",
+        "A18",
+        "A22",
+        "E01",
+        "E02"
+      ],
+      "scoring_levels": [
+        {
+          "fraction": 0,
+          "description": "Dùng category/type hoặc cấu tạo chính không phù hợp yêu cầu bài và không giải trình được."
+        },
+        {
+          "fraction": 0.5,
+          "description": "Category/type chính phù hợp nhưng còn thiếu/sai tham số, cấu tạo hoặc giải trình cục bộ."
+        },
+        {
+          "fraction": 1,
+          "description": "Category/type, tham số và cấu tạo cần theo đề phù hợp; người học chỉ ra được bằng chứng và lý do chọn."
+        }
+      ]
+    },
+    {
+      "id": "M34",
+      "group": "model",
+      "title": "Truy xuất và giải trình mô hình nguồn",
+      "max_points": 1.5,
+      "mode": "manual",
+      "metric": "views.floor_plans",
+      "comparison": "minimum",
+      "threshold": 0,
+      "minimum_population": 1,
+      "requirement": "Mở đúng RVT đã lưu, đối chiếu fingerprint báo cáo, tìm các ID minh chứng và mô tả cách sửa ít nhất một vấn đề nếu có.",
+      "rationale": "Giữ phản hồi gắn nguồn và kiểm tra được thao tác.",
+      "limitation": "Danh tính người rà soát local chưa được xác thực; không kết luận đạo văn từ nội dung mô hình.",
+      "source_ids": [
+        "K01",
+        "E02",
+        "E01"
+      ],
+      "scoring_levels": [
+        {
+          "fraction": 0,
+          "description": "Không truy xuất được nguồn/đối tượng liên quan hoặc không giải thích được thao tác chính trong bài."
+        },
+        {
+          "fraction": 0.5,
+          "description": "Truy xuất được nguồn và một số minh chứng nhưng giải trình/cách sửa còn thiếu căn cứ."
+        },
+        {
+          "fraction": 1,
+          "description": "Nguồn và bằng chứng tra cứu được, giải trình rõ các quyết định và cách sửa vấn đề đã nêu; không có vấn đề thì trình bày thao tác kiểm."
+        }
+      ]
+    }
+  ],
+  "adopted_on": "2026-11-21",
+  "adoption_basis": "Người dùng yêu cầu: “bạn tự tổng hợp kiến thức từ nhiều nguồn và chốt luôn cho tôi 65 tiêu chí đó”. Trạng thái này ghi quyết định phạm vi đề tài, không giả mạo xác nhận của giảng viên.",
+  "scoring_policy": "Tự động: đủ nguồn/dữ kiện và đạt điều kiện thì nhận toàn bộ điểm, không đạt thì 0; lỗi đọc, nguồn chưa khớp hoặc quần thể cần kiểm rỗng thì chưa đánh giá được (null). Thủ công: chỉ chọn 0%, 50% hoặc 100% theo mô tả riêng, có người rà soát và căn cứ. Chưa chấm đủ 65 mục thì không có tổng /100. Không quy đổi điểm phần đã chấm thành điểm toàn bài. is_official=false; Qwen chỉ giải thích bằng chứng.",
+  "assignment_brief": [
+    "Đối tượng: bài cá nhân dựng kiến trúc nhà ở gồm tầng trệt và một tầng lầu, có mái; không có tầng hầm, tầng lửng hoặc nhiều phương án trong profile này. Kích thước và giải pháp kiến trúc được chọn trong đề bài mẫu, không tự suy theo quy chuẩn.",
+    "Công năng cần thể hiện: khách, bếp/ăn, tối thiểu hai phòng ngủ, khu vệ sinh và cầu thang nối hai tầng. Giảng viên đối chiếu công năng/diện tích đã giao ở M29/M31; Add-in không tự suy công năng từ tên phòng.",
+    "Nguồn nộp: RVT local đã lưu bằng Revit 2027 và bản PDF các tờ để xem/in; kèm JSON tự kiểm nếu đã chạy Add-in. Template RTE dùng khởi tạo, không phải tệp được chấm. Không bắt buộc IFC STR/MEP hoặc DWG cho bài kiến trúc này.",
+    "Phạm vi dữ liệu: chỉ cấu kiện và Room của phương án nộp, cùng một phase thiết kế. Không chứa phòng/cấu kiện của phương án hoặc phase khác. Collector hiện đọc toàn document; kiểm phạm vi phase/phương án là việc giảng viên phải xác nhận trước khi dùng điểm.",
+    "Datum: tối thiểu ba Level (trệt, lầu, mái), chỉ hai Level tầng sử dụng được bật Building Story; ít nhất bốn Grid tham chiếu. Tên/cốt cụ thể và phương trục đối chiếu đề; đếm không thay kiểm bố trí.",
+    "Mô hình tối thiểu: tường, ít nhất hai Floor, một RoofBase, cửa đi/cửa sổ, Room, trần và cầu thang. Sàn/mái phải dùng category gốc tương ứng cho bài này; chỉ có DirectShape hoặc family mô phỏng hình dáng chưa đáp ứng kỹ năng native được chấm.",
+    "Hồ sơ tối thiểu: hai FloorPlan và hai CeilingPlan của hai tầng; bốn mặt đứng biểu diễn bốn phía, hai mặt cắt có nội dung (một cắt qua thang), một View3D và một Detail view. Engine chỉ đếm view không phải template; nội dung, phương hướng, tầng và vị trí cắt thuộc D29/D31.",
+    "Sheet thực có khung tên, số/tên không trống, tên tờ duy nhất trong bộ nộp. Đặt hai mặt bằng, bốn mặt đứng, hai mặt cắt, một chi tiết lên sheet; có bảng cửa đi, cửa sổ, phòng. D18 chỉ kiểm ít nhất một bảng được đặt; D30/D31 kiểm đủ nội dung bộ nộp.",
+    "Detail dùng ViewType.Detail của Revit (detail callout); DraftingView/Legend không được cộng vào bộ đếm chi tiết ở V1. Tỷ lệ view bản vẽ được phép: 1:5, 1:10, 1:20, 1:25, 1:50, 1:100, 1:200; không áp dụng điều kiện này cho View3D.",
+    "Bài độc lập để đo kỹ năng native: không chứa RevitLinkInstance, ImportInstance (CAD import/link) hoặc instance family in-place. Đây là ràng buộc của bài, không phải khuyến nghị cấm link/CAD/in-place cho mọi công trình. IFC ARCH–STR của app vẫn là luồng phối hợp riêng.",
+    "Mục tiêu quản lý mô hình: số warning hiện có bằng 0, số đo hình học được kiểm là hữu hạn/dương, không trùng cốt Level trong 1 mm. Dung sai 1 mm chỉ để tìm Level trùng trong dữ liệu, không phải dung sai thi công. Có warning không tự đồng nghĩa thiết kế không an toàn.",
+    "Trước giao bài phải cung cấp cùng đề, template và profile V1 cho tất cả người học; khóa SHA-256 profile trong cả đợt đánh giá. Nếu đổi ngưỡng hoặc cho phép ngoại lệ, xuất phiên bản mới và chấm lại nhất quán, không ghi đè kết quả cũ hoặc sửa điểm tự động bằng nhận xét.",
+    "Mỗi nhận xét thủ công ghi: ID view/element hoặc tên tờ, điều quan sát được, phần chưa đạt và hướng sửa. Thiếu dữ kiện để quyết định thì giữ chờ rà soát; chỉ cho 0 khi đã quan sát đủ căn cứ không đáp ứng. Không dùng kết quả này làm chứng nhận an toàn hay tuân thủ quy chuẩn."
+  ],
+  "sources": [
+    {
+      "id": "A01",
+      "title": "Project Views",
+      "publisher": "Autodesk",
+      "url": "https://help.autodesk.com/cloudhelp/2027/ENU/Revit-DocumentPresent/files/GUID-8B1294DC-617E-48F9-AC18-A998F43384C9.htm",
+      "accessed_on": "2026-11-21",
+      "supports": "Các loại hình biểu diễn và quan hệ với cơ sở dữ liệu mô hình.",
+      "limitation": "Không ấn định số view hoặc xác nhận nội dung view."
+    },
+    {
+      "id": "A02",
+      "title": "Sheets",
+      "publisher": "Autodesk",
+      "url": "https://help.autodesk.com/cloudhelp/2027/ENU/Revit-DocumentPresent/files/GUID-3F663CC2-A83E-409F-94F8-ACE7737AE59C.htm",
+      "accessed_on": "2026-11-21",
+      "supports": "Sheet là nơi tổ chức các view và schedule để lập hồ sơ.",
+      "limitation": "Không quy định số tờ, cách đặt tên duy nhất hoặc trọng số chấm."
+    },
+    {
+      "id": "A03",
+      "title": "About Title Blocks",
+      "publisher": "Autodesk",
+      "url": "https://help.autodesk.com/cloudhelp/2027/ENU/Revit-DocumentPresent/files/GUID-BF1569A8-9FC7-4005-928F-86A9B3B87562.htm",
+      "accessed_on": "2026-11-21",
+      "supports": "Khung tên định nghĩa hình thức và thông tin tờ.",
+      "limitation": "Có TitleBlock chưa chứng minh thông tin đầy đủ hoặc bố cục tốt."
+    },
+    {
+      "id": "A04",
+      "title": "Schedules",
+      "publisher": "Autodesk",
+      "url": "https://help.autodesk.com/cloudhelp/2027/ENU/Revit-DocumentPresent/files/GUID-F50D6FF4-859E-43A2-A2F6-81C84A1BA0EB.htm",
+      "accessed_on": "2026-11-21",
+      "supports": "Bảng thống kê trình bày dữ liệu thành phần mô hình.",
+      "limitation": "Không quy định ba loại bảng hay số bảng bắt buộc cho bài này."
+    },
+    {
+      "id": "A05",
+      "title": "Dimensions",
+      "publisher": "Autodesk",
+      "url": "https://help.autodesk.com/cloudhelp/2027/ENU/Revit-DocumentPresent/files/GUID-A7C5D9BD-BA91-4D94-9073-7C1C158A3910.htm",
+      "accessed_on": "2026-11-21",
+      "supports": "Dimension cố định lưu số đo trong view và hồ sơ.",
+      "limitation": "Đếm Dimension không xác minh đầy đủ chuỗi kích thước hay giá trị ghi đè."
+    },
+    {
+      "id": "A06",
+      "title": "Tags",
+      "publisher": "Autodesk",
+      "url": "https://help.autodesk.com/cloudhelp/2027/ENU/Revit-DocumentPresent/files/GUID-0BF5C1C2-445E-43E6-9680-40C2818A8BAF.htm",
+      "accessed_on": "2026-11-21",
+      "supports": "Tag nhận diện cấu kiện, thông tin nhãn gắn với tham số.",
+      "limitation": "IndependentTag không bao phủ mọi loại RoomTag/keynote hoặc nhãn có chữ sai."
+    },
+    {
+      "id": "A07",
+      "title": "Video: Change the Scale of a View",
+      "publisher": "Autodesk",
+      "url": "https://help.autodesk.com/cloudhelp/2027/ENU/Revit-DocumentPresent/files/GUID-46AF1A91-CF53-4B99-A795-CD182EBD8DBF.htm",
+      "accessed_on": "2026-11-21",
+      "supports": "Tỷ lệ ảnh hưởng cách thể hiện hình học và chú thích trên tờ.",
+      "limitation": "Danh sách tỷ lệ cho phép là quy ước bài học, không rút từ video."
+    },
+    {
+      "id": "A08",
+      "title": "Level Instance Properties",
+      "publisher": "Autodesk",
+      "url": "https://help.autodesk.com/cloudhelp/2027/ENU/Revit-Model/files/GUID-5F22D076-345B-4539-9362-483CF898A77E.htm",
+      "accessed_on": "2026-11-21",
+      "supports": "Phân biệt cao độ datum, Building Story và Level phụ.",
+      "limitation": "Không bắt buộc ba Level/hai Building Story cho mọi nhà hai tầng."
+    },
+    {
+      "id": "A09",
+      "title": "Model Layout",
+      "publisher": "Autodesk",
+      "url": "https://help.autodesk.com/cloudhelp/2027/ENU/Revit-Model/files/GUID-00D47820-7F7E-4677-BADA-A8CBAD614A16.htm",
+      "accessed_on": "2026-11-21",
+      "supports": "Thiết lập Level, Grid và vị trí làm hệ tham chiếu.",
+      "limitation": "Không đưa ngưỡng tối thiểu bốn Grid hoặc khoảng cách trục."
+    },
+    {
+      "id": "A10",
+      "title": "Set Project Units",
+      "publisher": "Autodesk",
+      "url": "https://help.autodesk.com/cloudhelp/2027/ENU/Revit-Customize/files/GUID-3128F39D-34A3-4D09-A5BC-86C8D7300895.htm",
+      "accessed_on": "2026-11-21",
+      "supports": "Project Units thiết lập định dạng hiển thị các đại lượng.",
+      "limitation": "Định dạng mm không thay đơn vị nội bộ hoặc đảm bảo kích thước thiết kế đúng."
+    },
+    {
+      "id": "A11",
+      "title": "Part 2: Create Walls",
+      "publisher": "Autodesk",
+      "url": "https://help.autodesk.com/cloudhelp/2027/ENU/Revit-GetStarted/files/GUID-30D3A26F-42FF-40FA-83D2-B43EA67F3ECD.htm",
+      "accessed_on": "2026-11-21",
+      "supports": "Thao tác tạo tường theo Level và ràng buộc.",
+      "limitation": "Ví dụ hướng dẫn không là quy chuẩn chiều cao/bề dày hoặc lời giải bài này."
+    },
+    {
+      "id": "A12",
+      "title": "Part 4: Create a Floor",
+      "publisher": "Autodesk",
+      "url": "https://help.autodesk.com/cloudhelp/2027/ENU/Revit-GetStarted/files/GUID-02936CA2-FE9E-4625-A2A6-A45324937847.htm",
+      "accessed_on": "2026-11-21",
+      "supports": "Thao tác tạo sàn native trong bài mô hình kiến trúc.",
+      "limitation": "Không chứng minh số sàn, phạm vi sàn hoặc độ an toàn kết cấu."
+    },
+    {
+      "id": "A13",
+      "title": "Part 5: Create a Roof",
+      "publisher": "Autodesk",
+      "url": "https://help.autodesk.com/cloudhelp/2027/ENU/Revit-GetStarted/files/GUID-5924644F-C73E-4B76-897D-B181EE9F1B16.htm",
+      "accessed_on": "2026-11-21",
+      "supports": "Thao tác tạo mái native trong Revit.",
+      "limitation": "Không chọn hộ kiểu mái, độ dốc hay cấu tạo cho công trình."
+    },
+    {
+      "id": "A14",
+      "title": "Part 6: Place Doors",
+      "publisher": "Autodesk",
+      "url": "https://help.autodesk.com/cloudhelp/2027/ENU/Revit-GetStarted/files/GUID-6CA4C036-034D-4410-A3AB-5CBC492C3A83.htm",
+      "accessed_on": "2026-11-21",
+      "supports": "Bố trí family cửa đi trong mô hình kiến trúc.",
+      "limitation": "Không đặt ngưỡng chiều rộng, thoát nạn hoặc chứng nhận host đúng vị trí."
+    },
+    {
+      "id": "A15",
+      "title": "Part 7: Place Windows",
+      "publisher": "Autodesk",
+      "url": "https://help.autodesk.com/cloudhelp/2027/ENU/Revit-GetStarted/files/GUID-27E9FE5D-6B1D-407C-9DBA-36D61F301DAF.htm",
+      "accessed_on": "2026-11-21",
+      "supports": "Bố trí và căn chỉnh cửa sổ theo hình biểu diễn.",
+      "limitation": "Không chứng minh thông gió/chiếu sáng hay kích thước tối thiểu."
+    },
+    {
+      "id": "A16",
+      "title": "Part 9: Create Stairs and Railings",
+      "publisher": "Autodesk",
+      "url": "https://help.autodesk.com/cloudhelp/2027/ENU/Revit-GetStarted/files/GUID-82E544DF-E250-4F7C-BE5A-4E83989F85E7.htm",
+      "accessed_on": "2026-11-21",
+      "supports": "Dựng và phối hợp thang trong mô hình.",
+      "limitation": "Không dùng ví dụ để chứng nhận kích thước bậc, khoảng thông thủy hoặc an toàn."
+    },
+    {
+      "id": "A17",
+      "title": "Troubleshooting: Rooms",
+      "publisher": "Autodesk",
+      "url": "https://help.autodesk.com/cloudhelp/2027/ENU/Revit-Troubleshooting/files/GUID-E11AD695-DB31-4C1C-9702-E0EF611D838C.htm",
+      "accessed_on": "2026-11-21",
+      "supports": "Các trường hợp Room không kín, chồng lấn hoặc lỗi diện tích.",
+      "limitation": "Diện tích dương chưa chứng minh toàn bộ công năng và biên Room đúng."
+    },
+    {
+      "id": "A18",
+      "title": "About Materials",
+      "publisher": "Autodesk",
+      "url": "https://help.autodesk.com/cloudhelp/2027/ENU/Revit-Customize/files/GUID-8E88F590-4864-4C60-9433-4A70AC066605.htm",
+      "accessed_on": "2026-11-21",
+      "supports": "Vai trò hiển thị và dữ liệu của vật liệu.",
+      "limitation": "Có MaterialId không xác nhận cấu tạo lớp hoặc thông số vật lý đúng."
+    },
+    {
+      "id": "A19",
+      "title": "About Importing or Linking CAD Files",
+      "publisher": "Autodesk",
+      "url": "https://help.autodesk.com/cloudhelp/2027/ENU/Revit-Model/files/GUID-630EC38E-37FE-41BC-8369-2238825BF4F6.htm",
+      "accessed_on": "2026-11-21",
+      "supports": "CAD có thể import/link; link thường thuận tiện quản lý.",
+      "limitation": "Không hỗ trợ kết luận mọi CAD/link là lỗi. Quy định không CAD chỉ dành cho bài native này."
+    },
+    {
+      "id": "A20",
+      "title": "Performance Considerations when Importing and Linking Files",
+      "publisher": "Autodesk",
+      "url": "https://help.autodesk.com/cloudhelp/2027/ENU/Revit-Customize/files/GUID-E36C06FA-6802-4E0F-A4C6-659DEC351939.htm",
+      "accessed_on": "2026-11-21",
+      "supports": "Quản lý file ngoài có ảnh hưởng hiệu năng; dự án lớn có thể cần link.",
+      "limitation": "Không yêu cầu mọi dự án độc lập hoặc không có RevitLinkInstance."
+    },
+    {
+      "id": "A21",
+      "title": "Review Warning Messages",
+      "publisher": "Autodesk",
+      "url": "https://help.autodesk.com/cloudhelp/2027/ENU/Revit-Troubleshooting/files/GUID-F0945713-4389-4F8E-B5DB-DCE03A8C1ADF.htm",
+      "accessed_on": "2026-11-21",
+      "supports": "Danh sách warning phục vụ rà soát vấn đề.",
+      "limitation": "Không yêu cầu mọi warning phải bằng 0; ngưỡng 0 là mục tiêu của bài học."
+    },
+    {
+      "id": "A22",
+      "title": "In-Place Elements",
+      "publisher": "Autodesk",
+      "url": "https://help.autodesk.com/cloudhelp/2027/ENU/Revit-Model/files/GUID-B63B71A6-E8F2-40C9-9CAC-FFB738C431E4.htm",
+      "accessed_on": "2026-11-21",
+      "supports": "In-place hợp lệ cho hình học riêng; lạm dụng có thể tăng kích thước/giảm hiệu năng.",
+      "limitation": "Không cấm in-place chung. Bài này chọn dùng family native/tái sử dụng để đánh giá kỹ năng."
+    },
+    {
+      "id": "E01",
+      "title": "Creating and Using Rubrics",
+      "publisher": "Carnegie Mellon University · Eberly Center",
+      "url": "https://www.cmu.edu/teaching/assessment/assesslearning/rubrics.html",
+      "accessed_on": "2026-11-21",
+      "supports": "Rubric cần tiêu chí, mô tả biểu hiện và mức thực hiện rõ ràng.",
+      "limitation": "Chỉ làm căn cứ phương pháp; không cung cấp 65 tiêu chí BIM hay trọng số 60/40."
+    },
+    {
+      "id": "E02",
+      "title": "Using rubrics",
+      "publisher": "Cornell University · Center for Teaching Innovation",
+      "url": "https://teaching.cornell.edu/teaching-resources/assessing-student-learning/using-rubrics",
+      "accessed_on": "2026-11-21",
+      "supports": "Chỉ báo quan sát được, thang mức phân biệt và hiệu chỉnh qua phản hồi.",
+      "limitation": "Không thay kiểm thử bài thật, hiệu chuẩn người chấm hoặc xác nhận của giảng viên."
+    },
+    {
+      "id": "K01",
+      "title": "Guidance Part D: Developing information requirements · Edition 2, February 2021",
+      "publisher": "UK BIM Framework",
+      "url": "https://www.ukbimframework.org/wp-content/uploads/2021/02/Guidance-Part-D_Developing-information-requirements_Edition-2.pdf",
+      "accessed_on": "2026-11-21",
+      "supports": "Mục 1.5.8, trang in 35/PDF 37: yêu cầu thông tin có cấu trúc có thể chuyển thành quy tắc kiểm; phải rõ metadata, đơn vị và điều kiện chấp nhận.",
+      "limitation": "Hướng dẫn 2021 được tham khảo về phương pháp, không phải toàn văn ISO, chứng chỉ tuân thủ hay nguồn của các ngưỡng bài học."
+    }
+  ]
+}

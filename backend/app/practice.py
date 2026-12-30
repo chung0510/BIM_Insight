@@ -183,10 +183,11 @@ class PracticeStore:
         role, uid = self.role(), self.access.actor['id']
         assignments = self.assignment_filter()
         submissions = {'teacher_id' if role == 'teacher' else 'student_id':uid}
-        return {'assignments':self.db.practice_assignments.count_documents(assignments),
-                'submissions':self.db.practice_submissions.count_documents(submissions),
-                'pending':self.db.practice_submissions.count_documents({**submissions,'grade.published':{'$ne':True}}),
-                'published':self.db.practice_submissions.count_documents({**submissions,'grade.published':True}),
+        revit_tasks={'teacher_id':uid} if role=='teacher' else {'class_id':{'$in':self.classes.student_class_ids()}}
+        return {'assignments':self.db.practice_assignments.count_documents(assignments)+self.db.revit_assignments.count_documents(revit_tasks),
+                'submissions':self.db.practice_submissions.count_documents(submissions)+self.db.revit_submissions.count_documents(submissions),
+                'pending':self.db.practice_submissions.count_documents({**submissions,'grade.published':{'$ne':True}})+self.db.revit_submissions.count_documents({**submissions,'grade_published':{'$ne':True}}),
+                'published':self.db.practice_submissions.count_documents({**submissions,'grade.published':True})+self.db.revit_submissions.count_documents({**submissions,'grade_published':True}),
                 'classes':self.db.practice_classes.count_documents({'teacher_id':uid,'archived':False} if role=='teacher' else {'_id':{'$in':self.classes.student_class_ids()},'archived':False}),
                 'unread':self.db.practice_notifications.count_documents({'user_id':uid,'read_at':None})}
 

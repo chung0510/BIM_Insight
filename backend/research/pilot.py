@@ -1,4 +1,4 @@
-"""Bounded Qwen3-4B feasibility checks, separate from research training/evaluation."""
+"""Bounded Qwen3-4B checks and explicit assistant-labelled SFT pilots, not expert evaluation."""
 
 import argparse
 from datetime import datetime, timezone
@@ -8,17 +8,19 @@ import math
 import os
 from pathlib import Path
 import re
+import random
 import sys
 import time
 
 from backend.research.hardware_probe import ResourceMonitor
 
 
-def validate_config(config):
+def validate_config(config, external_dataset=False):
     if config.get("model_id") != "Qwen/Qwen3-4B" or not re.fullmatch(r"[a-f0-9]{40}", config.get("revision", "")):
         raise ValueError("Use the approved Qwen3-4B with a pinned revision")
-    if not 20 <= config.get("max_steps", 0) <= 50 or not 256 <= config.get("context_length", 0) <= 512:
-        raise ValueError("The pilot requires 20-50 optimizer steps and context 256-512")
+    maximum_context = 1024 if external_dataset else 512
+    if not 20 <= config.get("max_steps", 0) <= 50 or not 256 <= config.get("context_length", 0) <= maximum_context:
+        raise ValueError(f"The pilot requires 20-50 optimizer steps and context 256-{maximum_context}")
     if not 1 <= config.get("lora_rank", 0) <= 8:
         raise ValueError("Use a low LoRA rank for this feasibility pilot")
 
@@ -127,6 +129,82 @@ def pilot_cases():
     } for index in range(10)]
 
 
+def load_sft_cases(path, *, validation=False):
+    path = Path(path)
+    manifest_path = path.parent / "dataset.json"
+    if not manifest_path.is_file() or not 0 < path.stat().st_size <= 32 * 1024 * 1024:
+        raise ValueError("A bounded dataset and its manifest are required")
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    checksum = hashlib.sha256(path.read_bytes()).hexdigest()
+    if manifest.get("files", {}).get(path.name) != checksum:
+        raise ValueError("Dataset fingerprint mismatch")
+    if manifest.get("schema") != "assistant_geometry_sft_dataset_v1" or manifest.get("purpose") not in {"pilot_feedback_sft_only", "assistant_feedback_sft_experiment"} or manifest.get("expert_accepted") is not False or manifest.get("target_schema_validated") is not True:
+        raise ValueError("Use the explicitly validated assistant pilot dataset")
+    split = "development_validation" if validation else "train"
+    family = manifest.get(split) or {}
+    if path.name != split + ".jsonl" or not family.get("family"):
+        raise ValueError("Dataset split is not permitted for this operation")
+    expected_sources = {s["sha256"] for s in family.get("sources", [])}
+    records = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        row = json.loads(line)
+        metadata, messages = row.get("metadata", {}), row.get("messages", [])
+        if metadata.get("origin") != "assistant_rule_geometry_verified" or metadata.get("train_eligible") is not True or metadata.get("expert_accepted") is not False or metadata.get("design_label") is not None or metadata.get("geometry_label") not in {"intersection", "no_clash", "insufficient_data"}:
+            raise ValueError("Unaccepted label provenance or training scope")
+        if metadata.get("project_family") != family["family"] or len(expected_sources) != 2 or set(metadata.get("source_sha256", [])) != expected_sources:
+            raise ValueError("Dataset split family/source mismatch")
+        if [m.get("role") for m in messages] != ["system", "user", "assistant"] or any(not isinstance(m.get("content"), str) or not m["content"].strip() for m in messages):
+            raise ValueError("Use one complete system/user/assistant example")
+        target = json.loads(messages[-1]["content"])
+        if not isinstance(target, dict) or target.get("requires_review") is not True:
+            raise ValueError("Training targets must retain review requirements")
+        records.append(row)
+    if not records:
+        raise ValueError("Dataset is empty")
+    return records
+
+
+def stratified_training_order(records, seed):
+    buckets, ordered = {}, []
+    for row in records:
+        buckets.setdefault(row["metadata"]["geometry_label"], []).append(row)
+    generator = random.Random(seed)
+    for label in sorted(buckets):
+        generator.shuffle(buckets[label])
+    while buckets:
+        for label in sorted(list(buckets)):
+            ordered.append(buckets[label].pop())
+            if not buckets[label]:
+                del buckets[label]
+    return ordered
+
+
+def encode_completion(tokenizer, messages, context_length):
+    if not messages or messages[-1]["role"] != "assistant" or not messages[-1]["content"]:
+        raise ValueError("A complete assistant target is required")
+    prefix = tokenizer.apply_chat_template(messages[:-1], tokenize=True, add_generation_prompt=True, enable_thinking=False)
+    completion = tokenizer.encode(messages[-1]["content"], add_special_tokens=False) + [tokenizer.eos_token_id]
+    if len(prefix) + len(completion) > context_length:
+        raise ValueError(f"Full prompt/completion exceeds context: {len(prefix) + len(completion)} > {context_length}")
+    return {"input_ids": prefix + completion, "attention_mask": [1] * (len(prefix) + len(completion)), "labels": [-100] * len(prefix) + completion}
+
+
+def validate_sft_dataset(config, path):
+    from transformers import AutoTokenizer
+    verify_weights(config)
+    tokenizer = AutoTokenizer.from_pretrained(config["model_directory"], local_files_only=True, trust_remote_code=False)
+    results = {}
+    for split in [Path(path), Path(path).with_name("development_validation.jsonl")]:
+        if not split.is_file() or not split.stat().st_size:
+            continue
+        records = load_sft_cases(split, validation=split.name == "development_validation.jsonl")
+        encoded = [encode_completion(tokenizer, row["messages"], config["context_length"]) for row in records]
+        results[split.name] = {"examples": len(records), "max_total_tokens": max(len(row["input_ids"]) for row in encoded), "min_completion_tokens": min(sum(token != -100 for token in row["labels"]) for row in encoded), "prompt_tokens_masked": True, "truncated_examples": 0}
+    return {"purpose": "dataset_validation_only", "model_id": config["model_id"], "revision": config["revision"], "weights_verified": True, "splits": results, "optimizer_steps": 0, "adapter_saved": False, "expert_accuracy": "not_evaluated"}
+
+
 def inference(config):
     import torch
 
@@ -207,7 +285,7 @@ def run_optimizer_steps(step, optimizer, target_steps):
     raise RuntimeError("Optimizer attempt limit reached before the required updates")
 
 
-def train(config, directory):
+def train(config, directory, cases=None):
     import torch
     from peft import LoraConfig, get_peft_model, get_peft_model_state_dict
 
@@ -223,19 +301,23 @@ def train(config, directory):
     before = {key: value.detach().cpu().clone() for key, value in get_peft_model_state_dict(model).items()}
     optimizer = torch.optim.AdamW([parameter for parameter in model.parameters() if parameter.requires_grad], lr=config["learning_rate"])
     scaler = torch.amp.GradScaler("cuda")
-    cases = pilot_cases()
+    external_dataset = cases is not None
+    cases = stratified_training_order(cases, config["seed"]) if external_dataset else pilot_cases()
+    encoded = []
+    for case in cases:
+        messages = case["messages"] if external_dataset else [{"role": "user", "content": case["prompt"]}, {"role": "assistant", "content": case["response"]}]
+        encoded.append(encode_completion(tokenizer, messages, config["context_length"]))
     started = time.perf_counter()
+    attempted_labels = {}
 
     def step(attempt):
-        case = cases[attempt % len(cases)]
-        text = tokenizer.apply_chat_template(
-            [{"role": "user", "content": case["prompt"]}, {"role": "assistant", "content": case["response"]}],
-            tokenize=False, enable_thinking=False,
-        )
-        inputs = tokenizer(text, return_tensors="pt", truncation=True, max_length=config["context_length"]).to("cuda")
+        if external_dataset:
+            label = cases[attempt % len(cases)]["metadata"]["geometry_label"]
+            attempted_labels[label] = attempted_labels.get(label, 0) + 1
+        inputs = {key: torch.tensor([value], dtype=torch.long, device="cuda") for key, value in encoded[attempt % len(encoded)].items()}
         optimizer.zero_grad(set_to_none=True)
         with torch.autocast("cuda", dtype=torch.float16):
-            loss = model(**inputs, labels=inputs.input_ids).loss
+            loss = model(**inputs).loss
         if not torch.isfinite(loss):
             raise ValueError("Non-finite training loss")
         scaler.scale(loss).backward()
@@ -251,7 +333,9 @@ def train(config, directory):
     _reloaded, saved = adapter_round_trip(model, directory)
     result = {
         "model_id": config["model_id"], "revision": config["revision"], "config": config,
-        "purpose": "technical_smoke_only_not_expert_labelled_training", "expert_accuracy": "not_evaluated",
+        "purpose": "assistant_labelled_feedback_pilot" if external_dataset else "technical_smoke_only_not_expert_labelled_training", "expert_accuracy": "not_evaluated",
+        "training_examples": len(cases), "completion_only_loss": True, "truncated_examples": 0,
+        "sampling": "seeded_round_robin_by_geometry_label" if external_dataset else "fixed_smoke_cases", "attempted_label_counts": attempted_labels,
         **progress, "adapter_changed": changed,
         "load_seconds": load_seconds, "train_seconds": train_seconds,
         "steps_per_second": progress["optimizer_steps"] / train_seconds, **saved,
@@ -266,21 +350,29 @@ def main():
     parser.add_argument("--config", type=Path, default=Path("backend/research/configs/pilot.json"))
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--adapter-dir", type=Path, default=Path("data/adapters/pilot-1"))
+    parser.add_argument("--dataset", type=Path, help="Validated assistant-labelled JSONL with sibling dataset.json")
+    parser.add_argument("--validate-only", action="store_true", help="Verify weights and full tokenization without optimizer updates")
     args = parser.parse_args()
-    if args.output.resolve() == args.config.resolve() or args.output.suffix.lower() != ".json":
+    if args.output.resolve() == args.config.resolve() or (args.dataset and args.output.resolve() == args.dataset.resolve()) or args.output.suffix.lower() != ".json":
         parser.error("Write a JSON report to a path separate from the configuration")
     os.environ["HF_HUB_DISABLE_TELEMETRY"] = "1"
     os.environ["HF_HUB_DISABLE_SYMLINKS_WARNING"] = "1"
     os.environ.setdefault("HF_HOME", str(Path("data/cache/huggingface").resolve()))
     config = json.loads(args.config.read_text(encoding="utf-8"))
-    validate_config(config)
+    if args.validate_only and (args.mode != "train" or not args.dataset):
+        parser.error("--validate-only requires train --dataset")
+    if args.dataset and args.mode != "train":
+        parser.error("--dataset is only supported for a training pilot")
+    validate_config(config, external_dataset=args.dataset is not None)
+    cases = load_sft_cases(args.dataset) if args.dataset else None
     if any(args.output.resolve().is_relative_to(path.resolve()) for path in [Path(config["model_directory"]), args.adapter_dir]):
         parser.error("Reports must not overwrite model or adapter files")
-    operations = {"download": lambda: download_model(config), "inference": lambda: inference(config), "train": lambda: train(config, args.adapter_dir)}
+    operations = {"download": lambda: download_model(config), "inference": lambda: inference(config), "train": lambda: validate_sft_dataset(config, args.dataset) if args.validate_only else train(config, args.adapter_dir, cases)}
     try:
         report = run_logged(operations[args.mode], args.output, metadata={
-            "mode": args.mode, "config": config,
-            "dataset_hash": hashlib.sha256(json.dumps(pilot_cases(), ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest(),
+            "mode": "dataset_validation" if args.validate_only else args.mode, "config": config,
+            "dataset_hash": hashlib.sha256(json.dumps(cases if cases is not None else pilot_cases(), ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest(),
+            "dataset_file_sha256": hashlib.sha256(args.dataset.read_bytes()).hexdigest() if args.dataset else None,
         })
     except FileExistsError:
         parser.error("Report path already exists; choose a new .json path")

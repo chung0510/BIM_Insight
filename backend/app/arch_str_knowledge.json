@@ -1,0 +1,397 @@
+{
+  "id": "arch_str_knowledge_v2",
+  "version": "3",
+  "compiled_on": "2026-11-13",
+  "scope": "ARCH–STR coordination; informative sources, not a building-code compliance engine",
+  "expert_approval": false,
+  "sources": {
+    "units": {
+      "title": "IfcUnitAssignment",
+      "url": "https://raw.githubusercontent.com/buildingSMART/IFC4.x-development/ifc4.3-main/docs/schemas/resource/IfcMeasureResource/Entities/IfcUnitAssignment.md",
+      "publisher": "buildingSMART International",
+      "version": "IFC4.3 development documentation; conceptual guidance, not a compliance certificate",
+      "checked_on": "2026-11-13"
+    },
+    "placement": {
+      "title": "IfcLocalPlacement",
+      "url": "https://raw.githubusercontent.com/buildingSMART/IFC4.x-development/ifc4.3-main/docs/schemas/resource/IfcGeometricConstraintResource/Entities/IfcLocalPlacement.md",
+      "publisher": "buildingSMART International",
+      "version": "IFC4.3 development documentation; conceptual guidance, not a compliance certificate",
+      "checked_on": "2026-11-13"
+    },
+    "georeference": {
+      "title": "IfcMapConversion",
+      "url": "https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/IfcMapConversion.htm",
+      "publisher": "buildingSMART International",
+      "version": "IFC4.3.2.0 release documentation",
+      "checked_on": "2026-11-13"
+    },
+    "identity": {
+      "title": "IfcRoot.GlobalId",
+      "url": "https://raw.githubusercontent.com/buildingSMART/IFC4.x-development/ifc4.3-main/docs/schemas/core/IfcKernel/Entities/IfcRoot.md",
+      "publisher": "buildingSMART International",
+      "version": "IFC4.3 development documentation; conceptual guidance, not a compliance certificate",
+      "checked_on": "2026-11-13"
+    },
+    "geometry": {
+      "title": "Geometry tree: intersection, collision and clearance",
+      "url": "https://docs.ifcopenshell.org/ifcopenshell-python/geometry_tree.html",
+      "publisher": "IfcOpenShell",
+      "version": "Online documentation (0.9 at consultation); implementation tested separately on installed 0.8.5",
+      "checked_on": "2026-11-13"
+    },
+    "voids": {
+      "title": "IfcRelVoidsElement",
+      "url": "https://raw.githubusercontent.com/buildingSMART/IFC4.x-development/ifc4.3-main/docs/schemas/core/IfcProductExtension/Entities/IfcRelVoidsElement.md",
+      "publisher": "buildingSMART International",
+      "version": "IFC4.3 development documentation; conceptual guidance, not a compliance certificate",
+      "checked_on": "2026-11-13"
+    },
+    "fills": {
+      "title": "IfcRelFillsElement",
+      "url": "https://raw.githubusercontent.com/buildingSMART/IFC4.x-development/ifc4.3-main/docs/schemas/core/IfcProductExtension/Entities/IfcRelFillsElement.md",
+      "publisher": "buildingSMART International",
+      "version": "IFC4.3 development documentation; conceptual guidance, not a compliance certificate",
+      "checked_on": "2026-11-13"
+    },
+    "door": {
+      "title": "IfcDoor",
+      "url": "https://raw.githubusercontent.com/buildingSMART/IFC4.x-development/ifc4.3-main/docs/schemas/shared/IfcSharedBldgElements/Entities/IfcDoor.md",
+      "publisher": "buildingSMART International",
+      "version": "IFC4.3 development documentation; conceptual guidance, not a compliance certificate",
+      "checked_on": "2026-11-13"
+    },
+    "stair": {
+      "title": "IfcStair",
+      "url": "https://raw.githubusercontent.com/buildingSMART/IFC4.x-development/ifc4.3-main/docs/schemas/shared/IfcSharedBldgElements/Entities/IfcStair.md",
+      "publisher": "buildingSMART International",
+      "version": "IFC4.3 development documentation; conceptual guidance, not a compliance certificate",
+      "checked_on": "2026-11-13"
+    },
+    "wall": {
+      "title": "IfcWall",
+      "url": "https://raw.githubusercontent.com/buildingSMART/IFC4.x-development/ifc4.3-main/docs/schemas/shared/IfcSharedBldgElements/Entities/IfcWall.md",
+      "publisher": "buildingSMART International",
+      "version": "IFC4.3 development documentation; conceptual guidance, not a compliance certificate",
+      "checked_on": "2026-11-13"
+    },
+    "aggregate": {
+      "title": "IfcRelAggregates",
+      "url": "https://raw.githubusercontent.com/buildingSMART/IFC4.x-development/ifc4.3-main/docs/schemas/core/IfcKernel/Entities/IfcRelAggregates.md",
+      "publisher": "buildingSMART International",
+      "version": "IFC4.3 development documentation; conceptual guidance, not a compliance certificate",
+      "checked_on": "2026-11-13"
+    },
+    "bcf": {
+      "title": "BCF-XML: issue exchange",
+      "url": "https://github.com/buildingSMART/BCF-XML",
+      "publisher": "buildingSMART International",
+      "version": "release_3_0; workflow reference, BCF export not implemented here",
+      "checked_on": "2026-11-13"
+    },
+    "storey": {
+      "title": "IfcBuildingStorey: placement, structural slab level and finish floor level",
+      "url": "https://raw.githubusercontent.com/buildingSMART/IFC4.x-development/ifc4.3-main/docs/schemas/core/IfcProductExtension/Entities/IfcBuildingStorey.md",
+      "publisher": "buildingSMART International",
+      "version": "IFC4.3 development documentation; input IFC4 evaluated with installed IfcOpenShell 0.8.5",
+      "checked_on": "2026-11-13"
+    },
+    "sample": {
+      "title": "How to Use the Sample Project — Snowdon Towers",
+      "url": "https://help.autodesk.com/cloudhelp/2024/ENU/Revit-GetStarted/files/GUID-5DA26FF7-85B3-4E9D-A9F2-FADDD02D88D6.htm",
+      "publisher": "Autodesk",
+      "version": "Revit 2024 sample project guidance; supplied IFC exports require separate verification",
+      "checked_on": "2026-11-13"
+    },
+    "load_bearing": {
+      "title": "Pset_WallCommon: declared LoadBearing property",
+      "url": "https://raw.githubusercontent.com/buildingSMART/IFC4.x-development/ifc4.3-main/reference_schemas/psd/Pset_WallCommon.xml",
+      "publisher": "buildingSMART International",
+      "version": "buildingSMART reference PSD; declaration semantics, not structural approval",
+      "checked_on": "2026-11-17"
+    },
+    "ids_property": {
+      "title": "IDS property facet: applicability and property requirements",
+      "url": "https://github.com/buildingSMART/IDS/blob/development/Documentation/UserManual/property-facet.md",
+      "publisher": "buildingSMART International",
+      "version": "IDS development manual; concept only, no IDS validation engine is claimed",
+      "checked_on": "2026-11-17"
+    },
+    "connections": {
+      "title": "IfcRelConnectsElements: declared physical or logical connectivity",
+      "url": "https://raw.githubusercontent.com/buildingSMART/IFC4.x-development/ifc4.3-main/docs/schemas/core/IfcProductExtension/Entities/IfcRelConnectsElements.md",
+      "publisher": "buildingSMART International",
+      "version": "IFC4.3 development documentation; conceptual relationship semantics also checked against IFC4 schema",
+      "checked_on": "2026-11-17"
+    },
+    "slab": {
+      "title": "IfcSlab: structural part, landing and coverings",
+      "url": "https://raw.githubusercontent.com/buildingSMART/IFC4.x-development/ifc4.3-main/docs/schemas/shared/IfcSharedBldgElements/Entities/IfcSlab.md",
+      "publisher": "buildingSMART International",
+      "version": "IFC4.3 development documentation; conceptual guidance, not a building code",
+      "checked_on": "2026-11-17"
+    }
+  },
+  "rules": [
+    {
+      "id": "AS-K01",
+      "title": "Đơn vị trước khi đo",
+      "ifc_types": [],
+      "kinds": [
+        "intersection",
+        "clearance"
+      ],
+      "sources": [
+        "units"
+      ],
+      "text": "Xác minh đơn vị chiều dài của từng IFC rồi quy đổi về mét trước khi so sánh. Không suy đơn vị từ tên tệp hoặc độ lớn tọa độ.",
+      "limitations": "Đơn vị hợp lệ không tự chứng minh hai nguồn cùng công trình hoặc cùng tọa độ.",
+      "status": "draft_for_expert_review",
+      "usage": "advisory_only",
+      "prompt_text": "Xác minh đơn vị chiều dài của hai IFC trước khi đo và quy đổi; không suy đơn vị từ tên tệp."
+    },
+    {
+      "id": "AS-K02",
+      "title": "Chuỗi tọa độ và vị trí",
+      "ifc_types": [],
+      "kinds": [
+        "intersection",
+        "clearance"
+      ],
+      "sources": [
+        "placement",
+        "georeference"
+      ],
+      "text": "Đối chiếu placement, điểm gốc và phép biến đổi của hai nguồn. Dùng các điểm hoặc trục độc lập để xác nhận vị trí trước khi diễn giải giao hình học.",
+      "limitations": "Metadata tương thích hoặc hai bounding box chồng nhau chưa là xác nhận khảo sát/tọa độ thiết kế.",
+      "status": "draft_for_expert_review",
+      "usage": "advisory_only",
+      "prompt_text": "Đối chiếu placement và các điểm/trục độc lập; metadata tương thích chưa tự xác nhận tọa độ."
+    },
+    {
+      "id": "AS-K03",
+      "title": "Nhận dạng và tham chiếu dùng chung",
+      "ifc_types": [],
+      "kinds": [
+        "intersection"
+      ],
+      "sources": [
+        "identity"
+      ],
+      "text": "Lưu nguồn, hash và GUID khi rà soát. Xác minh ngữ cảnh trước khi coi cấu kiện ở hai IFC là đối tượng dùng chung; không tự bỏ cặp chỉ theo tên hoặc ý kiến AI.",
+      "limitations": "Quy tắc kiểm tra dùng chung là đề xuất của ứng dụng; GlobalId không thay biên bản xác nhận nguồn.",
+      "status": "draft_for_expert_review",
+      "usage": "advisory_only",
+      "prompt_text": "Đối chiếu nguồn và GUID trước khi xác nhận dùng chung; không tự loại cặp từ tên hoặc gợi ý AI."
+    },
+    {
+      "id": "AS-K04",
+      "title": "Giao khối và tiếp xúc bề mặt",
+      "ifc_types": [],
+      "kinds": [
+        "surface_review"
+      ],
+      "sources": [
+        "geometry"
+      ],
+      "text": "Phân biệt xuyên khối với chạm bề mặt. Nếu mesh chưa kín hoặc chỉ có giao bề mặt, ưu tiên kiểm lại hình học và ghi chưa đủ cơ sở; không khẳng định lỗi thiết kế.",
+      "limitations": "Phát hiện va chạm là bằng chứng hình học; ý đồ thiết kế và tính chấp nhận cần người phụ trách xác nhận.",
+      "status": "draft_for_expert_review",
+      "usage": "advisory_only",
+      "prompt_text": "Mesh chưa kín hoặc chỉ tiếp xúc bề mặt: xác minh hình học, chưa khẳng định lỗi hay phương án sửa."
+    },
+    {
+      "id": "AS-K05",
+      "title": "Lỗ mở và cấu kiện chèn",
+      "ifc_types": [
+        "IfcDoor",
+        "IfcWindow",
+        "IfcWall",
+        "IfcWallStandardCase",
+        "IfcSlab"
+      ],
+      "kinds": [
+        "intersection"
+      ],
+      "sources": [
+        "voids",
+        "fills"
+      ],
+      "text": "Kiểm quan hệ host–lỗ mở–cấu kiện chèn và hình học sau trừ lỗ. Có quan hệ lỗ mở không tự làm mọi giao ở lân cận trở thành hợp lệ.",
+      "limitations": "Chưa có kiểm ngữ nghĩa lỗ mở tự động tại đây. Mọi phương án thay đổi kết cấu cần người phụ trách phê duyệt.",
+      "status": "draft_for_expert_review",
+      "usage": "advisory_only",
+      "prompt_text": "Kiểm host, lỗ mở và phần chèn; quan hệ lỗ mở chưa tự chứng minh mọi giao lân cận hợp lệ."
+    },
+    {
+      "id": "AS-K06",
+      "title": "Cửa/cửa sổ và kết cấu · AS01",
+      "ifc_types": [
+        "IfcDoor",
+        "IfcWindow"
+      ],
+      "kinds": [
+        "intersection",
+        "clearance"
+      ],
+      "sources": [
+        "door",
+        "fills"
+      ],
+      "text": "Đối chiếu vị trí cửa, cấu kiện chủ và dầm/cột với hồ sơ đã duyệt. Phân biệt thân cửa, khung và lỗ mở trước khi đề nghị phối hợp phương án kiến trúc.",
+      "limitations": "Khoảng cách hai mesh không đo đầy đủ vùng mở cửa hoặc tĩnh không sử dụng; không tự đề xuất di chuyển dầm/cột.",
+      "status": "draft_for_expert_review",
+      "usage": "advisory_only",
+      "prompt_text": "Đối chiếu cửa/lỗ mở và dầm/cột với hồ sơ duyệt; chưa suy khoảng cách mesh thành tĩnh không."
+    },
+    {
+      "id": "AS-K07",
+      "title": "Thang, chiếu nghỉ và kết cấu · AS02",
+      "ifc_types": [
+        "IfcStair",
+        "IfcStairFlight",
+        "IfcSlab"
+      ],
+      "kinds": [
+        "intersection",
+        "clearance"
+      ],
+      "sources": [
+        "stair",
+        "aggregate",
+        "slab"
+      ],
+      "text": "Rà cả cấu kiện thang và các thành phần con/chiếu nghỉ để tránh thiếu hoặc đếm trùng. Đối chiếu dầm/sàn, tầng và ý đồ tiếp giáp trước khi kết luận.",
+      "limitations": "Giao hoặc khoảng cách lưới chưa chứng minh đủ tĩnh không đường đi; việc đó cần mô hình vùng sử dụng và yêu cầu riêng.",
+      "status": "draft_for_expert_review",
+      "usage": "advisory_only",
+      "prompt_text": "Kiểm thang và thành phần con/chiếu nghỉ; chưa suy khoảng cách mesh thành tĩnh không đường đi."
+    },
+    {
+      "id": "AS-K08",
+      "title": "Tường với dầm/cột · AS03",
+      "ifc_types": [
+        "IfcWall",
+        "IfcWallStandardCase",
+        "IfcColumn"
+      ],
+      "kinds": [
+        "intersection"
+      ],
+      "sources": [
+        "wall"
+      ],
+      "text": "Đối chiếu vai trò và ý đồ tiếp giáp của tường với dầm/cột. Tên lớp IfcWall chưa đủ xác định tường chịu lực hay không; rà hồ sơ và thuộc tính phù hợp.",
+      "limitations": "Không tự gọi mọi giao tường–cột là lỗi hoặc chấp nhận mọi giao; không di chuyển cấu kiện kết cấu theo gợi ý AI.",
+      "status": "draft_for_expert_review",
+      "usage": "advisory_only",
+      "prompt_text": "IfcWall chưa đủ xác định chịu lực. Rà ý đồ tiếp giáp tường–dầm/cột với người phụ trách."
+    },
+    {
+      "id": "AS-K09",
+      "title": "Khoảng hở theo yêu cầu được duyệt",
+      "ifc_types": [],
+      "kinds": [
+        "clearance"
+      ],
+      "sources": [
+        "geometry",
+        "door",
+        "stair"
+      ],
+      "text": "Khoảng hở được kiểm theo ngưỡng người dùng chọn. Chỉ kết luận đạt yêu cầu khi ngưỡng và phạm vi đo đã có căn cứ dự án, Rule hoặc tài liệu được duyệt.",
+      "limitations": "Không có ngưỡng pháp lý chung được áp đặt ở đây; chưa suy khoảng cách mesh thành tĩnh không hoặc tuân thủ quy chuẩn.",
+      "status": "draft_for_expert_review",
+      "usage": "advisory_only",
+      "prompt_text": "Chỉ kiểm khoảng hở theo yêu cầu có căn cứ; ngưỡng thử và khoảng cách mesh chưa là quy chuẩn."
+    },
+    {
+      "id": "AS-K10",
+      "title": "Theo dõi vấn đề và kiểm lại",
+      "ifc_types": [],
+      "kinds": [
+        "intersection",
+        "clearance",
+        "surface_review"
+      ],
+      "sources": [
+        "bcf"
+      ],
+      "text": "Giữ GUID hai phía, nguồn và bằng chứng khi trao đổi vấn đề. Ghi người rà soát, căn cứ, phương án có điều kiện và kết quả kiểm lại; tách nhãn máy với quyết định con người.",
+      "limitations": "Tham khảo cách quản lý vấn đề của BCF, chưa tuyên bố xuất BCF tương thích chuẩn; nhãn AI/ứng viên chưa là nhãn chuyên gia.",
+      "status": "draft_for_expert_review",
+      "usage": "advisory_only",
+      "prompt_text": "Lưu nguồn/GUID, người rà soát và căn cứ; sửa theo phê duyệt rồi kiểm lại, không tự chốt nhãn AI."
+    },
+    {
+      "id": "AS-K11",
+      "title": "Phân biệt cốt hoàn thiện và cốt kết cấu",
+      "ifc_types": [
+        "IfcBuildingStorey"
+      ],
+      "kinds": [],
+      "sources": [
+        "storey",
+        "placement"
+      ],
+      "text": "Cốt sàn hoàn thiện FFL và cốt mặt sàn kết cấu SSL có thể khác nhau. Thuộc tính Elevation của tầng không thay cho chuỗi ObjectPlacement khi xác định vị trí hình học; cần đọc đúng đơn vị, placement và căn cứ cốt của từng mô hình.",
+      "limitations": "Chênh lệch cao độ các tầng cùng tên chưa chứng minh mô hình lệch tọa độ; không tự dịch IFC để làm bằng các giá trị này. Chưa xác nhận chênh cốt JP là lớp hoàn thiện khi thiếu hồ sơ nguồn.",
+      "status": "draft_for_expert_review",
+      "usage": "advisory_only",
+      "prompt_text": "Phân biệt FFL/SSL và ObjectPlacement; chênh Elevation chưa tự là sai tọa độ và không cho phép tự dịch mô hình."
+    },
+    {
+      "id": "AS-K12",
+      "title": "Vai trò chịu lực cần có khai báo và căn cứ",
+      "ifc_types": [
+        "IfcWall",
+        "IfcWallStandardCase",
+        "IfcColumn",
+        "IfcBeam",
+        "IfcSlab",
+        "IfcMember",
+        "IfcPlate",
+        "IfcFooting"
+      ],
+      "kinds": [
+        "intersection",
+        "surface_review"
+      ],
+      "sources": [
+        "load_bearing",
+        "ids_property"
+      ],
+      "text": "LoadBearing là thuộc tính khai báo theo bộ thuộc tính áp dụng. Tên lớp IFC hoặc một khối giao không chứng minh vai trò chịu lực. Khi thiếu giá trị hoặc thiếu sơ đồ được duyệt, yêu cầu đối chiếu thuộc tính, phạm vi áp dụng và hồ sơ kết cấu trước khi chọn phương án.",
+      "limitations": "Khai báo TRUE/FALSE cần được kiểm chứng với thiết kế; không thay thẩm tra kết cấu. Chưa tích hợp bộ kiểm IDS hoặc suy ra thuộc tính chưa đọc từ IFC.",
+      "status": "draft_for_expert_review",
+      "usage": "advisory_only",
+      "prompt_text": "Xác minh khai báo LoadBearing và sơ đồ kết cấu; lớp IFC chưa xác lập vai trò chịu lực. Thiếu dữ liệu thì yêu cầu kiểm chứng, không tự đổi kết cấu."
+    },
+    {
+      "id": "AS-K13",
+      "title": "Liên kết sàn và cấu kiện không tự là xung đột thiết kế",
+      "ifc_types": [
+        "IfcSlab",
+        "IfcWall",
+        "IfcWallStandardCase",
+        "IfcBeam",
+        "IfcColumn"
+      ],
+      "kinds": [
+        "intersection",
+        "surface_review",
+        "no_clash"
+      ],
+      "sources": [
+        "connections",
+        "slab",
+        "aggregate"
+      ],
+      "text": "IfcRelConnectsElements mô tả kết nối vật lý hoặc logic, có thể gắn hình học kết nối. Với sàn, phân biệt phần kết cấu, chiếu nghỉ và lớp hoàn thiện. Đối chiếu cấu kiện chủ, phân rã và liên kết của sàn với tường, dầm hoặc cột trước khi đánh giá giao hoặc khoảng tách.",
+      "limitations": "Có quan hệ kết nối không chứng minh mọi phần giao được chấp thuận; không có quan hệ cũng chưa chứng minh cấu kiện rời nhau ngoài thực tế. Kiểm hình học và hồ sơ nguồn, không suy đạt quy chuẩn hoặc tự di chuyển kết cấu.",
+      "status": "draft_for_expert_review",
+      "usage": "advisory_only",
+      "prompt_text": "Kiểm liên kết sàn với tường/dầm/cột, phân biệt kết cấu/chiếu nghỉ/hoàn thiện. Quan hệ kết nối không tự là phê duyệt; thiếu quan hệ chưa tự là lỗi."
+    }
+  ]
+}

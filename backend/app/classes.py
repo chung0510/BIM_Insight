@@ -100,6 +100,15 @@ class ClassStore:
         for row in self.db.practice_submissions.aggregate([{'$match':query},{'$group':{'_id':'$assignment_id','count':{'$sum':1},'published':{'$sum':{'$cond':[{'$eq':['$grade.published',True]},1,0]}}}}]):
             item=totals[task_classes[row['_id']]]
             item['submission_count']+=row['count']; item['published_count']+=row['published']; item['pending_count']+=row['count']-row['published']
+        revit_tasks=list(self.db.revit_assignments.find({'class_id':{'$in':ids}},{'class_id':1}))
+        for task in revit_tasks:
+            totals[task['class_id']]['assignment_count']+=1
+            task_classes[task['_id']]=task['class_id']
+        revit_query={'assignment_id':{'$in':list(task_classes)}}
+        if student:revit_query['student_id']=self.access.actor['id']
+        for result in self.db.revit_submissions.aggregate([{'$match':revit_query},{'$group':{'_id':'$assignment_id','count':{'$sum':1},'published':{'$sum':{'$cond':[{'$eq':['$grade_published',True]},1,0]}}}}]):
+            item=totals[task_classes[result['_id']]]
+            item['submission_count']+=result['count'];item['published_count']+=result['published'];item['pending_count']+=result['count']-result['published']
         memberships={row['class_id']:row for row in self.db.practice_class_members.find({'class_id':{'$in':ids},'student_id':self.access.actor['id'],'active':True})} if student else {}
         names={row['_id']:row['display_name'] for row in self.db.auth_users.find({'_id':{'$in':[item['teacher_id'] for item in rows]}},{'display_name':1})}
         result=[]
@@ -222,7 +231,17 @@ class ClassStore:
         now=datetime.now(timezone.utc)
         tasks['due_at']={'$gte':now.isoformat(),'$lte':(now+timedelta(days=7)).isoformat()}
         candidates=list(self.db.practice_assignments.find(tasks,{'class_id':1,'title':1,'due_at':1}).sort('due_at',1))
-        submitted=set(self.db.practice_submissions.distinct('assignment_id',{'student_id':uid,'assignment_id':{'$in':[item['_id'] for item in candidates]}})) if role=='student' else set()
+        revit_tasks={'teacher_id':uid} if role=='teacher' else {'class_id':{'$in':self.student_class_ids()}}
+        if role=='teacher':revit_tasks['class_id']=tasks['class_id']
+        else:revit_tasks['class_id']['$nin']=tasks['class_id']['$nin']
+        revit_tasks['due_at']=tasks['due_at']
+        candidates+=list(self.db.revit_assignments.find(revit_tasks,{'class_id':1,'title':1,'due_at':1}))
+        candidates.sort(key=lambda task:task['due_at'])
+        submitted=set()
+        if role=='student':
+            query={'student_id':uid,'assignment_id':{'$in':[item['_id'] for item in candidates]}}
+            submitted.update(self.db.practice_submissions.distinct('assignment_id',query))
+            submitted.update(self.db.revit_submissions.distinct('assignment_id',query))
         upcoming=[{'assignment_id':task['_id'],'class_id':task.get('class_id'),'title':task['title'],'due_at':task['due_at']} for task in candidates if task['_id'] not in submitted][:5]
         return {'items':[{'id':row.pop('_id'),**row} for row in rows],'total':self.db.practice_notifications.count_documents(where),
                 'unread':self.db.practice_notifications.count_documents({**where,'read_at':None}),'upcoming':upcoming,'offset':offset,'limit':limit}

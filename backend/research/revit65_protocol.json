@@ -1,0 +1,29 @@
+{
+  "schema": "bim_insight_revit65_research_protocol_v1",
+  "task": "criterion_feedback_without_ai_grading",
+  "rubric_sha256": "81e23e778541b2f0023c1303e99e2b4cc3823c11ff2921b49d3b23fca6c8727c",
+  "model_id": "Qwen/Qwen3-4B",
+  "use_adapter": false,
+  "excluded_adapter_scope": "existing_ARCH_STR_pair_feedback",
+  "split_unit": "original_building_and_all_derived_variants",
+  "splits": ["development", "train", "validation", "test"],
+  "minimum_independent_buildings": 3,
+  "minimum_groups_per_training_split": 1,
+  "minimum_gate_scope": "separation_and_provenance_only_not_statistical_power_or_domain_acceptance",
+  "training_requirements": [
+    "At least one distinct building in each train/validation/test split; original and corrected variants always share one group and split.",
+    "No duplicate source hashes or cross-split prompt hashes; freeze test before training and never use it for prompt repair or checkpoint selection.",
+    "Explicit approved rights covering training and evaluation, anonymization, and saved-source byte verification.",
+    "Feedback may use independently attested human reviews or explicitly authorized delegated AI v2 reviews bound to exact model/report hashes. AI labels remain weak labels, never independent expert answers.",
+    "Separate rubric-calibration and dataset-acceptance records; local manifest checks do not authenticate expert identities or confer permission to train.",
+    "Train is never started by the exporter or benchmark. Report null domain accuracy until an independently verified evaluation with a declared scoring method exists."
+  ],
+  "benchmark_metrics": ["exact_format", "criterion_coverage", "citation_validity", "bounded_statement_grounding", "explicit_unknowns", "latency", "process_rss", "gpu_allocated_peak", "gpu_reserved_peak"],
+  "benchmark_limit": "Grounding checks enforce supplied statements and reference IDs; they do not measure correctness of architectural design or expert judgement.",
+  "human_review_schema": "bim_insight_human_criterion_review_v1",
+  "delegated_training_schema": "bim_insight_user_delegated_ai_review_v2",
+  "ai_authorization_schema": "bim_insight_ai_training_authorization_v1",
+  "delegated_test_scope": "Held-out-building agreement with AI weak labels, not independent architectural accuracy. Human-independent test eligibility stays false.",
+  "training_prompt": "Compact criterion evidence without a complete response_template. Original app prompting and adapters remain unchanged until a separate integration decision.",
+  "human_verification": "verification.record_file must match verification.record_sha256; reviewer_id, independent_of_ai, identity_verified and verified_by are declared in that attestation and require external human acceptance."
+}

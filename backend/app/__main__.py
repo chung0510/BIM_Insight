@@ -28,9 +28,22 @@ def main():
     parser.add_argument("--configure-database", action="store_true")
     parser.add_argument("--configure-r2", action="store_true")
     parser.add_argument("--configure-ai", action="store_true")
+    parser.add_argument("--configure-supabase", action="store_true")
     parser.add_argument("--ai-python", type=Path)
     parser.add_argument("--ai-model", type=Path)
+    parser.add_argument("--ai-adapter", type=Path)
+    parser.add_argument("--ai-revit-adapter", type=Path)
+    parser.add_argument("--ai-revit-training-report", type=Path)
+    parser.add_argument("--clear-ai-revit-adapter", action="store_true")
     args = parser.parse_args()
+    if args.configure_supabase:
+        import sys
+        if getattr(sys,'frozen',False):
+            print('Supabase secrets belong on a trusted backend. Configure the hosted API, not the distributed desktop client.')
+            raise SystemExit(1)
+        from app.configure_revit_cloud import main as configure_revit
+        configure_revit()
+        return
     if args.parent_pid:
         parent = psutil.Process(args.parent_pid)
 
@@ -63,23 +76,38 @@ def main():
         return
     data_dir = Path(os.getenv("BIM_DATA_DIR", str(Path(__file__).resolve().parents[2] / "data" / "inspections")))
     if args.configure_ai:
-        from app.ai import AiConfig, MODEL
+        from app.ai import AiConfig, MODEL, configured_ai
         from app.qwen_worker import verify_files
         from app.settings import save_settings
         try:
-            python = args.ai_python or Path(input("AI Python executable: ").strip().strip('"'))
-            model = args.ai_model or Path(input("Cached Qwen3-4B directory: ").strip().strip('"'))
+            revit_action = bool(args.ai_revit_adapter or args.ai_revit_training_report or args.clear_ai_revit_adapter)
+            if (bool(args.ai_revit_adapter) != bool(args.ai_revit_training_report)
+                    or args.clear_ai_revit_adapter and args.ai_revit_adapter):
+                raise ValueError('Supply both Revit adapter and training report, or only clear the Revit adapter')
+            existing = configured_ai(data_dir)
+            python = args.ai_python or (Path(existing.python) if existing else None) or Path(input("AI Python executable: ").strip().strip('"'))
+            model = args.ai_model or (Path(existing.model_directory) if existing else None) or Path(input("Cached Qwen3-4B directory: ").strip().strip('"'))
             python, model = python.resolve(), model.resolve()
             if not python.is_file() or python.suffix.lower() != ".exe" or not model.is_dir():
                 raise ValueError
             verify_files(model, MODEL)
-            config = AiConfig(python=str(python), model_directory=str(model))
+            from app.ai_adapter import pair_adapter_settings, revit_adapter_settings
+            adapter = pair_adapter_settings(args.ai_adapter, MODEL, model) if args.ai_adapter else existing.adapter if existing and revit_action else None
+            revit_adapter = (revit_adapter_settings(args.ai_revit_adapter, args.ai_revit_training_report, MODEL, model)
+                             if args.ai_revit_adapter else existing.revit_adapter if existing and not args.clear_ai_revit_adapter else None)
+            config = AiConfig(python=str(python), model_directory=str(model), adapter=adapter, revit_adapter=revit_adapter)
             directories = [data_dir]
-            if os.name == "nt" and os.getenv("LOCALAPPDATA"):
+            if adapter is None and not revit_action and os.name == "nt" and os.getenv("LOCALAPPDATA"):
                 directories.append(Path(os.environ["LOCALAPPDATA"]) / "com.noodt.bim-insight" / "inspections")
             for directory in dict.fromkeys(directories):
-                save_settings(directory, "ai", config.model_dump())
-            print("Qwen3-4B configured. Model files match the pinned hashes; runtime/GPU is checked during generation. Restart the app.")
+                target=config
+                if directory!=data_dir:
+                    previous=configured_ai(directory)
+                    target=AiConfig(**{**config.model_dump(),'revit_adapter':previous.revit_adapter if previous else None})
+                save_settings(directory, "ai", target.model_dump(exclude_none=True))
+            print("Qwen3-4B configured. Pair feedback uses " + ("the pinned pilot adapter" if adapter else "base weights")
+                  + "; Revit single-criterion feedback uses " + ("the verified corpus adapter" if revit_adapter else "base weights")
+                  + "; multi-criterion and overall conclusions stay base. Runtime/GPU is checked during generation. Restart the app.")
         except Exception:
             print("Cannot configure AI. Check the local AI Python, model directory and pinned model files.")
             raise SystemExit(1) from None

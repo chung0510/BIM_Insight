@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 const original = {window:globalThis.window, isTauri:globalThis.isTauri, fetch:globalThis.fetch, now:Date.now, timeout:globalThis.setTimeout};
 globalThis.isTauri=true;
 globalThis.window = {__TAURI_INTERNALS__:{invoke:async()=>({base_url:'https://api.example.org',token:''})}};
-const {connectProcessor}=await import('../src/inspection-api.ts');
+const {connectProcessor,processorFetch}=await import('../src/inspection-api.ts');
 const health={capabilities:{file_inspection:true},processing_limits:{queue_files:200},file_limits:{pdf:20*1024**2},deployment:'web_demo'};
 let now=0, calls=0;
 Date.now=()=>now;
@@ -41,7 +41,13 @@ try {
   globalThis.fetch=async()=>{calls++;return Response.json(health);};
   await assert.rejects(connectProcessor(abort.signal));
   assert.equal(calls,0,'cancelled attempts must not call the API');
-  console.log('PASS: remote health, transient/HTML startup retry, permanent errors, bounded wait and cancellation.');
+  calls=0;
+  globalThis.fetch=async()=>{calls++;return Response.json({detail:'database_unavailable',reason:'database_tls_rejected',retryable:true},{status:503});};
+  await assert.rejects(processorFetch(connected,'/api/auth/login',{method:'POST',body:'{}'}),error=>error.status===503&&error.code==='database_unavailable'&&error.retryable===true&&error.message.includes('Atlas'));
+  assert.equal(calls,1,'Failed writes must never be replayed automatically');
+  globalThis.fetch=async()=>Response.json({detail:'database_unavailable',reason:'toString',retryable:false},{status:503});
+  await assert.rejects(processorFetch(connected,'/api/auth/state'),error=>error.retryable===false&&error.message.includes('MongoDB'));
+  console.log('PASS: health retries/cancellation, safe database diagnostics, permanent flags and no write replay.');
 } finally {
   globalThis.window=original.window;globalThis.isTauri=original.isTauri;globalThis.fetch=original.fetch;Date.now=original.now;globalThis.setTimeout=original.timeout;
 }

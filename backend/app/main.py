@@ -20,7 +20,7 @@ from pymongo.errors import PyMongoError
 from anyio import CancelScope
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
-from app.db import connect_database
+from app.db import connect_database, database_failure
 from app.schemas import CaseReviewCreate, IssueReviewCreate, Project, ProjectCreate
 from app.inspections import ASSET_FILES, FILE_LIMITS, InspectionService, UploadLimitMiddleware, stream_job
 from app.alignment import DrawingLinkCreate, create_link
@@ -114,7 +114,7 @@ def create_app(
         origin = request.headers.get("origin")
         if origin and origin not in origins:
             return JSONResponse(status_code=403, content={"detail": "origin_not_allowed"})
-        if request.url.path.startswith(("/api/inspections", "/api/projects", "/api/auth", "/api/admin", "/api/practice", "/api/ready")) and request.method != "OPTIONS":
+        if request.url.path.startswith(("/api/inspections", "/api/projects", "/api/auth", "/api/admin", "/api/practice", "/api/revit", "/api/ready")) and request.method != "OPTIONS":
             scheme, _, credential = request.headers.get("authorization", "").partition(" ")
             if not web_origin and (scheme.lower() != "bearer" or not compare_digest(credential.encode("utf-8"), api_token.encode("utf-8"))):
                 return JSONResponse(status_code=401, content={"detail": "invalid_session_token"})
@@ -128,8 +128,8 @@ def create_app(
                         raise HTTPException(403, "password_change_required")
                 except HTTPException as error:
                     return JSONResponse(status_code=error.status_code, content={"detail": error.detail}, headers=error.headers)
-                except PyMongoError:
-                    return JSONResponse(status_code=503, content={"detail": "database_unavailable"})
+                except PyMongoError as error:
+                    return await database_unavailable(request, error)
                 context = actor_context.set(actor)
                 try:
                     return await call_next(request)
@@ -145,6 +145,8 @@ def create_app(
     attach_access_routes(app, access)
     attach_account_management_routes(app, access)
     attach_practice_routes(app, projects, ai)
+    from app.revit_routes import attach_revit_routes
+    attach_revit_routes(app, projects, ai)
 
     def authorize(credentials: HTTPAuthorizationCredentials | None = Depends(HTTPBearer(auto_error=False))):
         if web_origin:
@@ -155,7 +157,8 @@ def create_app(
 
     @app.exception_handler(PyMongoError)
     async def database_unavailable(_request, _error):
-        return JSONResponse(status_code=503, content={"detail": "database_unavailable"})
+        payload = database_failure(_error)
+        return JSONResponse(status_code=503, content=payload, headers={"Retry-After": "5"} if payload["retryable"] else None)
 
     @app.get("/api/health")
     def health():

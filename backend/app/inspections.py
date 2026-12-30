@@ -82,11 +82,15 @@ class UploadLimitMiddleware:
                     limit = 10 * 1024 * 1024
                 elif scope["path"].startswith("/api/practice/"):
                     limit = 2*1024*1024+64*1024 if scope['path'].startswith('/api/practice/classes/') and scope['path'].endswith('/members/preview') else 1024*1024
+                elif scope['path'] in {'/api/revit/reviews/import','/api/revit/reviews/extract'}:
+                    limit = (512 + 12*100 + 16)*1024*1024 + 64*1024
+                elif scope['path'] == '/api/revit/reviews/validate':
+                    limit = 16*1024*1024 + 64*1024
                 if total > limit:
                     raise HTTPException(413, "file_too_large")
             return message
 
-        if scope["type"] == "http" and (scope["path"] in {"/api/inspections", "/api/inspections/clashes", "/api/inspections/alignments"} or scope["path"].startswith(("/api/projects", "/api/auth", "/api/admin", "/api/practice/"))):
+        if scope["type"] == "http" and (scope["path"] in {"/api/inspections", "/api/inspections/clashes", "/api/inspections/alignments"} or scope["path"].startswith(("/api/projects", "/api/auth", "/api/admin", "/api/practice/", "/api/revit/"))):
             await self.app(scope, bounded_receive, send)
         else:
             await self.app(scope, receive, send)
@@ -197,7 +201,9 @@ class InspectionService:
         command += [*arguments, "--parent-pid", str(os.getpid())]
         started = time.monotonic()
         process = subprocess.Popen(
-            command, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+            # Windows Python startup can block on an inherited pipe being read by the parent.
+            # Workers receive input through arguments/files and must not inherit control stdin.
+            command, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
             creationflags=subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0,
             env={**os.environ, "XDG_CACHE_HOME": str(self.directory.resolve() / "cache"), "XDG_CONFIG_HOME": str(self.directory.resolve() / "cache" / "config"), **(extra_env or {}), "BIM_WORKER_MEMORY_BYTES": str(int(memory_gb * 1024**3))},
         )
